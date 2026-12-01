@@ -76,6 +76,13 @@
       box-shadow: 0 22px 55px rgba(28, 25, 23, 0.08);
     }
 
+    /* Compact Login Card Variant */
+    .login-card {
+      max-width: 420px;
+      padding: 40px 32px;
+      display: none;
+    }
+
     .brand-header {
       display: inline-flex;
       align-items: center;
@@ -88,7 +95,7 @@
     }
 
     .brand-header img {
-      height: 40px;
+      height: 44px;
       width: auto;
       border-radius: 8px;
     }
@@ -128,6 +135,82 @@
       font-size: 1rem;
       line-height: 1.65;
       margin-bottom: 28px;
+    }
+
+    /* Login Form Styles */
+    .login-subtitle {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1C1917;
+      margin-bottom: 22px;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      border: 1px solid #D6D3D1;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      background: #FFFFFF;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-group:focus-within {
+      border-color: #C86D3B;
+      box-shadow: 0 0 0 3px rgba(200, 109, 59, 0.14);
+    }
+
+    .input-group input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 13px 15px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #1C1917;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .input-icon {
+      padding: 13px 16px;
+      background: #F5F5F4;
+      color: #57534E;
+      border-left: 1px solid #E7E5E4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 13px;
+      margin-top: 6px;
+      background: #C86D3B;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(200, 109, 59, 0.25);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-login:hover {
+      background: #B35C2D;
+      transform: translateY(-1px);
+    }
+
+    .login-error {
+      color: #DC2626;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 12px;
+      margin-bottom: 0;
+      display: none;
     }
 
     .action-buttons {
@@ -201,11 +284,10 @@
   </style>
   <script>
   (function () {
-    // Normalize path: lowercase and remove trailing slash (except root "/")
     const rawPath = window.location.pathname.toLowerCase();
     const cleanPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, "") : rawPath;
 
-    // 1. All Admin / Login / CMS / System probes (all paths preserved & deduplicated)
+    // 1. Admin / CMS / System probes (/login and /login.html removed so Login works)
     const blockedOrAdminPaths = [
       "/admin", "/admin.php", "/admin.html", "/admin-login", "/admin_login",
       "/admin/login", "/admin/login.php", "/admin/index.php", "/admin/dashboard",
@@ -214,10 +296,9 @@
       "/administrator/index.php", "/admin-console", "/admincenter",
       "/admincp", "/admin_cp", "/admin-home", "/app/admin", "/api/admin",
       "/site-admin", "/webadmin", "/secure-admin", "/superadmin", "/super-admin",
-      "/login", "/login.html", "/signin", "/sign-in", "/sign_in",
-      "/signin.php", "/auth", "/auth/login", "/authentication",
-      "/user/login", "/users/login", "/users/sign_in", "/account/login",
-      "/app/login", "/api/login", "/wp-login.php", "/wp-admin",
+      "/signin", "/sign-in", "/sign_in", "/signin.php", "/auth", "/auth/login",
+      "/authentication", "/user/login", "/users/login", "/users/sign_in",
+      "/account/login", "/app/login", "/api/login", "/wp-login.php", "/wp-admin",
       "/wp-admin/admin.php", "/wp-admin/profile.php", "/joomla/administrator",
       "/drupal/admin", "/cms", "/cms/admin", "/cms/login", "/cms/dashboard",
       "/content-manager", "/content-management", "/site-management", "/webmaster",
@@ -254,6 +335,9 @@
       window.location.replace(cleanShortcuts[cleanPath]);
       return;
     }
+
+    // 3. Flag if user visited /login
+    window.__isLoginPage = (cleanPath === "/login" || cleanPath === "/login.html");
   })();
   </script>
 </head>
@@ -262,7 +346,8 @@
   <div class="bg-shape shape-1"></div>
   <div class="bg-shape shape-2"></div>
 
-  <main class="error-card">
+  <!-- 404 CARD -->
+  <main class="error-card" id="errorCard">
     <a href="/index.html" class="brand-header">
       <img src="/logo.png" alt="To Easy Solution Logo">
       <span>To Easy Solution</span>
@@ -293,6 +378,73 @@
       <a href="/contact.html">Contact Us</a>
     </nav>
   </main>
+
+  <!-- LOGIN CARD (Shown ONLY on toeasysolution.com/login) -->
+  <main class="error-card login-card" id="loginCard">
+    <a href="/index.html" class="brand-header">
+      <img src="/logo.png" alt="To Easy Solution Logo">
+      <span>To Easy Solution</span>
+    </a>
+
+    <div class="login-subtitle">Welcome to To Easy Solution</div>
+
+    <form id="loginForm">
+      <div class="input-group">
+        <input type="text" id="usernameInput" placeholder="Username" required autocomplete="username">
+        <span class="input-icon"><i class="fas fa-user"></i></span>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="passwordInput" placeholder="Password" required autocomplete="current-password">
+        <span class="input-icon"><i class="fas fa-lock"></i></span>
+      </div>
+
+      <button type="submit" class="btn-login">Log in</button>
+      <p class="login-error" id="loginError">Invalid username or password.</p>
+    </form>
+  </main>
+
+  <script>
+    // Switch view to Login Page if user opened /login
+    if (window.__isLoginPage) {
+      document.title = "Login | To Easy Solution";
+      document.getElementById("errorCard").style.display = "none";
+      document.getElementById("loginCard").style.display = "block";
+    }
+
+    // =========================================================
+    // CONFIGURE YOUR CREDENTIALS & GITHUB REPO URL BELOW
+    // =========================================================
+    const EXPECTED_USER = "admin"; 
+    // Default hash below is for password: "admin123" (Change it using instructions!)
+    const EXPECTED_PASS_HASH = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9";
+    const GITHUB_REPO_URL = "https://github.com/mzulqarnainch/to-easy-solution";
+    // =========================================================
+
+    async function sha256(text) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const enteredUser = document.getElementById("usernameInput").value.trim();
+      const enteredPass = document.getElementById("passwordInput").value;
+      const errorMsg = document.getElementById("loginError");
+
+      const enteredHash = await sha256(enteredPass);
+
+      if (enteredUser === EXPECTED_USER && enteredHash === EXPECTED_PASS_HASH) {
+        errorMsg.style.display = "none";
+        window.location.href = GITHUB_REPO_URL;
+      } else {
+        errorMsg.style.display = "block";
+      }
+    });
+  </script>
 
 </body>
 </html>
