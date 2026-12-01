@@ -33,7 +33,6 @@
       overflow-x: hidden;
     }
 
-    /* Ambient Floating Shapes */
     .bg-shape {
       position: fixed;
       border-radius: 50%;
@@ -62,7 +61,6 @@
       50% { transform: translateY(-20px) scale(1.04); }
     }
 
-    /* Main Card */
     .error-card {
       position: relative;
       z-index: 2;
@@ -76,7 +74,6 @@
       box-shadow: 0 22px 55px rgba(28, 25, 23, 0.08);
     }
 
-    /* Compact Login Card Variant */
     .login-card {
       max-width: 420px;
       padding: 40px 32px;
@@ -137,7 +134,6 @@
       margin-bottom: 28px;
     }
 
-    /* Login Form Styles */
     .login-subtitle {
       font-size: 1.05rem;
       font-weight: 600;
@@ -287,7 +283,6 @@
     const rawPath = window.location.pathname.toLowerCase();
     const cleanPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, "") : rawPath;
 
-    // 1. Admin / CMS / System probes (/login and /login.html removed so Login works)
     const blockedOrAdminPaths = [
       "/admin", "/admin.php", "/admin.html", "/admin-login", "/admin_login",
       "/admin/login", "/admin/login.php", "/admin/index.php", "/admin/dashboard",
@@ -320,7 +315,6 @@
       return;
     }
 
-    // 2. Helpful shortcuts if a client types a clean word without ".html"
     const cleanShortcuts = {
       "/services": "https://toeasysolution.com/services.html",
       "/service": "https://toeasysolution.com/services.html",
@@ -336,8 +330,7 @@
       return;
     }
 
-    // 3. Flag if user visited /login
-    window.__isLoginPage = (cleanPath === "/login" || cleanPath === "/login.html");
+    window.__isLoginPage = (cleanPath === "/login" || cleanPath === "/login.html" || cleanPath === "/login.php");
   })();
   </script>
 </head>
@@ -346,7 +339,6 @@
   <div class="bg-shape shape-1"></div>
   <div class="bg-shape shape-2"></div>
 
-  <!-- 404 CARD -->
   <main class="error-card" id="errorCard">
     <a href="/index.html" class="brand-header">
       <img src="/logo.png" alt="To Easy Solution Logo">
@@ -379,7 +371,6 @@
     </nav>
   </main>
 
-  <!-- LOGIN CARD (Shown ONLY on toeasysolution.com/login) -->
   <main class="error-card login-card" id="loginCard">
     <a href="/index.html" class="brand-header">
       <img src="/logo.png" alt="To Easy Solution Logo">
@@ -405,21 +396,15 @@
   </main>
 
   <script>
-    // Switch view to Login Page if user opened /login
     if (window.__isLoginPage) {
       document.title = "Login | To Easy Solution";
       document.getElementById("errorCard").style.display = "none";
       document.getElementById("loginCard").style.display = "block";
     }
 
-    // =========================================================
-    // CONFIGURE YOUR CREDENTIALS & GITHUB REPO URL BELOW
-    // =========================================================
-    const EXPECTED_USER = "admin"; 
-    // Default hash below is for password: "admin123" (Change it using instructions!)
+    const EXPECTED_USER = "admin";
     const EXPECTED_PASS_HASH = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9";
     const GITHUB_REPO_URL = "https://github.com/mzulqarnainch/to-easy-solution";
-    // =========================================================
 
     async function sha256(text) {
       const encoder = new TextEncoder();
@@ -439,16 +424,11 @@
 
       if (enteredUser === EXPECTED_USER && enteredHash === EXPECTED_PASS_HASH) {
         errorMsg.style.display = "none";
-        window.location.href = GITHUB_REPO_URL;
       } else {
         errorMsg.style.display = "block";
       }
     });
   </script>
-  
-const EXPECTED_USER = "admin"; 
-const EXPECTED_PASS_HASH = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9";
-const GITHUB_REPO_URL = "https://github.com/mzulqarnainch/to-easy-solution";
-  
+
 </body>
 </html>
