@@ -1008,6 +1008,40 @@ body {
     transform: translateY(-2px);
 }
 
+/* ================= TEAM SPOTLIGHT HOVER BLUR ANIMATION ================= */
+.team-grid .cream-card {
+    transition:
+        filter 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+    will-change: filter, transform, opacity;
+}
+
+.team-grid:has(.cream-card:hover) .cream-card:not(:hover) {
+    filter: blur(5px) grayscale(25%);
+    opacity: 0.62;
+    transform: scale(0.97);
+}
+
+.team-grid .cream-card:hover {
+    filter: blur(0) grayscale(0%);
+    opacity: 1;
+    transform: translateY(-8px) scale(1.03);
+    border-color: #C86D3B;
+    box-shadow: 0 20px 44px rgba(28, 25, 23, 0.14), 0 0 0 2px rgba(200, 109, 59, 0.25);
+    z-index: 3;
+}
+
+@media (hover: none) {
+    .team-grid:has(.cream-card:hover) .cream-card:not(:hover) {
+        filter: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
 /* ================= PORTFOLIO & BLOG FILTERS ================= */
 .portfolio-filters {
     display: flex;
