@@ -1008,8 +1008,11 @@ body {
     transform: translateY(-2px);
 }
 
-/* ================= TEAM SPOTLIGHT HOVER BLUR ANIMATION ================= */
+/* ================= TEAM DEFAULT BLUR + HOVER UNBLUR ================= */
 .team-grid .cream-card {
+    filter: blur(5px) grayscale(25%);
+    opacity: 0.65;
+    transform: scale(0.98);
     transition:
         filter 0.4s cubic-bezier(0.22, 1, 0.36, 1),
         transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1019,12 +1022,7 @@ body {
     will-change: filter, transform, opacity;
 }
 
-.team-grid:has(.cream-card:hover) .cream-card:not(:hover) {
-    filter: blur(5px) grayscale(25%);
-    opacity: 0.62;
-    transform: scale(0.97);
-}
-
+/* Unblur and highlight ONLY the card your cursor hovers over */
 .team-grid .cream-card:hover {
     filter: blur(0) grayscale(0%);
     opacity: 1;
@@ -1034,8 +1032,9 @@ body {
     z-index: 3;
 }
 
+/* Keep cards clear on mobile/touchscreens where hover doesn't exist */
 @media (hover: none) {
-    .team-grid:has(.cream-card:hover) .cream-card:not(:hover) {
+    .team-grid .cream-card {
         filter: none;
         opacity: 1;
         transform: none;
