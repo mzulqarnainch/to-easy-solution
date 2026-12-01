@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 - Page Not Found | To Easy Solution</title>
-  <meta name="robots" content="noindex, follow">
+  <title>Login | To Easy Solution</title>
+  <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,6 @@
       color: #1C1917;
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px;
@@ -61,23 +60,17 @@
       50% { transform: translateY(-20px) scale(1.04); }
     }
 
-    .error-card {
+    .login-card {
       position: relative;
       z-index: 2;
-      max-width: 580px;
+      max-width: 420px;
       width: 100%;
       background: #FFFFFF;
       border: 1px solid #E7E5E4;
       border-radius: 24px;
-      padding: 46px 36px;
+      padding: 40px 32px;
       text-align: center;
       box-shadow: 0 22px 55px rgba(28, 25, 23, 0.08);
-    }
-
-    .login-card {
-      max-width: 420px;
-      padding: 40px 32px;
-      display: none;
     }
 
     .brand-header {
@@ -95,43 +88,6 @@
       height: 44px;
       width: auto;
       border-radius: 8px;
-    }
-
-    .error-code {
-      font-size: clamp(4.5rem, 11vw, 6.5rem);
-      font-weight: 800;
-      line-height: 1;
-      background: linear-gradient(135deg, #C86D3B, #E09145);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 12px;
-      letter-spacing: -0.03em;
-    }
-
-    .error-badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(200, 109, 59, 0.12);
-      color: #C86D3B;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: 1.65rem;
-      color: #1C1917;
-      margin-bottom: 12px;
-    }
-
-    p {
-      color: #57534E;
-      font-size: 1rem;
-      line-height: 1.65;
-      margin-bottom: 28px;
     }
 
     .login-subtitle {
@@ -205,173 +161,16 @@
       font-size: 0.88rem;
       font-weight: 600;
       margin-top: 12px;
-      margin-bottom: 0;
       display: none;
     }
-
-    .action-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 26px;
-      background: #C86D3B;
-      color: #FFFFFF;
-      text-decoration: none;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      box-shadow: 0 8px 20px rgba(200, 109, 59, 0.28);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      background: #B35C2D;
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 24px;
-      background: #FAF6F0;
-      color: #1C1917;
-      text-decoration: none;
-      border: 1px solid #E7E5E4;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn-secondary:hover {
-      border-color: #C86D3B;
-      transform: translateY(-2px);
-    }
-
-    .quick-links {
-      border-top: 1px solid #E7E5E4;
-      padding-top: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 18px;
-      font-size: 0.9rem;
-    }
-
-    .quick-links a {
-      color: #57534E;
-      text-decoration: none;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-
-    .quick-links a:hover {
-      color: #C86D3B;
-    }
   </style>
-  <script>
-  (function () {
-    const rawPath = window.location.pathname.toLowerCase();
-    const cleanPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, "") : rawPath;
-
-    const blockedOrAdminPaths = [
-      "/admin", "/admin.php", "/admin.html", "/admin-login", "/admin_login",
-      "/admin/login", "/admin/login.php", "/admin/index.php", "/admin/dashboard",
-      "/admin/signin", "/admin/auth", "/adminpanel", "/admin-panel",
-      "/admin_area", "/adminarea", "/administrator", "/administrator/login",
-      "/administrator/index.php", "/admin-console", "/admincenter",
-      "/admincp", "/admin_cp", "/admin-home", "/app/admin", "/api/admin",
-      "/site-admin", "/webadmin", "/secure-admin", "/superadmin", "/super-admin",
-      "/signin", "/sign-in", "/sign_in", "/signin.php", "/auth", "/auth/login",
-      "/authentication", "/user/login", "/users/login", "/users/sign_in",
-      "/account/login", "/app/login", "/api/login", "/wp-login.php", "/wp-admin",
-      "/wp-admin/admin.php", "/wp-admin/profile.php", "/joomla/administrator",
-      "/drupal/admin", "/cms", "/cms/admin", "/cms/login", "/cms/dashboard",
-      "/content-manager", "/content-management", "/site-management", "/webmaster",
-      "/dashboard", "/dashboard.php", "/user/dashboard", "/control",
-      "/control-panel", "/controlpanel", "/panel", "/userpanel", "/user-panel",
-      "/management", "/management/login", "/manage", "/manage.php",
-      "/manager", "/manager/login", "/backoffice", "/back-office",
-      "/backend", "/console", "/cpanel", "/staff", "/staff/login",
-      "/staff/dashboard", "/employee", "/employee/login", "/portal",
-      "/portal/login", "/user", "/users", "/members", "/members/login",
-      "/member-area", "/moderator", "/moderator/login", "/operator",
-      "/support", "/support/login", "/system", "/system/admin",
-      "/system/login", "/settings", "/config", "/configuration",
-      "/private", "/internal", "/secure", "/secure/login", "/root"
-    ];
-
-    if (blockedOrAdminPaths.some(item => cleanPath === item || cleanPath.startsWith(item + "/"))) {
-      window.location.replace("https://toeasysolution.com/index.html");
-      return;
-    }
-
-    const cleanShortcuts = {
-      "/services": "https://toeasysolution.com/services.html",
-      "/service": "https://toeasysolution.com/services.html",
-      "/contact": "https://toeasysolution.com/contact.html",
-      "/portfolio": "https://toeasysolution.com/portfolio.html",
-      "/learning": "https://toeasysolution.com/learning.html",
-      "/blog": "https://toeasysolution.com/blog.html",
-      "/team": "https://toeasysolution.com/team.html"
-    };
-
-    if (cleanShortcuts[cleanPath]) {
-      window.location.replace(cleanShortcuts[cleanPath]);
-      return;
-    }
-
-    window.__isLoginPage = (cleanPath === "/login" || cleanPath === "/login.html" || cleanPath === "/login.php");
-  })();
-  </script>
 </head>
 <body oncontextmenu="return false;">
 
   <div class="bg-shape shape-1"></div>
   <div class="bg-shape shape-2"></div>
 
-  <main class="error-card" id="errorCard">
-    <a href="/index.html" class="brand-header">
-      <img src="/logo.png" alt="To Easy Solution Logo">
-      <span>To Easy Solution</span>
-    </a>
-
-    <div><span class="error-badge">404 Error</span></div>
-    <div class="error-code">404</div>
-    <h1>Page Not Found</h1>
-    <p>
-      The page or URL you entered does not exist on <strong>To Easy Solution</strong>. It may have been moved, renamed, or typed incorrectly.
-    </p>
-
-    <div class="action-buttons">
-      <a href="/index.html" class="btn-primary">
-        <i class="fas fa-home"></i> Back to Home
-      </a>
-      <a href="https://wa.me/923008285784?text=Hi%20To%20Easy%20Solution!%20I%20need%20help%20finding%20a%20page%20on%20your%20website." target="_blank" rel="noopener noreferrer" class="btn-secondary">
-        <i class="fab fa-whatsapp" style="color: #25D366; font-size: 1.1rem;"></i> Chat on WhatsApp
-      </a>
-    </div>
-
-    <nav class="quick-links" aria-label="Website Navigation">
-      <a href="/index.html">Home</a>
-      <a href="/services.html">Services</a>
-      <a href="/portfolio.html">Portfolio</a>
-      <a href="/learning.html">Learning</a>
-      <a href="/blog.html">Blog</a>
-      <a href="/contact.html">Contact Us</a>
-    </nav>
-  </main>
-
-  <main class="error-card login-card" id="loginCard">
+  <main class="login-card">
     <a href="/index.html" class="brand-header">
       <img src="/logo.png" alt="To Easy Solution Logo">
       <span>To Easy Solution</span>
@@ -396,15 +195,9 @@
   </main>
 
   <script>
-    if (window.__isLoginPage) {
-      document.title = "Login | To Easy Solution";
-      document.getElementById("errorCard").style.display = "none";
-      document.getElementById("loginCard").style.display = "block";
-    }
-
     const EXPECTED_USER = "mzulqarnainch";
-const EXPECTED_PASS_HASH = "adfcff5e4e20930815b1bc2e33fd7c2434e551c00d00ed79c95f5b4e99e7aa52";
-const GITHUB_REPO_URL = "https://github.com/mzulqarnainch/to-easy-solution";
+    const EXPECTED_PASS_HASH = "adfcff5e4e20930815b1bc2e33fd7c2434e551c00d00ed79c95f5b4e99e7aa52";
+    const GITHUB_REPO_URL = "https://github.com/mzulqarnainch/to-easy-solution";
 
     async function sha256(text) {
       const encoder = new TextEncoder();
@@ -424,6 +217,7 @@ const GITHUB_REPO_URL = "https://github.com/mzulqarnainch/to-easy-solution";
 
       if (enteredUser === EXPECTED_USER && enteredHash === EXPECTED_PASS_HASH) {
         errorMsg.style.display = "none";
+        window.location.assign(GITHUB_REPO_URL);
       } else {
         errorMsg.style.display = "block";
       }
