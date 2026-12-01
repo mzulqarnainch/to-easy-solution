@@ -45,15 +45,18 @@
 </head>
 <body>
   <div class="container">
-    <!-- Replace src with your To Easy Solution logo -->
+    <!-- Replace src with your To Easy Solution logo file name -->
     <img src="to-easy-solution-logo.png" alt="To Easy Solution" class="logo">
     <div class="card">
       <p>Welcome to To Easy Solution</p>
-      <form action="/login" method="POST">
+      
+      <!-- THIS IS WHERE IT GOES -->
+      <form action="login.php" method="POST">
         <input type="text" name="username" placeholder="Username" required>
         <input type="password" name="password" placeholder="Password" required>
         <button type="submit">Log in</button>
       </form>
+
     </div>
   </div>
 </body>
