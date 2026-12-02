@@ -99,7 +99,7 @@
       backdrop-filter: blur(12px);
       border: 1px solid rgba(200, 109, 59, 0.25);
       border-radius: 24px;
-      padding: 42px 34px;
+      padding: 40px 34px 32px;
       text-align: center;
       box-shadow: 0 24px 60px rgba(28, 25, 23, 0.10);
       animation: cardEntrance 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -265,7 +265,7 @@
 
     .back-link {
       display: inline-block;
-      margin-top: 20px;
+      margin-top: 18px;
       font-size: 0.86rem;
       font-weight: 600;
       color: #78716C;
@@ -275,6 +275,77 @@
 
     .back-link:hover {
       color: #C86D3B;
+    }
+
+    /* Bottom Social Links Section */
+    .social-footer {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #E7E5E4;
+    }
+
+    .social-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #78716C;
+      margin-bottom: 12px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #FAF6F0;
+      border: 1px solid #E7E5E4;
+      color: #57534E;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .social-btn:hover {
+      background: #C86D3B;
+      border-color: #C86D3B;
+      color: #FFFFFF;
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 8px 18px rgba(200, 109, 59, 0.28);
+    }
+
+    .social-btn.whatsapp:hover {
+      background: #25D366;
+      border-color: #25D366;
+      box-shadow: 0 8px 18px rgba(37, 211, 102, 0.28);
+    }
+
+    .social-btn.linkedin:hover {
+      background: #0A66C2;
+      border-color: #0A66C2;
+      box-shadow: 0 8px 18px rgba(10, 102, 194, 0.28);
+    }
+
+    .social-btn.facebook:hover {
+      background: #1877F2;
+      border-color: #1877F2;
+      box-shadow: 0 8px 18px rgba(24, 119, 242, 0.28);
+    }
+
+    .social-btn.instagram:hover {
+      background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF);
+      border-color: transparent;
+      box-shadow: 0 8px 18px rgba(221, 42, 123, 0.28);
     }
   </style>
 </head>
@@ -316,6 +387,31 @@
     </form>
 
     <a href="/index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Website</a>
+
+    <!-- Bottom Social & Contact Icons -->
+    <div class="social-footer">
+      <div class="social-label">Connect With Us</div>
+      <div class="social-links">
+        <a href="https://wa.me/923008285784" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp" aria-label="WhatsApp" title="WhatsApp">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://www.linkedin.com/company/to-easy-solution" target="_blank" rel="noopener noreferrer" class="social-btn linkedin" aria-label="LinkedIn" title="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61571688200284" target="_blank" rel="noopener noreferrer" class="social-btn facebook" aria-label="Facebook" title="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com/muhammad_ixshfaq/" target="_blank" rel="noopener noreferrer" class="social-btn instagram" aria-label="Instagram" title="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="mailto:info@toeasysolution.com" class="social-btn" aria-label="Email" title="Email Us">
+          <i class="fas fa-envelope"></i>
+        </a>
+        <a href="https://share.google/ro9xQdBQQiIdsyvMj" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Google Location" title="Our Location">
+          <i class="fas fa-map-marker-alt"></i>
+        </a>
+      </div>
+    </div>
   </main>
 
   <script>
@@ -346,7 +442,7 @@
       } else {
         errorMsg.style.display = "block";
         card.classList.remove("shake");
-        void card.offsetWidth; // Restart shake animation
+        void card.offsetWidth;
         card.classList.add("shake");
       }
     });
