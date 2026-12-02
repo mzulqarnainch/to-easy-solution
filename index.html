@@ -339,8 +339,8 @@
 
         <!-- Top-Right Admin Portal Link -->
         <div class="tes-gw-topbar">
-            <a href="https://toeasysolution.com/login" class="tes-gw-portal-btn">
-                <i class="fas fa-globe"></i> Admin
+            <a href="login.html" class="tes-gw-portal-btn">
+                <i class="fas fa-globe"></i> Portal Login
             </a>
         </div>
 
@@ -354,19 +354,18 @@
             <div class="tes-gw-welcome">Welcome to To Easy Solution</div>
 
             <div class="tes-gw-options">
-                <div class="tes-gw-options">
-    <!-- Option 1: Digital Marketing (Shows URL preview on hover & reveals main site) -->
-    <a href="#digital-marketing" class="tes-gw-opt-btn" onclick="openDigitalMarketing()">
-        <i class="fas fa-bullhorn"></i>
-        <span>Digital Marketing</span>
-    </a>
+                <!-- Option 1: Digital Marketing (Opens Full Agency Website) -->
+                <button type="button" class="tes-gw-opt-btn" onclick="openDigitalMarketing()">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Digital Marketing</span>
+                </button>
 
-    <!-- Option 2: E-Commerce (Links to your E-Commerce folder/page) -->
-    <a href="Ecommerce/ecommerce.html" class="tes-gw-opt-btn">
-        <i class="fas fa-shopping-cart"></i>
-        <span>E-Commerce</span>
-    </a>
-</div>
+                <!-- Option 2: E-Commerce (Links directly to ecommerce.html) -->
+                <a href="ecommerce.html" class="tes-gw-opt-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>E-Commerce</span>
+                </a>
+            </div>
         </div>
 
         <!-- Bottom Social Links -->
@@ -826,16 +825,12 @@
     </button>
 
     <script src="script.js"></script>
-   <script>
-    function openDigitalMarketing() {
-        const gw = document.getElementById('tesGatewayScreen');
-        gw.classList.add('tes-gw-hidden');
-        document.body.classList.remove('tes-gw-locked');
-    }
-
-    if (window.location.hash === '#digital-marketing') {
-        openDigitalMarketing();
-    }
-</script>
+    <script>
+        function openDigitalMarketing() {
+            const gw = document.getElementById('tesGatewayScreen');
+            gw.classList.add('tes-gw-hidden');
+            document.body.classList.remove('tes-gw-locked');
+        }
+    </script>
 </body>
 </html>
