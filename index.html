@@ -826,12 +826,16 @@
     </button>
 
     <script src="script.js"></script>
-    <script>
-        function openDigitalMarketing() {
-            const gw = document.getElementById('tesGatewayScreen');
-            gw.classList.add('tes-gw-hidden');
-            document.body.classList.remove('tes-gw-locked');
-        }
-    </script>
+   <script>
+    function openDigitalMarketing() {
+        const gw = document.getElementById('tesGatewayScreen');
+        gw.classList.add('tes-gw-hidden');
+        document.body.classList.remove('tes-gw-locked');
+    }
+
+    if (window.location.hash === '#digital-marketing') {
+        openDigitalMarketing();
+    }
+</script>
 </body>
 </html>
