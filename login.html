@@ -154,7 +154,6 @@
       animation: driftBadge 8s ease-in-out infinite;
     }
 
-    /* Custom Upwork Text Badge */
     .upwork-mark {
       font-weight: 800;
       font-size: 0.95rem;
@@ -172,7 +171,7 @@
     .fi-envelope   { bottom: 10%; right: 16%; color: #C86D3B; animation-delay: -3.5s; }
     .fi-chart      { top: 26%; left: 20%; color: #D99B52; width: 38px; height: 38px; font-size: 1rem; animation-delay: -6s; }
     .fi-bullseye   { bottom: 42%; right: 17%; color: #C86D3B; width: 38px; height: 38px; font-size: 1rem; animation-delay: -2.5s; }
-    .fi-github     { top: 8%; right: 24%; color: #1C1917; width: 38px; height: 38px; font-size: 1rem; animation-delay: -4s; }
+    .fi-web        { top: 8%; right: 24%; color: #C86D3B; width: 38px; height: 38px; font-size: 1rem; animation-delay: -4s; }
     .fi-users      { bottom: 44%; left: 17%; color: #B35C2D; width: 38px; height: 38px; font-size: 1rem; animation-delay: -5s; }
 
     @keyframes driftBadge {
@@ -206,7 +205,7 @@
     .pill-2 { top: 62%; right: 6%; animation-delay: -4.2s; }
 
     @media (max-width: 900px) {
-      .floating-pill, .fi-chart, .fi-bullseye, .fi-github, .fi-users {
+      .floating-pill, .fi-chart, .fi-bullseye, .fi-web, .fi-users {
         display: none;
       }
       .floating-badge-icon {
@@ -621,7 +620,7 @@
   <div class="floating-badge-icon fi-envelope"><i class="fas fa-envelope-open-text"></i></div>
   <div class="floating-badge-icon fi-chart"><i class="fas fa-chart-line"></i></div>
   <div class="floating-badge-icon fi-bullseye"><i class="fas fa-bullseye"></i></div>
-  <div class="floating-badge-icon fi-github"><i class="fab fa-github"></i></div>
+  <div class="floating-badge-icon fi-web"><i class="fas fa-globe"></i></div>
   <div class="floating-badge-icon fi-users"><i class="fas fa-users"></i></div>
 
   <!-- Floating Agency Metric Pills -->
@@ -639,7 +638,7 @@
       <span>To Easy Solution</span>
     </a>
 
-    <div class="login-subtitle">Sign in to manage your Website</div>
+    <div class="login-subtitle">Sign in to access your web portal</div>
 
     <form id="loginForm">
       <div class="input-group">
@@ -663,7 +662,7 @@
       </div>
 
       <button type="submit" class="btn-login" id="loginBtn">
-        <span> Log in to Web</span>
+        <span><i class="fas fa-globe"></i> Log in to Portal</span>
       </button>
 
       <p class="login-error" id="loginError"></p>
@@ -712,7 +711,7 @@
   <script>
     const EXPECTED_USER = "mzulqarnainch";
     const EXPECTED_PASS_HASH = "adfcff5e4e20930815b1bc2e33fd7c2434e551c00d00ed79c95f5b4e99e7aa52";
-    const GITHUB_REPO_URL = "https://github.com/mzulqarnainch/to-easy-solution";
+    const DESTINATION_URL = "https://github.com/mzulqarnainch/to-easy-solution";
 
     // Persistent Lockout & Remember Settings
     const MAX_ATTEMPTS = 2;
@@ -734,14 +733,12 @@
 
     let countdownInterval = null;
 
-    // Load remembered username if saved
     const savedUser = localStorage.getItem(STORAGE_SAVED_USER_KEY);
     if (savedUser) {
       usernameInput.value = savedUser;
       rememberUserCheckbox.checked = true;
     }
 
-    // Show / Hide Password Toggle
     togglePassBtn.addEventListener("click", function () {
       const isPassword = passwordInput.type === "password";
       passwordInput.type = isPassword ? "text" : "password";
@@ -755,7 +752,7 @@
       loginBtn.disabled = disabled;
       loginBtn.querySelector("span").innerHTML = disabled
         ? '<i class="fas fa-lock"></i> Locked'
-        : '<i class="fab fa-github"></i> Log in to Repository';
+        : '<i class="fas fa-globe"></i> Log in to Portal';
     }
 
     function updateLockoutState() {
@@ -829,7 +826,7 @@
         }
 
         errorMsg.style.display = "none";
-        window.location.assign(GITHUB_REPO_URL);
+        window.location.assign(DESTINATION_URL);
       } else {
         let attempts = parseInt(localStorage.getItem(STORAGE_ATTEMPTS_KEY) || "0", 10) + 1;
         localStorage.setItem(STORAGE_ATTEMPTS_KEY, String(attempts));
