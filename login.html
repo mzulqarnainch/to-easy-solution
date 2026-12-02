@@ -188,6 +188,12 @@
       -webkit-user-select: text;
     }
 
+    .input-group input:disabled {
+      background: #F5F5F4;
+      color: #A8A29E;
+      cursor: not-allowed;
+    }
+
     .input-icon {
       padding: 14px 16px;
       background: #FAF6F0;
@@ -220,7 +226,7 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 10px 24px rgba(200, 109, 59, 0.32);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
     }
 
     .btn-login::before {
@@ -236,18 +242,25 @@
       transition: width 0.55s ease, height 0.55s ease;
     }
 
-    .btn-login:hover {
+    .btn-login:hover:not(:disabled) {
       transform: translateY(-2px);
       box-shadow: 0 14px 30px rgba(200, 109, 59, 0.45);
     }
 
-    .btn-login:hover::before {
+    .btn-login:hover:not(:disabled)::before {
       width: 340px;
       height: 340px;
     }
 
-    .btn-login:active {
+    .btn-login:active:not(:disabled) {
       transform: scale(0.98);
+    }
+
+    .btn-login:disabled {
+      background: #A8A29E;
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.85;
     }
 
     .btn-login span {
@@ -261,6 +274,29 @@
       font-weight: 600;
       margin-top: 14px;
       display: none;
+      line-height: 1.45;
+    }
+
+    .lockout-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 10px;
+      color: #B91C1C;
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .lockout-timer {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #991B1B;
     }
 
     .back-link {
@@ -382,8 +418,13 @@
         <span class="input-icon"><i class="fas fa-lock"></i></span>
       </div>
 
-      <button type="submit" class="btn-login"><span>Log in</span></button>
-      <p class="login-error" id="loginError">Invalid username or password.</p>
+      <button type="submit" class="btn-login" id="loginBtn"><span>Log in</span></button>
+      <p class="login-error" id="loginError"></p>
+
+      <div class="lockout-banner" id="lockoutBanner">
+        <i class="fas fa-shield-alt"></i> Security Lock: Too many failed attempts.<br>
+        Try again in <span class="lockout-timer" id="lockoutTimer">05:00</span>
+      </div>
     </form>
 
     <a href="/index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Website</a>
@@ -419,6 +460,71 @@
     const EXPECTED_PASS_HASH = "adfcff5e4e20930815b1bc2e33fd7c2434e551c00d00ed79c95f5b4e99e7aa52";
     const GITHUB_REPO_URL = "https://github.com/mzulqarnainch/to-easy-solution";
 
+    // Persistent Lockout Settings
+    const MAX_ATTEMPTS = 2;
+    const LOCKOUT_DURATION_MS = 5 * 60 * 1000; // 5 minutes
+    const STORAGE_ATTEMPTS_KEY = "tes_login_attempts";
+    const STORAGE_LOCK_UNTIL_KEY = "tes_login_lock_until";
+
+    const usernameInput = document.getElementById("usernameInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const loginBtn = document.getElementById("loginBtn");
+    const errorMsg = document.getElementById("loginError");
+    const lockoutBanner = document.getElementById("lockoutBanner");
+    const lockoutTimer = document.getElementById("lockoutTimer");
+    const card = document.getElementById("loginCard");
+
+    let countdownInterval = null;
+
+    function setFormDisabled(disabled) {
+      usernameInput.disabled = disabled;
+      passwordInput.disabled = disabled;
+      loginBtn.disabled = disabled;
+      loginBtn.querySelector("span").textContent = disabled ? "Locked" : "Log in";
+    }
+
+    function updateLockoutState() {
+      const lockUntil = parseInt(localStorage.getItem(STORAGE_LOCK_UNTIL_KEY) || "0", 10);
+      const now = Date.now();
+
+      if (lockUntil > now) {
+        const remainingMs = lockUntil - now;
+        const totalSeconds = Math.ceil(remainingMs / 1000);
+        const mins = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+        const secs = String(totalSeconds % 60).padStart(2, "0");
+
+        setFormDisabled(true);
+        errorMsg.style.display = "none";
+        lockoutBanner.style.display = "block";
+        lockoutTimer.textContent = `${mins}:${secs}`;
+        return true;
+      } else {
+        // Lock expired — reset lockout
+        if (lockUntil !== 0) {
+          localStorage.removeItem(STORAGE_LOCK_UNTIL_KEY);
+          localStorage.removeItem(STORAGE_ATTEMPTS_KEY);
+        }
+        setFormDisabled(false);
+        lockoutBanner.style.display = "none";
+        if (countdownInterval) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+        return false;
+      }
+    }
+
+    function startLockoutCountdown() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      updateLockoutState();
+      countdownInterval = setInterval(updateLockoutState, 1000);
+    }
+
+    // Check immediately on page load (persists across refresh/reopen)
+    if (updateLockoutState()) {
+      startLockoutCountdown();
+    }
+
     async function sha256(text) {
       const encoder = new TextEncoder();
       const data = encoder.encode(text);
@@ -429,21 +535,39 @@
 
     document.getElementById("loginForm").addEventListener("submit", async function (e) {
       e.preventDefault();
-      const enteredUser = document.getElementById("usernameInput").value.trim();
-      const enteredPass = document.getElementById("passwordInput").value;
-      const errorMsg = document.getElementById("loginError");
-      const card = document.getElementById("loginCard");
 
+      // Block submission if still locked
+      if (updateLockoutState()) {
+        startLockoutCountdown();
+        return;
+      }
+
+      const enteredUser = usernameInput.value.trim();
+      const enteredPass = passwordInput.value;
       const enteredHash = await sha256(enteredPass);
 
       if (enteredUser === EXPECTED_USER && enteredHash === EXPECTED_PASS_HASH) {
+        localStorage.removeItem(STORAGE_ATTEMPTS_KEY);
+        localStorage.removeItem(STORAGE_LOCK_UNTIL_KEY);
         errorMsg.style.display = "none";
         window.location.assign(GITHUB_REPO_URL);
       } else {
-        errorMsg.style.display = "block";
+        let attempts = parseInt(localStorage.getItem(STORAGE_ATTEMPTS_KEY) || "0", 10) + 1;
+        localStorage.setItem(STORAGE_ATTEMPTS_KEY, String(attempts));
+
         card.classList.remove("shake");
         void card.offsetWidth;
         card.classList.add("shake");
+
+        if (attempts >= MAX_ATTEMPTS) {
+          const lockUntil = Date.now() + LOCKOUT_DURATION_MS;
+          localStorage.setItem(STORAGE_LOCK_UNTIL_KEY, String(lockUntil));
+          startLockoutCountdown();
+        } else {
+          const remainingAttempts = MAX_ATTEMPTS - attempts;
+          errorMsg.textContent = `Invalid username or password. (${remainingAttempts} attempt remaining before 5-minute lock)`;
+          errorMsg.style.display = "block";
+        }
       }
     });
   </script>
