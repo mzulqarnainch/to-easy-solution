@@ -8,7 +8,7 @@
     <link rel="canonical" href="https://toeasysolution.com/">
     <meta name="google-site-verification" content="W6bohJSzX2D7-2wvBZaO-RDfSIpdfQzZ1fk7lxvx3VU" />
     <link rel="icon" type="image/png" href="logo.png">
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <script type="application/ld+json">
@@ -29,8 +29,479 @@
       "description": "B2B Lead Generation, Business & Sales Development, LinkedIn Outreach, Email Marketing, CRM Management, Data Entry, and Meta & Google Ads agency."
     }
     </script>
+
+    <!-- GATEWAY ENTRY SCREEN STYLES -->
+    <style>
+        body.tes-gw-locked {
+            overflow: hidden;
+        }
+
+        .tes-gw-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background-color: #1C1613;
+            color: #FAF6F0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .tes-gw-overlay.tes-gw-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Animated Full-Screen Backdrop */
+        .tes-gw-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+            transform: scale(1.04);
+            animation: tesGwZoom 22s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes tesGwZoom {
+            0% { transform: scale(1.02); }
+            100% { transform: scale(1.09); }
+        }
+
+        .tes-gw-shade {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(200, 109, 59, 0.24) 0%, rgba(24, 18, 15, 0.84) 68%, rgba(18, 13, 11, 0.95) 100%),
+                linear-gradient(180deg, rgba(22, 17, 14, 0.65) 0%, rgba(28, 20, 16, 0.78) 60%, rgba(200, 109, 59, 0.22) 100%);
+        }
+
+        .tes-gw-horizon {
+            position: absolute;
+            bottom: -90px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85vw;
+            height: 220px;
+            background: radial-gradient(ellipse at center, rgba(224, 145, 69, 0.36) 0%, rgba(200, 109, 59, 0.12) 50%, transparent 75%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Floating Micro Icons */
+        .tes-gw-float {
+            position: absolute;
+            z-index: 2;
+            pointer-events: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(250, 246, 240, 0.07);
+            border: 1px solid rgba(246, 194, 107, 0.2);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(246, 194, 107, 0.5);
+            font-size: 1.05rem;
+            animation: tesGwFloat 9s ease-in-out infinite;
+        }
+        .tes-gw-f1 { top: 12%; left: 8%; animation-delay: 0s; }
+        .tes-gw-f2 { top: 14%; right: 8%; animation-delay: -2s; }
+        .tes-gw-f3 { top: 46%; left: 5%; animation-delay: -4s; }
+        .tes-gw-f4 { top: 46%; right: 5%; animation-delay: -6s; }
+        .tes-gw-f5 { bottom: 16%; left: 10%; animation-delay: -1.5s; }
+        .tes-gw-f6 { bottom: 16%; right: 10%; animation-delay: -3.5s; }
+
+        @keyframes tesGwFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(6deg); }
+        }
+
+        /* Top-Right Portal Login Button */
+        .tes-gw-topbar {
+            position: absolute;
+            top: 22px;
+            right: 26px;
+            z-index: 4;
+        }
+
+        .tes-gw-portal-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 16px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #E09145, #C86D3B);
+            color: #FFFFFF;
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(200, 109, 59, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .tes-gw-portal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(224, 145, 69, 0.5);
+        }
+
+        /* Center Content */
+        .tes-gw-center {
+            position: relative;
+            z-index: 3;
+            max-width: 840px;
+            width: 100%;
+            text-align: center;
+            padding: 16px;
+            animation: tesGwFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes tesGwFadeUp {
+            0% { opacity: 0; transform: translateY(22px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .tes-gw-lockup {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .tes-gw-lockup img {
+            height: 68px;
+            width: auto;
+            border-radius: 14px;
+            background: #FAF6F0;
+            padding: 5px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(246, 194, 107, 0.45);
+        }
+
+        .tes-gw-brand-name {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.9rem, 4.2vw, 2.85rem);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #FAF6F0;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+        }
+
+        .tes-gw-welcome {
+            font-size: clamp(1.45rem, 3.3vw, 2.3rem);
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 36px;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Two Side-by-Side Option Buttons */
+        .tes-gw-options {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(250px, 325px));
+            justify-content: center;
+            gap: 32px;
+        }
+
+        .tes-gw-opt-btn {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 28px;
+            border-radius: 10px;
+            border: 2px solid #F6C26B;
+            background: rgba(28, 22, 19, 0.62);
+            backdrop-filter: blur(8px);
+            color: #F6C26B;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+            transition: transform 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .tes-gw-opt-btn::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: linear-gradient(135deg, #C86D3B, #E09145);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s ease, height 0.5s ease;
+            z-index: 0;
+        }
+
+        .tes-gw-opt-btn:hover {
+            color: #FFFFFF;
+            border-color: #E09145;
+            transform: translateY(-4px);
+            box-shadow: 0 16px 36px rgba(200, 109, 59, 0.48);
+        }
+
+        .tes-gw-opt-btn:hover::before {
+            width: 440px;
+            height: 440px;
+        }
+
+        .tes-gw-opt-btn i,
+        .tes-gw-opt-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* E-Commerce Division Card inside Gateway */
+        .tes-gw-ecom-panel {
+            display: none;
+            max-width: 580px;
+            margin: 0 auto;
+            background: rgba(250, 246, 240, 0.97);
+            color: #1C1917;
+            border-radius: 22px;
+            padding: 32px 28px;
+            border: 2px solid #F6C26B;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            animation: tesGwFadeUp 0.4s ease forwards;
+        }
+
+        .tes-gw-ecom-panel.active {
+            display: block;
+        }
+
+        .tes-gw-ecom-panel h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.75rem;
+            color: #1C1917;
+            margin-bottom: 10px;
+        }
+
+        .tes-gw-ecom-panel p {
+            color: #57534E;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .tes-gw-ecom-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .tes-gw-ecom-tags span {
+            background: #FAF6F0;
+            border: 1px solid rgba(200, 109, 59, 0.25);
+            color: #C86D3B;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+
+        .tes-gw-ecom-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tes-gw-wa-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #C86D3B, #E09145);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 0.94rem;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(200, 109, 59, 0.3);
+        }
+
+        .tes-gw-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: 1.5px solid #D6D3D1;
+            background: #FFFFFF;
+            color: #44403C;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        /* Bottom Social Bar on Gateway */
+        .tes-gw-socials {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(28, 22, 19, 0.68);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(246, 194, 107, 0.22);
+        }
+
+        .tes-gw-socials a {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #FAF6F0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .tes-gw-socials a:hover {
+            background: #C86D3B;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 680px) {
+            .tes-gw-lockup {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .tes-gw-lockup img {
+                height: 58px;
+            }
+            .tes-gw-options {
+                grid-template-columns: 1fr;
+                max-width: 320px;
+                margin: 0 auto;
+                gap: 16px;
+            }
+            .tes-gw-float {
+                display: none;
+            }
+        }
+    </style>
 </head>
-<body>
+<body class="tes-gw-locked">
+
+    <!-- =========================================================
+         GATEWAY ENTRY SCREEN (LOGO + DIGITAL MARKETING / E-COMMERCE)
+         ========================================================= -->
+    <section class="tes-gw-overlay" id="tesGatewayScreen" aria-label="Choose Division">
+        <div class="tes-gw-bg"></div>
+        <div class="tes-gw-shade"></div>
+        <div class="tes-gw-horizon"></div>
+
+        <!-- Subtle Floating Icons -->
+        <div class="tes-gw-float tes-gw-f1"><i class="fab fa-linkedin-in"></i></div>
+        <div class="tes-gw-float tes-gw-f2"><i class="fas fa-shopping-bag"></i></div>
+        <div class="tes-gw-float tes-gw-f3"><i class="fab fa-meta"></i></div>
+        <div class="tes-gw-float tes-gw-f4"><i class="fas fa-chart-line"></i></div>
+        <div class="tes-gw-float tes-gw-f5"><i class="fab fa-instagram"></i></div>
+        <div class="tes-gw-float tes-gw-f6"><i class="fab fa-google"></i></div>
+
+        <!-- Top-Right Admin Portal Link -->
+        <div class="tes-gw-topbar">
+            <a href="login.html" class="tes-gw-portal-btn">
+                <i class="fas fa-globe"></i> Portal Login
+            </a>
+        </div>
+
+        <!-- Center Brand & Two Options -->
+        <div class="tes-gw-center" id="tesGwMainView">
+            <div class="tes-gw-lockup">
+                <img src="logo.png" alt="To Easy Solution Logo">
+                <div class="tes-gw-brand-name">To Easy Solution</div>
+            </div>
+
+            <div class="tes-gw-welcome">Welcome to To Easy Solution</div>
+
+            <div class="tes-gw-options">
+                <!-- Option 1: Digital Marketing (Opens Full Agency Website) -->
+                <button type="button" class="tes-gw-opt-btn" onclick="openDigitalMarketing()">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Digital Marketing</span>
+                </button>
+
+                <!-- Option 2: E-Commerce (Opens E-Commerce Division Panel — or replace with href="ecommerce.html" when ready) -->
+                <button type="button" class="tes-gw-opt-btn" onclick="openEcommercePanel()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>E-Commerce</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- E-Commerce Division Quick View -->
+        <div class="tes-gw-center" id="tesGwEcomView" style="display: none;">
+            <div class="tes-gw-ecom-panel active">
+                <img src="logo.png" alt="To Easy Solution Logo" style="height: 52px; border-radius: 10px; margin-bottom: 10px;">
+                <h2>E-Commerce Growth Solutions</h2>
+                <p>Scale your online store with high-converting Meta &amp; Google Shopping Ads, product listing optimization, store management, and customer retention workflows.</p>
+                <div class="tes-gw-ecom-tags">
+                    <span>Shopify &amp; WooCommerce</span>
+                    <span>Meta &amp; Google Shopping Ads</span>
+                    <span>Product Research &amp; Listing</span>
+                    <span>Store Operations</span>
+                </div>
+                <div class="tes-gw-ecom-actions">
+                    <a href="https://wa.me/923008285784?text=Hello%20To%20Easy%20Solution%2C%20I%20am%20interested%20in%20your%20E-Commerce%20Solutions." target="_blank" rel="noopener" class="tes-gw-wa-btn">
+                        <i class="fab fa-whatsapp"></i> Chat for E-Commerce Quote
+                    </a>
+                    <button type="button" class="tes-gw-back-btn" onclick="backToGatewayOptions()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Social Links -->
+        <div class="tes-gw-socials">
+            <a href="https://www.linkedin.com/company/to-easy-solution" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61571688200284" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/muhammad_ixshfaq/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://wa.me/923008285784" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="https://share.google/ro9xQdBQQiIdsyvMj" target="_blank" rel="noopener" title="Google Maps Location" aria-label="Google Maps Location">
+                <i class="fas fa-location-dot"></i>
+            </a>
+            <a href="mailto:info@toeasysolution.com" title="Email Us" aria-label="Email Us">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+    </section>
+    <!-- =========================================================
+         END GATEWAY ENTRY SCREEN
+         ========================================================= -->
 
     <!-- EXTRA SMALL FLOATING PARTICLES & MICRO-ICONS -->
     <span class="micro-float dot-particle dot-1" aria-hidden="true"></span>
@@ -92,7 +563,7 @@
             <li><a class="nav-item" href="learning.html">Learning</a></li>
             <li><a class="nav-item" href="team.html">Team</a></li>
             <li><a class="nav-item" href="contact.html">Contact Us</a></li>
-            <li><a class="nav-item" href="https://www.toeasysolution.com/login">Admin</a></li>
+            <li><a class="nav-item" href="login.html">Admin</a></li>
         </ul>
     </nav>
 
@@ -463,5 +934,22 @@
     </button>
 
     <script src="script.js"></script>
+    <script>
+        function openDigitalMarketing() {
+            const gw = document.getElementById('tesGatewayScreen');
+            gw.classList.add('tes-gw-hidden');
+            document.body.classList.remove('tes-gw-locked');
+        }
+
+        function openEcommercePanel() {
+            document.getElementById('tesGwMainView').style.display = 'none';
+            document.getElementById('tesGwEcomView').style.display = 'block';
+        }
+
+        function backToGatewayOptions() {
+            document.getElementById('tesGwEcomView').style.display = 'none';
+            document.getElementById('tesGwMainView').style.display = 'block';
+        }
+    </script>
 </body>
 </html>
