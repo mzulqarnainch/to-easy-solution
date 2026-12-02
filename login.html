@@ -22,6 +22,11 @@
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #FAF6F0;
+      background-image:
+        radial-gradient(rgba(200, 109, 59, 0.12) 1px, transparent 1px),
+        radial-gradient(rgba(217, 155, 82, 0.08) 1px, #FAF6F0 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
       color: #1C1917;
       min-height: 100vh;
       display: flex;
@@ -32,91 +37,209 @@
       overflow: hidden;
     }
 
-    /* Animated Ambient Background Blobs */
+    /* =========================================
+       AMBIENT BACKGROUND BLOBS & GEOMETRIC SHAPES
+       ========================================= */
     .bg-shape {
       position: fixed;
       border-radius: 50%;
       pointer-events: none;
       z-index: 0;
-      animation: floatBlob 10s ease-in-out infinite;
+      animation: floatBlob 11s ease-in-out infinite;
     }
     .shape-1 {
-      width: 300px;
-      height: 300px;
+      width: 340px;
+      height: 340px;
       background: radial-gradient(circle, rgba(200, 109, 59, 0.22), transparent 70%);
-      top: 5%;
-      left: 5%;
+      top: -4%;
+      left: 2%;
     }
     .shape-2 {
-      width: 360px;
-      height: 360px;
+      width: 400px;
+      height: 400px;
       background: radial-gradient(circle, rgba(217, 155, 82, 0.20), transparent 70%);
-      bottom: 4%;
-      right: 4%;
+      bottom: -6%;
+      right: 2%;
       animation-delay: -4s;
     }
     .shape-3 {
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(200, 109, 59, 0.14), transparent 70%);
+      top: 60%;
+      left: 8%;
+      animation-delay: -7s;
+    }
+    .shape-4 {
       width: 220px;
       height: 220px;
-      background: radial-gradient(circle, rgba(200, 109, 59, 0.14), transparent 70%);
-      top: 55%;
-      left: 14%;
-      animation-delay: -7s;
+      background: radial-gradient(circle, rgba(217, 155, 82, 0.16), transparent 70%);
+      top: 10%;
+      right: 12%;
+      animation-delay: -2s;
     }
 
     @keyframes floatBlob {
       0%, 100% { transform: translate(0px, 0px) scale(1); }
-      50% { transform: translate(18px, -24px) scale(1.06); }
+      50% { transform: translate(20px, -26px) scale(1.07); }
     }
 
-    /* Floating Platform & Geometric Icons */
-    .floating-item {
+    /* Geometric Rings & Floating Diamonds */
+    .geo-shape {
       position: fixed;
-      color: rgba(200, 109, 59, 0.18);
-      font-size: 1.6rem;
       pointer-events: none;
       z-index: 1;
-      animation: driftIcon 9s ease-in-out infinite;
+      border: 2px solid rgba(200, 109, 59, 0.16);
+      animation: spinSlow 24s linear infinite;
     }
-    .f-1 { top: 16%; left: 18%; animation-delay: 0s; }
-    .f-2 { top: 22%; right: 18%; animation-delay: -2s; font-size: 1.8rem; }
-    .f-3 { bottom: 20%; left: 22%; animation-delay: -4s; }
-    .f-4 { bottom: 18%; right: 20%; animation-delay: -6s; font-size: 1.7rem; }
-    .f-5 { top: 48%; right: 10%; animation-delay: -3s; font-size: 1.3rem; }
-
-    @keyframes driftIcon {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-18px) rotate(12deg); }
+    .geo-ring-1 {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      top: 14%;
+      left: 28%;
+      border-style: dashed;
+    }
+    .geo-ring-2 {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      bottom: 12%;
+      right: 26%;
+      border-color: rgba(217, 155, 82, 0.22);
+      animation-direction: reverse;
+    }
+    .geo-square-1 {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      top: 72%;
+      left: 24%;
+      transform: rotate(25deg);
+    }
+    .geo-square-2 {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      top: 24%;
+      right: 28%;
+      border-color: rgba(217, 155, 82, 0.24);
+      animation-direction: reverse;
     }
 
-    /* Login Card Entrance & Animated Glow Border */
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(180deg) translateY(-10px); }
+      100% { transform: rotate(360deg) translateY(0px); }
+    }
+
+    /* =========================================
+       FLOATING PLATFORM & AGENCY ICONS
+       ========================================= */
+    .floating-badge-icon {
+      position: fixed;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(200, 109, 59, 0.16);
+      box-shadow: 0 8px 20px rgba(28, 25, 23, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      pointer-events: none;
+      z-index: 1;
+      animation: driftBadge 8s ease-in-out infinite;
+    }
+
+    /* Custom Upwork Text Badge */
+    .upwork-mark {
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.04em;
+      color: #14A800;
+    }
+
+    .fi-linkedin   { top: 10%; left: 10%; color: #0A66C2; animation-delay: 0s; }
+    .fi-instagram  { top: 16%; right: 10%; color: #E1306C; animation-delay: -1.5s; }
+    .fi-upwork     { top: 36%; left: 7%; animation-delay: -3s; }
+    .fi-facebook   { top: 42%; right: 8%; color: #1877F2; animation-delay: -4.5s; }
+    .fi-meta       { bottom: 28%; left: 11%; color: #0668E1; animation-delay: -2s; }
+    .fi-google     { bottom: 26%; right: 11%; color: #EA4335; animation-delay: -5.5s; }
+    .fi-whatsapp   { bottom: 10%; left: 16%; color: #25D366; animation-delay: -1s; }
+    .fi-envelope   { bottom: 10%; right: 16%; color: #C86D3B; animation-delay: -3.5s; }
+    .fi-chart      { top: 26%; left: 20%; color: #D99B52; width: 38px; height: 38px; font-size: 1rem; animation-delay: -6s; }
+    .fi-bullseye   { bottom: 42%; right: 17%; color: #C86D3B; width: 38px; height: 38px; font-size: 1rem; animation-delay: -2.5s; }
+    .fi-github     { top: 8%; right: 24%; color: #1C1917; width: 38px; height: 38px; font-size: 1rem; animation-delay: -4s; }
+    .fi-users      { bottom: 44%; left: 17%; color: #B35C2D; width: 38px; height: 38px; font-size: 1rem; animation-delay: -5s; }
+
+    @keyframes driftBadge {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(6deg); }
+    }
+
+    /* Floating Mini Agency Metric Pills (Desktop) */
+    .floating-pill {
+      position: fixed;
+      z-index: 1;
+      pointer-events: none;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(200, 109, 59, 0.18);
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #44403C;
+      box-shadow: 0 10px 24px rgba(28, 25, 23, 0.06);
+      animation: driftBadge 9.5s ease-in-out infinite;
+    }
+    .floating-pill i {
+      color: #C86D3B;
+    }
+    .pill-1 { top: 58%; left: 6%; animation-delay: -1.8s; }
+    .pill-2 { top: 62%; right: 6%; animation-delay: -4.2s; }
+
+    @media (max-width: 900px) {
+      .floating-pill, .fi-chart, .fi-bullseye, .fi-github, .fi-users {
+        display: none;
+      }
+      .floating-badge-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+        opacity: 0.75;
+      }
+    }
+
+    /* =========================================
+       MAIN LOGIN CARD & COMPONENTS
+       ========================================= */
     .login-card {
       position: relative;
-      z-index: 2;
-      max-width: 420px;
+      z-index: 3;
+      max-width: 430px;
       width: 100%;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
       border: 1px solid rgba(200, 109, 59, 0.25);
-      border-radius: 24px;
-      padding: 40px 34px 32px;
+      border-radius: 26px;
+      padding: 36px 32px 28px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(28, 25, 23, 0.10);
+      box-shadow: 0 26px 65px rgba(28, 25, 23, 0.11);
       animation: cardEntrance 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes cardEntrance {
-      0% {
-        opacity: 0;
-        transform: translateY(28px) scale(0.96);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(28px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Shake Animation for Invalid Password */
     .login-card.shake {
       animation: cardShake 0.42s ease-in-out;
     }
@@ -127,16 +250,47 @@
       40%, 80% { transform: translateX(8px); }
     }
 
-    /* Brand Header */
-    .brand-header {
+    /* Top Security Status Pill */
+    .security-pill {
       display: inline-flex;
       align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(200, 109, 59, 0.1);
+      color: #C86D3B;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16A34A;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.75; }
+    }
+
+    /* Brand Header */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       gap: 10px;
       text-decoration: none;
       color: #1C1917;
       font-weight: 800;
-      font-size: 1.2rem;
-      margin-bottom: 18px;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
       transition: transform 0.25s ease;
     }
 
@@ -152,19 +306,19 @@
     }
 
     .login-subtitle {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: #44403C;
-      margin-bottom: 24px;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: #57534E;
+      margin-bottom: 22px;
     }
 
-    /* Animated Input Fields */
+    /* Input Fields with Eye Toggle */
     .input-group {
       display: flex;
       align-items: center;
       border: 1.5px solid #D6D3D1;
       border-radius: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       overflow: hidden;
       background: #FFFFFF;
       transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
@@ -180,7 +334,7 @@
       flex: 1;
       border: none;
       outline: none;
-      padding: 14px 16px;
+      padding: 13px 15px;
       font-family: inherit;
       font-size: 0.95rem;
       color: #1C1917;
@@ -194,8 +348,22 @@
       cursor: not-allowed;
     }
 
+    .toggle-pass-btn {
+      background: transparent;
+      border: none;
+      padding: 0 12px;
+      color: #78716C;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
+
+    .toggle-pass-btn:hover {
+      color: #C86D3B;
+    }
+
     .input-icon {
-      padding: 14px 16px;
+      padding: 13px 16px;
       background: #FAF6F0;
       color: #C86D3B;
       border-left: 1px solid #E7E5E4;
@@ -210,13 +378,46 @@
       color: #FFFFFF;
     }
 
+    /* Meta Row: Remember Username + Shield Info */
+    .form-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #57534E;
+      margin-bottom: 16px;
+      padding: 0 2px;
+    }
+
+    .remember-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .remember-label input {
+      accent-color: #C86D3B;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .sha-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      color: #78716C;
+    }
+
     /* Glowing Bubble Hover Button */
     .btn-login {
       position: relative;
       overflow: hidden;
       width: 100%;
       padding: 14px;
-      margin-top: 8px;
       background: linear-gradient(135deg, #C86D3B, #E09145);
       color: #FFFFFF;
       border: none;
@@ -266,13 +467,16 @@
     .btn-login span {
       position: relative;
       z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .login-error {
       color: #DC2626;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      margin-top: 14px;
+      margin-top: 12px;
       display: none;
       line-height: 1.45;
     }
@@ -283,9 +487,9 @@
       padding: 12px 14px;
       background: #FEF2F2;
       border: 1px solid #FECACA;
-      border-radius: 10px;
+      border-radius: 12px;
       color: #B91C1C;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       line-height: 1.5;
     }
@@ -293,53 +497,60 @@
     .lockout-timer {
       display: inline-block;
       margin-top: 4px;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: #991B1B;
     }
 
-    .back-link {
-      display: inline-block;
+    /* Quick Navigation & Back Link */
+    .card-nav {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
       margin-top: 18px;
-      font-size: 0.86rem;
+      font-size: 0.83rem;
       font-weight: 600;
+    }
+
+    .card-nav a {
       color: #78716C;
       text-decoration: none;
       transition: color 0.2s ease;
     }
 
-    .back-link:hover {
+    .card-nav a:hover {
       color: #C86D3B;
     }
 
     /* Bottom Social Links Section */
     .social-footer {
-      margin-top: 22px;
-      padding-top: 18px;
+      margin-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid #E7E5E4;
     }
 
     .social-label {
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: #78716C;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .social-links {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       flex-wrap: wrap;
     }
 
     .social-btn {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: #FAF6F0;
       border: 1px solid #E7E5E4;
@@ -348,7 +559,7 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
@@ -387,25 +598,48 @@
 </head>
 <body oncontextmenu="return false;">
 
-  <!-- Animated Background Shapes -->
+  <!-- Animated Ambient Background Blobs -->
   <div class="bg-shape shape-1"></div>
   <div class="bg-shape shape-2"></div>
   <div class="bg-shape shape-3"></div>
+  <div class="bg-shape shape-4"></div>
 
-  <!-- Floating Ambient Icons -->
-  <i class="fab fa-linkedin floating-item f-1"></i>
-  <i class="fab fa-instagram floating-item f-2"></i>
-  <i class="fab fa-meta floating-item f-3"></i>
-  <i class="fab fa-github floating-item f-4"></i>
-  <i class="fas fa-sparkles floating-item f-5"></i>
+  <!-- Rotating Geometric Shapes -->
+  <div class="geo-shape geo-ring-1"></div>
+  <div class="geo-shape geo-ring-2"></div>
+  <div class="geo-shape geo-square-1"></div>
+  <div class="geo-shape geo-square-2"></div>
 
+  <!-- Floating Platform & Agency Icons -->
+  <div class="floating-badge-icon fi-linkedin"><i class="fab fa-linkedin-in"></i></div>
+  <div class="floating-badge-icon fi-instagram"><i class="fab fa-instagram"></i></div>
+  <div class="floating-badge-icon fi-upwork"><span class="upwork-mark">Up</span></div>
+  <div class="floating-badge-icon fi-facebook"><i class="fab fa-facebook-f"></i></div>
+  <div class="floating-badge-icon fi-meta"><i class="fab fa-meta"></i></div>
+  <div class="floating-badge-icon fi-google"><i class="fab fa-google"></i></div>
+  <div class="floating-badge-icon fi-whatsapp"><i class="fab fa-whatsapp"></i></div>
+  <div class="floating-badge-icon fi-envelope"><i class="fas fa-envelope-open-text"></i></div>
+  <div class="floating-badge-icon fi-chart"><i class="fas fa-chart-line"></i></div>
+  <div class="floating-badge-icon fi-bullseye"><i class="fas fa-bullseye"></i></div>
+  <div class="floating-badge-icon fi-github"><i class="fab fa-github"></i></div>
+  <div class="floating-badge-icon fi-users"><i class="fas fa-users"></i></div>
+
+  <!-- Floating Agency Metric Pills -->
+  <div class="floating-pill pill-1"><i class="fas fa-bolt"></i> Lead Generation &amp; Outreach</div>
+  <div class="floating-pill pill-2"><i class="fas fa-globe"></i> 500+ Global Clients</div>
+
+  <!-- Main Login Card -->
   <main class="login-card" id="loginCard">
+    <div class="security-pill">
+      <span class="status-dot"></span> Admin Portal Access
+    </div>
+
     <a href="/index.html" class="brand-header">
       <img src="/logo.png" alt="To Easy Solution Logo">
       <span>To Easy Solution</span>
     </a>
 
-    <div class="login-subtitle">Welcome to To Easy Solution</div>
+    <div class="login-subtitle">Sign in to manage your repository</div>
 
     <form id="loginForm">
       <div class="input-group">
@@ -415,10 +649,23 @@
 
       <div class="input-group">
         <input type="password" id="passwordInput" placeholder="Password" required autocomplete="current-password">
+        <button type="button" class="toggle-pass-btn" id="togglePassBtn" aria-label="Show or hide password" title="Show/Hide Password">
+          <i class="fas fa-eye" id="togglePassIcon"></i>
+        </button>
         <span class="input-icon"><i class="fas fa-lock"></i></span>
       </div>
 
-      <button type="submit" class="btn-login" id="loginBtn"><span>Log in</span></button>
+      <div class="form-meta">
+        <label class="remember-label">
+          <input type="checkbox" id="rememberUser"> Remember username
+        </label>
+        <span class="sha-tag"><i class="fas fa-shield-halved"></i> 2-Try Guard</span>
+      </div>
+
+      <button type="submit" class="btn-login" id="loginBtn">
+        <span><i class="fab fa-github"></i> Log in to Repository</span>
+      </button>
+
       <p class="login-error" id="loginError"></p>
 
       <div class="lockout-banner" id="lockoutBanner">
@@ -427,22 +674,29 @@
       </div>
     </form>
 
-    <a href="/index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Website</a>
+    <!-- Quick Site Navigation -->
+    <nav class="card-nav" aria-label="Quick Links">
+      <a href="/index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="/services.html">Services</a>
+      <a href="/portfolio.html">Portfolio</a>
+      <a href="/blog.html">Blog</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
 
     <!-- Bottom Social & Contact Icons -->
     <div class="social-footer">
-      <div class="social-label">Connect With Us</div>
+      <div class="social-label">Connect With To Easy Solution</div>
       <div class="social-links">
         <a href="https://wa.me/923008285784" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp" aria-label="WhatsApp" title="WhatsApp">
           <i class="fab fa-whatsapp"></i>
         </a>
-        <a href="https://www.linkedin.com/company/to-easy-solution" target="_blank" rel="noopener noreferrer" class="social-btn linkedin" aria-label="LinkedIn" title="LinkedIn">
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn linkedin" aria-label="LinkedIn" title="LinkedIn">
           <i class="fab fa-linkedin-in"></i>
         </a>
-        <a href="https://www.facebook.com/profile.php?id=61571688200284" target="_blank" rel="noopener noreferrer" class="social-btn facebook" aria-label="Facebook" title="Facebook">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn facebook" aria-label="Facebook" title="Facebook">
           <i class="fab fa-facebook-f"></i>
         </a>
-        <a href="https://www.instagram.com/muhammad_ixshfaq/" target="_blank" rel="noopener noreferrer" class="social-btn instagram" aria-label="Instagram" title="Instagram">
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn instagram" aria-label="Instagram" title="Instagram">
           <i class="fab fa-instagram"></i>
         </a>
         <a href="mailto:info@toeasysolution.com" class="social-btn" aria-label="Email" title="Email Us">
@@ -460,14 +714,18 @@
     const EXPECTED_PASS_HASH = "adfcff5e4e20930815b1bc2e33fd7c2434e551c00d00ed79c95f5b4e99e7aa52";
     const GITHUB_REPO_URL = "https://github.com/mzulqarnainch/to-easy-solution";
 
-    // Persistent Lockout Settings
+    // Persistent Lockout & Remember Settings
     const MAX_ATTEMPTS = 2;
     const LOCKOUT_DURATION_MS = 5 * 60 * 1000; // 5 minutes
     const STORAGE_ATTEMPTS_KEY = "tes_login_attempts";
     const STORAGE_LOCK_UNTIL_KEY = "tes_login_lock_until";
+    const STORAGE_SAVED_USER_KEY = "tes_saved_username";
 
     const usernameInput = document.getElementById("usernameInput");
     const passwordInput = document.getElementById("passwordInput");
+    const rememberUserCheckbox = document.getElementById("rememberUser");
+    const togglePassBtn = document.getElementById("togglePassBtn");
+    const togglePassIcon = document.getElementById("togglePassIcon");
     const loginBtn = document.getElementById("loginBtn");
     const errorMsg = document.getElementById("loginError");
     const lockoutBanner = document.getElementById("lockoutBanner");
@@ -476,11 +734,28 @@
 
     let countdownInterval = null;
 
+    // Load remembered username if saved
+    const savedUser = localStorage.getItem(STORAGE_SAVED_USER_KEY);
+    if (savedUser) {
+      usernameInput.value = savedUser;
+      rememberUserCheckbox.checked = true;
+    }
+
+    // Show / Hide Password Toggle
+    togglePassBtn.addEventListener("click", function () {
+      const isPassword = passwordInput.type === "password";
+      passwordInput.type = isPassword ? "text" : "password";
+      togglePassIcon.className = isPassword ? "fas fa-eye-slash" : "fas fa-eye";
+    });
+
     function setFormDisabled(disabled) {
       usernameInput.disabled = disabled;
       passwordInput.disabled = disabled;
+      togglePassBtn.disabled = disabled;
       loginBtn.disabled = disabled;
-      loginBtn.querySelector("span").textContent = disabled ? "Locked" : "Log in";
+      loginBtn.querySelector("span").innerHTML = disabled
+        ? '<i class="fas fa-lock"></i> Locked'
+        : '<i class="fab fa-github"></i> Log in to Repository';
     }
 
     function updateLockoutState() {
@@ -499,7 +774,6 @@
         lockoutTimer.textContent = `${mins}:${secs}`;
         return true;
       } else {
-        // Lock expired — reset lockout
         if (lockUntil !== 0) {
           localStorage.removeItem(STORAGE_LOCK_UNTIL_KEY);
           localStorage.removeItem(STORAGE_ATTEMPTS_KEY);
@@ -520,7 +794,6 @@
       countdownInterval = setInterval(updateLockoutState, 1000);
     }
 
-    // Check immediately on page load (persists across refresh/reopen)
     if (updateLockoutState()) {
       startLockoutCountdown();
     }
@@ -536,7 +809,6 @@
     document.getElementById("loginForm").addEventListener("submit", async function (e) {
       e.preventDefault();
 
-      // Block submission if still locked
       if (updateLockoutState()) {
         startLockoutCountdown();
         return;
@@ -549,6 +821,13 @@
       if (enteredUser === EXPECTED_USER && enteredHash === EXPECTED_PASS_HASH) {
         localStorage.removeItem(STORAGE_ATTEMPTS_KEY);
         localStorage.removeItem(STORAGE_LOCK_UNTIL_KEY);
+
+        if (rememberUserCheckbox.checked) {
+          localStorage.setItem(STORAGE_SAVED_USER_KEY, enteredUser);
+        } else {
+          localStorage.removeItem(STORAGE_SAVED_USER_KEY);
+        }
+
         errorMsg.style.display = "none";
         window.location.assign(GITHUB_REPO_URL);
       } else {
