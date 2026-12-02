@@ -264,92 +264,6 @@
             z-index: 1;
         }
 
-        /* E-Commerce Division Card inside Gateway */
-        .tes-gw-ecom-panel {
-            display: none;
-            max-width: 580px;
-            margin: 0 auto;
-            background: rgba(250, 246, 240, 0.97);
-            color: #1C1917;
-            border-radius: 22px;
-            padding: 32px 28px;
-            border: 2px solid #F6C26B;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-            animation: tesGwFadeUp 0.4s ease forwards;
-        }
-
-        .tes-gw-ecom-panel.active {
-            display: block;
-        }
-
-        .tes-gw-ecom-panel h2 {
-            font-family: 'Fraunces', serif;
-            font-size: 1.75rem;
-            color: #1C1917;
-            margin-bottom: 10px;
-        }
-
-        .tes-gw-ecom-panel p {
-            color: #57534E;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-bottom: 18px;
-        }
-
-        .tes-gw-ecom-tags {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 22px;
-        }
-
-        .tes-gw-ecom-tags span {
-            background: #FAF6F0;
-            border: 1px solid rgba(200, 109, 59, 0.25);
-            color: #C86D3B;
-            font-size: 0.8rem;
-            font-weight: 700;
-            padding: 6px 12px;
-            border-radius: 999px;
-        }
-
-        .tes-gw-ecom-actions {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .tes-gw-wa-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 22px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #C86D3B, #E09145);
-            color: #FFFFFF;
-            font-weight: 700;
-            font-size: 0.94rem;
-            text-decoration: none;
-            box-shadow: 0 8px 20px rgba(200, 109, 59, 0.3);
-        }
-
-        .tes-gw-back-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 12px 18px;
-            border-radius: 10px;
-            border: 1.5px solid #D6D3D1;
-            background: #FFFFFF;
-            color: #44403C;
-            font-family: inherit;
-            font-weight: 700;
-            font-size: 0.9rem;
-            cursor: pointer;
-        }
-
         /* Bottom Social Bar on Gateway */
         .tes-gw-socials {
             position: absolute;
@@ -431,7 +345,7 @@
         </div>
 
         <!-- Center Brand & Two Options -->
-        <div class="tes-gw-center" id="tesGwMainView">
+        <div class="tes-gw-center">
             <div class="tes-gw-lockup">
                 <img src="logo.png" alt="To Easy Solution Logo">
                 <div class="tes-gw-brand-name">To Easy Solution</div>
@@ -446,34 +360,11 @@
                     <span>Digital Marketing</span>
                 </button>
 
-                <!-- Option 2: E-Commerce (Opens E-Commerce Division Panel — or replace with href="ecommerce.html" when ready) -->
-                <button type="button" class="tes-gw-opt-btn" onclick="openEcommercePanel()">
+                <!-- Option 2: E-Commerce (Links directly to ecommerce.html) -->
+                <a href="ecommerce.html" class="tes-gw-opt-btn">
                     <i class="fas fa-shopping-cart"></i>
                     <span>E-Commerce</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- E-Commerce Division Quick View -->
-        <div class="tes-gw-center" id="tesGwEcomView" style="display: none;">
-            <div class="tes-gw-ecom-panel active">
-                <img src="logo.png" alt="To Easy Solution Logo" style="height: 52px; border-radius: 10px; margin-bottom: 10px;">
-                <h2>E-Commerce Growth Solutions</h2>
-                <p>Scale your online store with high-converting Meta &amp; Google Shopping Ads, product listing optimization, store management, and customer retention workflows.</p>
-                <div class="tes-gw-ecom-tags">
-                    <span>Shopify &amp; WooCommerce</span>
-                    <span>Meta &amp; Google Shopping Ads</span>
-                    <span>Product Research &amp; Listing</span>
-                    <span>Store Operations</span>
-                </div>
-                <div class="tes-gw-ecom-actions">
-                    <a href="https://wa.me/923008285784?text=Hello%20To%20Easy%20Solution%2C%20I%20am%20interested%20in%20your%20E-Commerce%20Solutions." target="_blank" rel="noopener" class="tes-gw-wa-btn">
-                        <i class="fab fa-whatsapp"></i> Chat for E-Commerce Quote
-                    </a>
-                    <button type="button" class="tes-gw-back-btn" onclick="backToGatewayOptions()">
-                        <i class="fas fa-arrow-left"></i> Back
-                    </button>
-                </div>
+                </a>
             </div>
         </div>
 
@@ -939,16 +830,6 @@
             const gw = document.getElementById('tesGatewayScreen');
             gw.classList.add('tes-gw-hidden');
             document.body.classList.remove('tes-gw-locked');
-        }
-
-        function openEcommercePanel() {
-            document.getElementById('tesGwMainView').style.display = 'none';
-            document.getElementById('tesGwEcomView').style.display = 'block';
-        }
-
-        function backToGatewayOptions() {
-            document.getElementById('tesGwEcomView').style.display = 'none';
-            document.getElementById('tesGwMainView').style.display = 'block';
         }
     </script>
 </body>
