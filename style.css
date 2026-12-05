@@ -1041,15 +1041,23 @@ body {
     }
 }
 /* ================= TEAM HERO ILLUSTRATION ================= */
-.team-hero-illustration {
-    max-width: 310px;
-    margin: 0 auto 14px auto;
+.section-header .team-hero-illustration {
+    width: 100% !important;
+    max-width: 280px !important;
+    margin: 0 auto 14px auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    overflow: visible !important;
 }
 
-.team-hero-illustration img {
-    width: 100%;
-    height: auto;
-    display: block;
+.section-header .team-hero-illustration img {
+    width: 100% !important;
+    max-width: 280px !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    display: block !important;
     mix-blend-mode: multiply;
     animation: teamHeroFloat 4.5s ease-in-out infinite;
 }
