@@ -1040,6 +1040,28 @@ body {
         transform: none;
     }
 }
+/* ================= TEAM HERO ILLUSTRATION ================= */
+.team-hero-illustration {
+    max-width: 310px;
+    margin: 0 auto 14px auto;
+}
+
+.team-hero-illustration img {
+    width: 100%;
+    height: auto;
+    display: block;
+    mix-blend-mode: multiply;
+    animation: teamHeroFloat 4.5s ease-in-out infinite;
+}
+
+@keyframes teamHeroFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
 
 /* ================= PORTFOLIO & BLOG FILTERS ================= */
 .portfolio-filters {
