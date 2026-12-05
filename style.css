@@ -1043,8 +1043,8 @@ body {
 /* ================= TEAM HERO ILLUSTRATION ================= */
 .section-header .team-hero-illustration {
     width: 100% !important;
-    max-width: 280px !important;
-    margin: 0 auto 14px auto !important;
+    max-width: 500px !important; /* <-- Change this number to adjust size (e.g., 380px, 440px, 500px) */
+    margin: 0 auto 16px auto !important;
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
@@ -1053,22 +1053,13 @@ body {
 
 .section-header .team-hero-illustration img {
     width: 100% !important;
-    max-width: 280px !important;
+    max-width: 440px !important; /* <-- Match the same number here */
     height: auto !important;
     max-height: none !important;
     object-fit: contain !important;
     display: block !important;
     mix-blend-mode: multiply;
     animation: teamHeroFloat 4.5s ease-in-out infinite;
-}
-
-@keyframes teamHeroFloat {
-    0%, 100% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-10px);
-    }
 }
 
 /* ================= PORTFOLIO & BLOG FILTERS ================= */
