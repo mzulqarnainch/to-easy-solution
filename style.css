@@ -1043,7 +1043,7 @@ body {
 /* ================= TEAM HERO ILLUSTRATION ================= */
 .section-header .team-hero-illustration {
     width: 100% !important;
-    max-width: 500px !important; /* <-- Change this number to adjust size (e.g., 380px, 440px, 500px) */
+    max-width: 450px !important; /* <-- Change this number to adjust size (e.g., 380px, 440px, 500px) */
     margin: 0 auto 16px auto !important;
     display: flex !important;
     justify-content: center !important;
