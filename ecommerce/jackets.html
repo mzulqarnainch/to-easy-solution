@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jackets &amp; Hoodies | To Easy Solution Custom Apparel</title>
+    <meta name="description" content="Custom manufactured leather jackets, bomber jackets, varsity jackets, puffer jackets, and heavyweight fleece hoodies with private label branding by To Easy Solution.">
+    <link rel="canonical" href="https://www.toeasysolution.com/Ecommerce/jackets">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-cream: #FAF6F0;
+            --bg-cream-deep: #F2EAE0;
+            --surface-white: #FFFFFF;
+            --text-dark: #1C1917;
+            --text-muted: #57534E;
+            --accent-terracotta: #C86D3B;
+            --accent-amber: #E09145;
+            --accent-gold: #F6C26B;
+            --accent-emerald: #16A34A;
+            --border-soft: rgba(28, 25, 23, 0.09);
+            --shadow-card: 0 10px 28px rgba(28, 22, 19, 0.07);
+            --shadow-elevated: 0 20px 44px rgba(200, 109, 59, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* =========================================
+           FLOATING BACKGROUND ICONS & SHAPES
+           ========================================= */
+        .bg-float-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .float-badge {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(200, 109, 59, 0.16);
+            box-shadow: 0 8px 20px rgba(28, 25, 23, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(200, 109, 59, 0.55);
+            font-size: 1.05rem;
+            animation: floatDrift 10s ease-in-out infinite;
+        }
+
+        .fb-1 { top: 14%; left: 4%; animation-delay: 0s; }
+        .fb-2 { top: 22%; right: 5%; animation-delay: -2s; }
+        .fb-3 { top: 52%; left: 3%; animation-delay: -4s; }
+        .fb-4 { top: 60%; right: 4%; animation-delay: -6s; }
+        .fb-5 { bottom: 15%; left: 6%; animation-delay: -1.5s; }
+        .fb-6 { bottom: 18%; right: 6%; animation-delay: -3.5s; }
+
+        .geo-ring {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 2px dashed rgba(224, 145, 69, 0.22);
+            top: 34%;
+            right: 8%;
+            animation: spinSlow 28s linear infinite;
+        }
+
+        .geo-blob {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(224, 145, 69, 0.14) 0%, transparent 70%);
+            top: -60px;
+            left: -80px;
+        }
+
+        @keyframes floatDrift {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-16px) rotate(6deg); }
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* =========================================
+           MATERIAL TOP NAVIGATION BAR
+           ========================================= */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(250, 246, 240, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-soft);
+            padding: 14px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .brand img {
+            height: 44px;
+            width: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .brand-title span {
+            color: var(--accent-terracotta);
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 9px 15px;
+            border-radius: 999px;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--accent-terracotta), var(--accent-amber));
+            color: #FFFFFF;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .portal-switch {
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--accent-terracotta);
+            background: #FFFFFF;
+            border: 1px solid rgba(200, 109, 59, 0.25);
+            padding: 8px 14px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .portal-switch:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(200, 109, 59, 0.16);
+        }
+
+        .cart-trigger {
+            position: relative;
+            border: none;
+            background: var(--text-dark);
+            color: #FFFFFF;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .cart-trigger:hover {
+            background: var(--accent-terracotta);
+            transform: scale(1.06);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--accent-amber);
+            color: #1C1917;
+            font-size: 0.7rem;
+            font-weight: 800;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--bg-cream);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: #FFFFFF;
+            border: 1px solid var(--border-soft);
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        /* =========================================
+           ANIMATED & GLOWING JACKETS HERO SHOWCASE
+           ========================================= */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 34px 24px 72px;
+        }
+
+        .glow-showcase-header {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            background: linear-gradient(145deg, #1E1814 0%, #2C211B 55%, #1A1411 100%);
+            border: 1px solid rgba(246, 194, 107, 0.28);
+            border-radius: 30px;
+            padding: 52px 28px 46px;
+            margin-bottom: 34px;
+            box-shadow: 0 22px 54px rgba(28, 22, 19, 0.24), 0 0 40px rgba(224, 145, 69, 0.16);
+            animation: headerRiseReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .glow-orb {
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(224, 145, 69, 0.34) 0%, rgba(200, 109, 59, 0.12) 45%, transparent 72%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            animation: auraPulse 3.6s ease-in-out infinite;
+        }
+
+        .glow-breadcrumb {
+            position: relative;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: rgba(250, 246, 240, 0.72);
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(246, 194, 107, 0.22);
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+            animation: fadeUpItem 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+        }
+
+        .glow-breadcrumb a {
+            color: var(--accent-gold);
+            text-decoration: none;
+        }
+
+        .jacket-glow-title {
+            position: relative;
+            z-index: 2;
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.6rem, 6vw, 4.4rem);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            line-height: 1.08;
+            margin-bottom: 14px;
+            background: linear-gradient(90deg, #FAF6F0 0%, #F6C26B 30%, #FFFFFF 50%, #E09145 75%, #FAF6F0 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 22px rgba(246, 194, 107, 0.45));
+            animation:
+                titleRiseUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both,
+                shimmerSweep 4.2s linear infinite,
+                textGlowBeat 3s ease-in-out infinite;
+        }
+
+        .glow-underline {
+            position: relative;
+            z-index: 2;
+            width: 110px;
+            height: 4px;
+            margin: 0 auto 18px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-gold), var(--accent-terracotta));
+            box-shadow: 0 0 18px rgba(246, 194, 107, 0.75);
+            animation: lineExpand 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+        }
+
+        .glow-subtitle {
+            position: relative;
+            z-index: 2;
+            color: rgba(250, 246, 240, 0.84);
+            max-width: 650px;
+            margin: 0 auto 22px;
+            font-size: 0.98rem;
+            line-height: 1.65;
+            animation: fadeUpItem 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both;
+        }
+
+        .spec-pills-wrap {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            animation: fadeUpItem 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both;
+        }
+
+        .oem-tag {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(246, 194, 107, 0.25);
+            color: #FAF6F0;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .oem-tag i {
+            color: var(--accent-gold);
+        }
+
+        @keyframes headerRiseReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(28px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes titleRiseUp {
+            0% {
+                opacity: 0;
+                transform: translateY(36px) scale(0.92);
+                letter-spacing: 0.14em;
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                letter-spacing: 0.04em;
+            }
+        }
+
+        @keyframes fadeUpItem {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes lineExpand {
+            0% {
+                opacity: 0;
+                transform: scaleX(0.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scaleX(1);
+            }
+        }
+
+        @keyframes shimmerSweep {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        @keyframes textGlowBeat {
+            0%, 100% {
+                filter: drop-shadow(0 0 16px rgba(246, 194, 107, 0.38));
+            }
+            50% {
+                filter: drop-shadow(0 0 32px rgba(246, 194, 107, 0.78));
+            }
+        }
+
+        @keyframes auraPulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(0.94);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.12);
+                opacity: 1;
+            }
+        }
+
+        /* Material Ripple Button */
+        .btn-ripple {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-terracotta), var(--accent-amber));
+            color: #FFFFFF;
+            box-shadow: 0 10px 24px rgba(200, 109, 59, 0.28);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(200, 109, 59, 0.36);
+        }
+
+        .ripple-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.42);
+            transform: scale(0);
+            animation: rippleAnim 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes rippleAnim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* =========================================
+           FILTER CHIPS
+           ========================================= */
+        .filter-chips {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            animation: fadeUpItem 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+        }
+
+        .chip-btn {
+            border: 1.5px solid rgba(200, 109, 59, 0.25);
+            background: #FFFFFF;
+            color: var(--text-dark);
+            padding: 9px 20px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .chip-btn:hover,
+        .chip-btn.active {
+            background: linear-gradient(135deg, var(--accent-terracotta), var(--accent-amber));
+            color: #FFFFFF;
+            border-color: transparent;
+            box-shadow: 0 8px 18px rgba(200, 109, 59, 0.25);
+        }
+
+        /* =========================================
+           1:1 SQUARE PRODUCT CARDS, COLORS & QUANTITY
+           ========================================= */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            margin-bottom: 56px;
+            animation: fadeUpItem 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both;
+        }
+
+        .product-card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            border: 1px solid var(--border-soft);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(200, 109, 59, 0.35);
+            box-shadow: var(--shadow-elevated);
+        }
+
+        .product-card.hidden-item {
+            display: none;
+        }
+
+        /* STRICT 1:1 SQUARE IMAGE RATIO */
+        .prod-thumb {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background: var(--bg-cream-deep);
+        }
+
+        .prod-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .product-card:hover .prod-thumb img {
+            transform: scale(1.06);
+        }
+
+        .prod-spec-pill {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(28, 25, 23, 0.84);
+            backdrop-filter: blur(4px);
+            color: #FAF6F0;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .prod-info {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .prod-title {
+            font-size: 1.03rem;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        /* AVAILABLE COLOR CIRCLES */
+        .color-section {
+            margin-bottom: 10px;
+            padding: 10px 12px;
+            background: var(--bg-cream);
+            border-radius: 12px;
+        }
+
+        .color-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .selected-color-text {
+            color: var(--text-dark);
+            font-weight: 800;
+        }
+
+        .color-swatches {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .color-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(28, 25, 23, 0.22);
+            cursor: pointer;
+            padding: 0;
+            position: relative;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .color-dot:hover {
+            transform: scale(1.14);
+        }
+
+        .color-dot.active {
+            transform: scale(1.14);
+            box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--accent-terracotta);
+        }
+
+        /* QUANTITY SELECTOR */
+        .qty-section {
+            margin-bottom: 14px;
+            padding: 8px 12px;
+            background: var(--bg-cream);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .qty-label {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .qty-stepper {
+            display: inline-flex;
+            align-items: center;
+            background: #FFFFFF;
+            border: 1px solid rgba(28, 25, 23, 0.14);
+            border-radius: 9px;
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: transparent;
+            color: var(--text-dark);
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .qty-btn:hover {
+            background: var(--accent-terracotta);
+            color: #FFFFFF;
+        }
+
+        .qty-input {
+            width: 44px;
+            height: 28px;
+            border: none;
+            border-left: 1px solid rgba(28, 25, 23, 0.08);
+            border-right: 1px solid rgba(28, 25, 23, 0.08);
+            text-align: center;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            background: #FFFFFF;
+            user-select: text;
+            -webkit-user-select: text;
+            -moz-appearance: textfield;
+        }
+
+        .qty-input::-webkit-outer-spin-button,
+        .qty-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .qty-input:focus {
+            outline: none;
+            background: #FFFBF5;
+        }
+
+        .prod-actions {
+            margin-top: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .inquire-direct-btn {
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--accent-terracotta), var(--accent-amber));
+            color: #FFFFFF;
+            padding: 9px 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .inquire-direct-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(200, 109, 59, 0.28);
+        }
+
+        .add-list-btn {
+            border: 1.5px solid rgba(28, 25, 23, 0.14);
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            padding: 9px 10px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .add-list-btn:hover {
+            background: var(--text-dark);
+            border-color: var(--text-dark);
+            color: #FFFFFF;
+        }
+
+        /* =========================================
+           CUSTOMIZATION CAPABILITIES BAR
+           ========================================= */
+        .custom-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 48px;
+        }
+
+        .custom-box {
+            background: #FFFFFF;
+            border: 1px solid var(--border-soft);
+            border-radius: 18px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .custom-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--bg-cream);
+            color: var(--accent-terracotta);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .custom-box h4 {
+            font-size: 0.92rem;
+            margin-bottom: 2px;
+        }
+
+        .custom-box p {
+            font-size: 0.79rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           SLIDE-OUT CUSTOM QUOTE DRAWER (NO PRICES)
+           ========================================= */
+        .cart-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(28, 22, 19, 0.55);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+
+        .cart-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 390px;
+            height: 100vh;
+            background: #FFFFFF;
+            z-index: 2001;
+            box-shadow: -12px 0 36px rgba(0, 0, 0, 0.18);
+            display: flex;
+            flex-direction: column;
+            transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cart-header h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.25rem;
+        }
+
+        .close-cart {
+            border: none;
+            background: var(--bg-cream);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px;
+        }
+
+        .cart-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-radius: 12px;
+            background: var(--bg-cream);
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border-soft);
+            background: var(--bg-cream);
+        }
+
+        /* =========================================
+           FOOTER & ROCKET SCROLL TOP
+           ========================================= */
+        footer {
+            position: relative;
+            z-index: 2;
+            background: #FFFFFF;
+            border-top: 1px solid var(--border-soft);
+            padding: 40px 24px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            height: 52px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 14px 0 18px;
+        }
+
+        .footer-nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .footer-nav a:hover {
+            color: var(--accent-terracotta);
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .footer-socials a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+
+        .footer-socials a:hover {
+            background: var(--accent-terracotta);
+            color: #FFFFFF;
+            transform: translateY(-3px);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .rocket-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--accent-terracotta), var(--accent-amber));
+            color: #FFFFFF;
+            font-size: 1.05rem;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(200, 109, 59, 0.35);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .rocket-btn.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .rocket-btn:hover {
+            transform: translateY(-4px);
+        }
+
+        @media (max-width: 1120px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .custom-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 860px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 780px) {
+            .nav-links {
+                position: fixed;
+                top: 73px;
+                left: 0;
+                right: 0;
+                background: #FAF6F0;
+                flex-direction: column;
+                padding: 20px;
+                border-bottom: 1px solid var(--border-soft);
+                display: none;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .glow-showcase-header {
+                padding: 38px 20px 34px;
+            }
+            .float-badge,
+            .geo-ring {
+                display: none;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .product-grid,
+            .custom-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <!-- FLOATING BACKGROUND LAYER -->
+    <div class="bg-float-layer" aria-hidden="true">
+        <div class="geo-blob"></div>
+        <div class="geo-ring"></div>
+        <div class="float-badge fb-1"><i class="fab fa-instagram"></i></div>
+        <div class="float-badge fb-2"><i class="fab fa-linkedin-in"></i></div>
+        <div class="float-badge fb-3"><i class="fab fa-facebook-f"></i></div>
+        <div class="float-badge fb-4"><i class="fab fa-meta"></i></div>
+        <div class="float-badge fb-5"><i class="fas fa-shirt"></i></div>
+        <div class="float-badge fb-6"><i class="fas fa-palette"></i></div>
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <a class="brand" href="/Ecommerce/">
+            <img src="/logo.png" alt="To Easy Solution Logo">
+            <div class="brand-text">
+                <span class="brand-title">To Easy <span>Solution</span></span>
+                <span class="brand-sub">Custom Clothes &amp; Sportswear</span>
+            </div>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a class="nav-item" href="/Ecommerce/">Home</a></li>
+            <li><a class="nav-item active" href="/Ecommerce/jackets">Jackets &amp; Hoodies</a></li>
+            <li><a class="nav-item" href="/Ecommerce/sportswear">Sportswear</a></li>
+            <li><a class="nav-item" href="/Ecommerce/tracksuits">Tracksuits &amp; Casuals</a></li>
+            <li><a class="nav-item" href="/Ecommerce/contact">Contact Us</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <a href="/" class="portal-switch" title="Switch Division">
+                <i class="fas fa-th-large"></i> Main Portal
+            </a>
+            <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Open Custom Quote List" title="Selected Apparel List">
+                <i class="fas fa-clipboard-list"></i>
+                <span class="cart-badge" id="cartCount">0</span>
+            </button>
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- ANIMATED & GLOWING JACKETS HEADER REVEAL -->
+        <section class="glow-showcase-header">
+            <div class="glow-orb" aria-hidden="true"></div>
+            <div class="glow-breadcrumb">
+                <a href="/Ecommerce/">Home</a>
+                <span>/</span>
+                <span>Jackets &amp; Hoodies</span>
+            </div>
+            <h1 class="jacket-glow-title">Jackets &amp; Hoodies</h1>
+            <div class="glow-underline" aria-hidden="true"></div>
+            <p class="glow-subtitle">
+                Choose your jacket or hoodie style below, pick an available color circle, and set your required quantity. Every piece is custom-manufactured with your brand logo, embroidery, patches, and private-label neck tags.
+            </p>
+            <div class="spec-pills-wrap">
+                <span class="oem-tag"><i class="fas fa-palette"></i> Custom Pantone Colors</span>
+                <span class="oem-tag"><i class="fas fa-ruler"></i> Sizes XS – 5XL</span>
+                <span class="oem-tag"><i class="fas fa-award"></i> Private Label OEM</span>
+            </div>
+        </section>
+
+        <!-- FILTER CHIPS -->
+        <div class="filter-chips" role="tablist">
+            <button type="button" class="chip-btn active" data-filter="all">All Styles (8)</button>
+            <button type="button" class="chip-btn" data-filter="leather">Leather &amp; Suede (2)</button>
+            <button type="button" class="chip-btn" data-filter="bomber">Bomber &amp; Puffer (3)</button>
+            <button type="button" class="chip-btn" data-filter="varsity">Varsity Jackets (1)</button>
+            <button type="button" class="chip-btn" data-filter="hoodie">Fleece Hoodies (2)</button>
+        </div>
+
+        <!-- 1:1 SQUARE PRODUCT GRID WITH NAME, COLOR CIRCLES & QUANTITY -->
+        <section class="product-grid" id="productGrid">
+
+            <!-- ITEM 1 -->
+            <article class="product-card" data-category="leather" data-product="Classic Cowhide Biker Jacket" data-selected-color="Jet Black">
+                <div class="prod-thumb">
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&h=800&q=80" alt="Classic Cowhide Biker Jacket">
+                    <span class="prod-spec-pill">Genuine / PU Leather</span>
+                </div>
+                <div class="prod-info">
+                    <h3 class="prod-title">Classic Cowhide Biker Jacket</h3>
+                    <div class="color-section">
+                        <div class="color-label-row">
+                            <span>Color:</span>
+                            <span class="selected-color-text">Jet Black</span>
+                        </div>
+                        <div class="color-swatches">
+                            <button type="button" class="color-dot active" style="background-color: #18181B;" data-color="Jet Black" title="Jet Black" aria-label="Jet Black"></button>
+                            <button type="button" class="color-dot" style="background-color: #8B4513;" data-color="Cognac Tan" title="Cognac Tan" aria-label="Cognac Tan"></button>
+                            <button type="button" class="color-dot" style="background-color: #3E2723;" data-color="Espresso Brown" title="Espresso Brown" aria-label="Espresso Brown"></button>
+                            <button type="button" class="color-dot" style="background-color: #5C1924;" data-color="Oxblood Maroon" title="Oxblood Maroon" aria-label="Oxblood Maroon"></button>
+                        </div>
+                    </div>
+                    <div class="qty-section">
+                        <span class="qty-label">Quantity (Pcs):</span>
+                        <div class="qty-stepper">
+                            <button type="button" class="qty-btn qty-minus" aria-label="Decrease quantity">-</button>
+                            <input type="number" class="qty-input" value="10" min="1" max="10000" aria-label="Quantity">
+                            <button type="button" class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+                        </div>
+                    </div>
+                    <div class="prod-actions">
+                        <a href="https://wa.me/923008285784?text=Hello%20To%20Easy%20Solution%2C%20I%20want%20a%20custom%20quote%20for%3A%20Classic%20Cowhide%20Biker%20Jacket%20%7C%20Color%3A%20Jet%20Black%20%7C%20Qty%3A%2010%20pcs" target="_blank" rel="noopener" class="btn-ripple inquire-direct-btn">
+                            <i class="fab fa-whatsapp"></i> Get Quote
+                        </a>
+                        <button type="button" class="add-list-btn">
+                            <i class="fas fa-plus"></i> Add to List
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ITEM 2 -->
+            <article class="product-card" data-category="varsity" data-product="Heavyweight Varsity Letterman Jacket" data-selected-color="Navy Blue">
+                <div class="prod-thumb">
+                    <img src="https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?auto=format&fit=crop&w=800&h=800&q=80" alt="Heavyweight Varsity Letterman Jacket">
+                    <span class="prod-spec-pill">Melton Wool &amp; Leather</span>
+                </div>
+                <div class="prod-info">
+                    <h3 class="prod-title">Heavyweight Varsity Letterman Jacket</h3>
+                    <div class="color-section">
+                        <div class="color-label-row">
+                            <span>Color:</span>
+                            <span class="selected-color-text">Navy Blue</span>
+                        </div>
+                        <div class="color-swatches">
+                            <button type="button" class="color-dot active" style="background-color: #1E3A5F;" data-color="Navy Blue" title="Navy Blue" aria-label="Navy Blue"></button>
+                            <button type="button" class="color-dot" style="background-color: #1B4332;" data-color="Forest Green" title="Forest Green" aria-label="Forest Green"></button>
+                            <button type="button" class="color-dot" style="background-color: #18181B;" data-color="Jet Black" title="Jet Black" aria-label="Jet Black"></button>
+                            <button type="button" class="color-dot" style="background-color: #7F1D1D;" data-color="Crimson Maroon" title="Crimson Maroon" aria-label="Crimson Maroon"></button>
+                            <button type="button" class="color-dot" style="background-color: #D97706;" data-color="Amber Gold" title="Amber Gold" aria-label="Amber Gold"></button>
+                        </div>
+                    </div>
+                    <div class="qty-section">
+                        <span class="qty-label">Quantity (Pcs):</span>
+                        <div class="qty-stepper">
+                            <button type="button" class="qty-btn qty-minus" aria-label="Decrease quantity">-</button>
+                            <input type="number" class="qty-input" value="10" min="1" max="10000" aria-label="Quantity">
+                            <button type="button" class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+                        </div>
+                    </div>
+                    <div class="prod-actions">
+                        <a href="https://wa.me/923008285784?text=Hello%20To%20Easy%20Solution%2C%20I%20want%20a%20custom%20quote%20for%3A%20Heavyweight%20Varsity%20Letterman%20Jacket%20%7C%20Color%3A%20Navy%20Blue%20%7C%20Qty%3A%2010%20pcs" target="_blank" rel="noopener" class="btn-ripple inquire-direct-btn">
+                            <i class="fab fa-whatsapp"></i> Get Quote
+                        </a>
+                        <button type="button" class="add-list-btn">
+                            <i class="fas fa-plus"></i> Add to List
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ITEM 3 -->
+            <article class="product-card" data-category="bomber" data-product="All-Weather Quilted Bomber Jacket" data-selected-color="Olive Drab">
+                <div class="prod-thumb">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&h=800&q=80" alt="All-Weather Quilted Bomber Jacket">
+                    <span class="prod-spec-pill">Water-Repellent</span>
+                </div>
+                <div class="prod-info">
+                    <h3 class="prod-title">All-Weather Quilted Bomber Jacket</h3>
+                    <div class="color-section">
+                        <div class="color-label-row">
+                            <span>Color:</span>
+                            <span class="selected-color-text">Olive Drab</span>
+                        </div>
+                        <div class="color-swatches">
+                            <button type="button" class="color-dot active" style="background-color: #4B5320;" data-color="Olive Drab" title="Olive Drab" aria-label="Olive Drab"></button>
+                            <button type="button" class="color-dot" style="background-color: #18181B;" data-color="Midnight Black" title="Midnight Black" aria-label="Midnight Black"></button>
+                            <button type="button" class="color-dot" style="background-color: #1E3A8A;" data-color="Royal Navy" title="Royal Navy" aria-label="Royal Navy"></button>
+                            <button type="button" class="color-dot" style="background-color: #C2B280;" data-color="Desert Khaki" title="Desert Khaki" aria-label="Desert Khaki"></button>
+                        </div>
+                    </div>
+                    <div class="qty-section">
+                        <span class="qty-label">Quantity (Pcs):</span>
+                        <div class="qty-stepper">
+                            <button type="button" class="qty-btn qty-minus" aria-label="Decrease quantity">-</button>
+                            <input type="number" class="qty-input" value="10" min="1" max="10000" aria-label="Quantity">
+                            <button type="button" class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+                        </div>
+                    </div>
+                    <div class="prod-actions">
+                        <a href="https://wa.me/923008285784?text=Hello%20To%20Easy%20Solution%2C%20I%20want%20a%20custom%20quote%20for%3A%20All-Weather%20Quilted%20Bomber%20Jacket%20%7C%20Color%3A%20Olive%20Drab%20%7C%20Qty%3A%2010%20pcs" target="_blank" rel="noopener" class="btn-ripple inquire-direct-btn">
+                            <i class="fab fa-whatsapp"></i> Get Quote
+                        </a>
+                        <button type="button" class="add-list-btn">
+                            <i class="fas fa-plus"></i> Add to List
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ITEM 4 -->
+            <article class="product-card" data-category="hoodie" data-product="450 GSM Drop-Shoulder Streetwear Hoodie" data-selected-color="Warm Cream">
+                <div class="prod-thumb">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&h=800&q=80" alt="450 GSM Drop-Shoulder Streetwear Hoodie">
+                    <span class="prod-spec-pill">100% Cotton Fleece</span>
+                </div>
+                <div class="prod-info">
+                    <h3 class="prod-title">450 GSM Drop-Shoulder Streetwear Hoodie</h3>
+                    <div class="color-section">
+                        <div class="color-label-row">
+                            <span>Color:</span>
+                            <span class="selected-color-text">Warm Cream</span>
+                        </div>
+                        <div class="color-swatches">
+                            <button type="button" class="color-dot active" style="background-color: #EDE6DC;" data-color="Warm Cream" title="Warm Cream" aria-label="Warm Cream"></button>
+                            <button type="button" class="color-dot" style="background-color: #374151;" data-color="Washed Charcoal" title="Washed Charcoal" aria-label="Washed Charcoal"></button>
+                            <button type="button" class="color-dot" style="background-color: #5C4033;" data-color="Mocha Brown" title="Mocha Brown" aria-label="Mocha Brown"></button>
+                            <button type="button" class="color-dot" style="background-color: #6B8E78;" data-color="Sage Green" title="Sage Green" aria-label="Sage Green"></button>
+                            <button type="button" class="color-dot" style="background-color: #18181B;" data-color="Jet Black" title="Jet Black" aria-label="Jet Black"></button>
+                        </div>
+                    </div>
+                    <div class="qty-section">
+                        <span class="qty-label">Quantity (Pcs):</span>
+                        <div class="qty-stepper">
+                            <button type="button" class="qty-btn qty-minus" aria-label="Decrease quantity">-</button>
+                            <input type="number" class="qty-input" value="10" min="1" max="10000" aria-label="Quantity">
+                            <button type="button" class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+                        </div>
+                    </div>
+                    <div class="prod-actions">
+                        <a href="https://wa.me/923008285784?text=Hello%20To%20Easy%20Solution%2C%20I%20want%20a%20custom%20quote%20for%3A%20450%20GSM%20Drop-Shoulder%20Streetwear%20Hoodie%20%7C%20Color%3A%20Warm%20Cream%20%7C%20Qty%3A%2010%20pcs" target="_blank" rel="noopener" class="btn-ripple inquire-direct-btn">
+                            <i class="fab fa-whatsapp"></i> Get Quote
+                        </a>
+                        <button type="button" class="add-list-btn">
+                            <i class="fas fa-plus"></i> Add to List
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ITEM 5 -->
+            <article class="product-card" data-category="bomber" data-product="Thermal Insulated Winter Puffer Jacket" data-selected-color="Matte Black">
+                <div class="prod-thumb">
+                    <img src="https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=800&h=800&q=80" alt="Thermal Insulated Winter Puffer Jacket">
+                    <span class="prod-spec-pill">Heavy Thermal Fill</span>
+                </div>
+                <div class="prod-info">
+                    <h3 class="prod-title">Thermal Insulated Winter Puffer Jacket</h3>
+                    <div class="color-section">
+                        <div class="color-label-row">
+                            <span>Color:</span>
+                            <span class="selected-color-text">Matte Black</span>
+                        </div>
+                        <div class="color-swatches">
+                            <button type="button" class="color-dot active" style="background-color: #1C1917;" data-color="Matte Black" title="Matte Black" aria-label="Matte Black"></button>
+                            <button type="button" class="color-dot" style="background-color: #C86D3B;" data-color="Rust Terracotta" title="Rust Terracotta" aria-label="Rust Terracotta"></button>
+                            <button type="button" class="color-dot" style="background-color: #4B5563;" data-color="Slate Grey" title="Slate Grey" aria-label="Slate Grey"></button>
+                            <button type="button" class="color-dot" style="background-color: #1D4ED8;" data-color="Cobalt Blue" title="Cobalt Blue" aria-label="Cobalt Blue"></button>
+                        </div>
+                    </div>
+                    <div class="qty-section">
+                        <span class="qty-label">Quantity (Pcs):</span>
+                        <div class="qty-stepper">
+                            <button type="button" class="qty-btn qty-minus" aria-label="Decrease quantity">-</button>
+                            <input type="number" class="qty-input" value="10" min="1" max="10000" aria-label="Quantity">
+                            <button type="button" class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+                        </div>
+                    </div>
+                    <div class="prod-actions">
+                        <a href="https://wa.me/923008285784?text=Hello%20To%20Easy%20Solution%2C%20I%20want%20a%20custom%20quote%20for%3A%20Thermal%20Insulated%20Winter%20Puffer%20Jacket%20%7C%20Color%3A%20Matte%20Black%20%7C%20Qty%3A%2010%20pcs" target="_blank" rel="noopener" class="btn-ripple inquire-direct-btn">
+                            <i class="fab fa-whatsapp"></i> Get Quote
+                        </a>
+                        <button type="button" class="add-list-btn">
+                            <i class="fas fa-plus"></i> Add to List
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ITEM 6 -->
+            <article class="product-card" data-category="hoodie" data-product="Full-Zip Athletic Tech Fleece Hoodie" data-selected-color="Heather Grey">
+                <div class="prod-thumb">
+                    <img src="https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=800&h=800&q=80" alt="Full-Zip Athletic Tech Fleece Hoodie">
+                    <span class="prod-spec-pill">380 GSM Tech Fleece</span>
+                </div>
+                <div class="prod-info">
+                    <h3 class="prod-title">Full-Zip Athletic Tech Fleece Hoodie</h3>
+                    <div class="color-section">
+                        <div class="color-label-row">
+                            <span>Color:</span>
+                            <span class="selected-color-text">Heather Grey</span>
+                        </div>
+                        <div class="color-swatches">
+                            <button type="button" class="color-dot active" style="background-color: #9CA3AF;" data-color="Heather Grey" title="Heather Grey" aria-label="Heather Grey"></button>
+                            <button type="button" class="color-dot" style="background-color: #18181B;" data-color="Obsidian Black" title="Obsidian Black" aria-label="Obsidian Black"></button>
+                            <button type="button" class="color-dot" style="background-color: #1E3A5F;" data-color="Deep Navy" title="Deep Navy" aria-label="Deep Navy"></button>
+                            <button type="button" class="color-dot" style="background-color: #7F1D1D;" data-color="Burgundy Red" title="Burgundy Red" aria-label="Burgundy Red"></button>
+                        </div>
+                    </div>
+                    <div class="qty-section">
+                        <span class="qty-label">Quantity (Pcs):</span>
+                        <div class="qty-stepper">
+                            <button type="button" class="qty-btn qty-minus" aria-label="Decrease quantity">-</button>
+                            <input type="number" class="qty-input" value="10" min="1" max="10000" aria-label="Quantity">
+                            <button type="button" class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+                        </div>
+                    </div>
+                    <div class="prod-actions">
+                        <a href="https://wa.me/923008285784?text=Hello%20To%20Easy%20Solution%2C%20I%20want%20a%20custom%20quote%20for%3A%20Full-Zip%20Athletic%20Tech%20Fleece%20Hoodie%20%7C%20Color%3A%20Heather%20Grey%20%7C%20Qty%3A%2010%20pcs" target="_blank" rel="noopener" class="btn-ripple inquire-direct-btn">
+                            <i class="fab fa-whatsapp"></i> Get Quote
+                        </a>
+                        <button type="button" class="add-list-btn">
+                            <i class="fas fa-plus"></i> Add to List
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ITEM 7 -->
+            <article class="product-card" data-category="bomber" data-product="Windproof Team Softshell Coach Jacket" data-selected-color="Royal Blue">
+                <div class="prod-thumb">
+                    <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&h=800&q=80" alt="Windproof Team Softshell Coach Jacket">
+                    <span class="prod-spec-pill">Custom Embroidery</span>
+                </div>
+                <div class="prod-info">
+                    <h3 class="prod-title">Windproof Team Softshell Coach Jacket</h3>
+                    <div class="color-section">
+                        <div class="color-label-row">
+                            <span>Color:</span>
+                            <span class="selected-color-text">Royal Blue</span>
+                        </div>
+                        <div class="color-swatches">
+                            <button type="button" class="color-dot active" style="background-color: #2563EB;" data-color="Royal Blue" title="Royal Blue" aria-label="Royal Blue"></button>
+                            <button type="button" class="color-dot" style="background-color: #18181B;" data-color="Jet Black" title="Jet Black" aria-label="Jet Black"></button>
+                            <button type="button" class="color-dot" style="background-color: #B91C1C;" data-color="Team Red" title="Team Red" aria-label="Team Red"></button>
+                            <button type="button" class="color-dot" style="background-color: #FFFFFF;" data-color="Pure White" title="Pure White" aria-label="Pure White"></button>
+                        </div>
+                    </div>
+                    <div class="qty-section">
+                        <span class="qty-label">Quantity (Pcs):</span>
+                        <div class="qty-stepper">
+                            <button type="button" class="qty-btn qty-minus" aria-label="Decrease quantity">-</button>
+                            <input type="number" class="qty-input" value="10" min="1" max="10000" aria-label="Quantity">
+                            <button type="button" class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+                        </div>
+                    </div>
+                    <div class="prod-actions">
+                        <a href="https://wa.me/923008285784?text=Hello%20To%20Easy%20Solution%2C%20I%20want%20a%20custom%20quote%20for%3A%20Windproof%20Team%20Softshell%20Coach%20Jacket%20%7C%20Color%3A%20Royal%20Blue%20%7C%20Qty%3A%2010%20pcs" target="_blank" rel="noopener" class="btn-ripple inquire-direct-btn">
+                            <i class="fab fa-whatsapp"></i> Get Quote
+                        </a>
+                        <button type="button" class="add-list-btn">
+                            <i class="fas fa-plus"></i> Add to List
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ITEM 8 -->
+            <article class="product-card" data-category="leather" data-product="Suede & Shearling Lined Trucker Jacket" data-selected-color="Camel Tan">
+                <div class="prod-thumb">
+                    <img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=800&h=800&q=80" alt="Suede & Shearling Lined Trucker Jacket">
+                    <span class="prod-spec-pill">Brushed Suede Leather</span>
+                </div>
+                <div class="prod-info">
+                    <h3 class="prod-title">Suede &amp; Shearling Lined Trucker Jacket</h3>
+                    <div class="color-section">
+                        <div class="color-label-row">
+                            <span>Color:</span>
+                            <span class="selected-color-text">Camel Tan</span>
+                        </div>
+                        <div class="color-swatches">
+                            <button type="button" class="color-dot active" style="background-color: #B4693E;" data-color="Camel Tan" title="Camel Tan" aria-label="Camel Tan"></button>
+                            <button type="button" class="color-dot" style="background-color: #3B2316;" data-color="Dark Chocolate" title="Dark Chocolate" aria-label="Dark Chocolate"></button>
+                            <button type="button" class="color-dot" style="background-color: #27272A;" data-color="Charcoal Black" title="Charcoal Black" aria-label="Charcoal Black"></button>
+                        </div>
+                    </div>
+                    <div class="qty-section">
+                        <span class="qty-label">Quantity (Pcs):</span>
+                        <div class="qty-stepper">
+                            <button type="button" class="qty-btn qty-minus" aria-label="Decrease quantity">-</button>
+                            <input type="number" class="qty-input" value="10" min="1" max="10000" aria-label="Quantity">
+                            <button type="button" class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+                        </div>
+                    </div>
+                    <div class="prod-actions">
+                        <a href="https://wa.me/923008285784?text=Hello%20To%20Easy%20Solution%2C%20I%20want%20a%20custom%20quote%20for%3A%20Suede%20%26%20Shearling%20Lined%20Trucker%20Jacket%20%7C%20Color%3A%20Camel%20Tan%20%7C%20Qty%3A%2010%20pcs" target="_blank" rel="noopener" class="btn-ripple inquire-direct-btn">
+                            <i class="fab fa-whatsapp"></i> Get Quote
+                        </a>
+                        <button type="button" class="add-list-btn">
+                            <i class="fas fa-plus"></i> Add to List
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- CUSTOM BRANDING CAPABILITIES -->
+        <section class="custom-bar">
+            <div class="custom-box">
+                <div class="custom-icon"><i class="fas fa-feather-pointed"></i></div>
+                <div>
+                    <h4>3D &amp; Flat Embroidery</h4>
+                    <p>High-density chest &amp; sleeve logos</p>
+                </div>
+            </div>
+            <div class="custom-box">
+                <div class="custom-icon"><i class="fas fa-shield"></i></div>
+                <div>
+                    <h4>Chenille &amp; Woven Patches</h4>
+                    <p>Custom varsity &amp; leather badges</p>
+                </div>
+            </div>
+            <div class="custom-box">
+                <div class="custom-icon"><i class="fas fa-spray-can-sparkles"></i></div>
+                <div>
+                    <h4>Puff &amp; Screen Printing</h4>
+                    <p>Crack-resistant hoodie graphics</p>
+                </div>
+            </div>
+            <div class="custom-box">
+                <div class="custom-icon"><i class="fas fa-tag"></i></div>
+                <div>
+                    <h4>Private Label Packaging</h4>
+                    <p>Custom neck tags, zippers &amp; bags</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SLIDE-OUT CUSTOM QUOTE LIST DRAWER (NO PRICES) -->
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Custom Apparel Quote List">
+        <div class="cart-header">
+            <h3>Selected Styles &amp; Qty</h3>
+            <button type="button" class="close-cart" id="closeCartBtn" aria-label="Close List">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItemsList">
+            <p style="color: var(--text-muted); text-align: center; margin-top: 40px;">Your quote list is empty. Pick a color circle, set your quantity, and add any jacket or hoodie.</p>
+        </div>
+        <div class="cart-footer">
+            <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">
+                Send your selected styles, colors, and quantities directly to our team on WhatsApp for custom mockups and manufacturing quotes.
+            </p>
+            <button type="button" class="btn-ripple btn-primary" id="whatsappCheckoutBtn" style="width: 100%;">
+                <i class="fab fa-whatsapp" style="font-size: 1.15rem;"></i> Request Quote on WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- FOOTER -->
+    <footer>
+        <img src="/logo.png" alt="To Easy Solution Logo" class="footer-logo">
+        <h4 style="font-family: 'Fraunces', serif; font-size: 1.15rem;">To Easy Solution — Custom Apparel &amp; Sportswear</h4>
+
+        <div class="footer-nav">
+            <a href="/Ecommerce/">Home</a>
+            <a href="/Ecommerce/jackets">Jackets &amp; Hoodies</a>
+            <a href="/Ecommerce/sportswear">Sportswear</a>
+            <a href="/Ecommerce/tracksuits">Tracksuits &amp; Casuals</a>
+            <a href="/Ecommerce/contact">Contact Us</a>
+        </div>
+
+        <div class="footer-socials">
+            <a href="https://www.linkedin.com/company/to-easy-solution" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61571688200284" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/muhammad_ixshfaq/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/923008285784" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://share.google/ro9xQdBQQiIdsyvMj" target="_blank" rel="noopener" aria-label="Google Maps Location"><i class="fas fa-location-dot"></i></a>
+            <a href="mailto:info@toeasysolution.com" aria-label="Email Us"><i class="fas fa-envelope"></i></a>
+        </div>
+
+        <p>&copy; 2026 To Easy Solution. All Rights Reserved. | Custom Jackets &amp; Hoodies Manufacturing</p>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button type="button" class="rocket-btn" id="rocketBtn" aria-label="Back to Top">
+        <i class="fas fa-rocket"></i>
+    </button>
+
+    <script>
+        // 1. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        // 2. Material Ripple Effect on Buttons
+        document.querySelectorAll('.btn-ripple').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                const rect = this.getBoundingClientRect();
+                const circle = document.createElement('span');
+                const diameter = Math.max(rect.width, rect.height);
+                circle.style.width = circle.style.height = `${diameter}px`;
+                circle.style.left = `${e.clientX - rect.left - diameter / 2}px`;
+                circle.style.top = `${e.clientY - rect.top - diameter / 2}px`;
+                circle.classList.add('ripple-circle');
+                this.appendChild(circle);
+                setTimeout(() => circle.remove(), 600);
+            });
+        });
+
+        // 3. Category Filter Chips
+        const chipBtns = document.querySelectorAll('.chip-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        chipBtns.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chipBtns.forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                const filter = chip.getAttribute('data-filter');
+
+                productCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden-item');
+                    } else {
+                        card.classList.add('hidden-item');
+                    }
+                });
+            });
+        });
+
+        // Helper: Sync Card's WhatsApp Quote URL with Selected Color & Quantity
+        function syncCardQuoteLink(card) {
+            const productName = card.getAttribute('data-product');
+            const chosenColor = card.getAttribute('data-selected-color');
+            const qtyInput = card.querySelector('.qty-input');
+            const qtyVal = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+            qtyInput.value = qtyVal;
+
+            const quoteLink = card.querySelector('.inquire-direct-btn');
+            const message = encodeURIComponent(
+                `Hello To Easy Solution, I want a custom quote for: ${productName} | Color: ${chosenColor} | Qty: ${qtyVal} pcs`
+            );
+            quoteLink.href = `https://wa.me/923008285784?text=${message}`;
+        }
+
+        // 4. Interactive Color Swatch Circles & Quantity Stepper on Each Card
+        productCards.forEach(card => {
+            const dots = card.querySelectorAll('.color-dot');
+            const colorLabel = card.querySelector('.selected-color-text');
+            const minusBtn = card.querySelector('.qty-minus');
+            const plusBtn = card.querySelector('.qty-plus');
+            const qtyInput = card.querySelector('.qty-input');
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    dots.forEach(d => d.classList.remove('active'));
+                    dot.classList.add('active');
+
+                    const chosenColor = dot.getAttribute('data-color');
+                    card.setAttribute('data-selected-color', chosenColor);
+                    colorLabel.textContent = chosenColor;
+                    syncCardQuoteLink(card);
+                });
+            });
+
+            minusBtn.addEventListener('click', () => {
+                const current = parseInt(qtyInput.value, 10) || 1;
+                qtyInput.value = Math.max(1, current - 1);
+                syncCardQuoteLink(card);
+            });
+
+            plusBtn.addEventListener('click', () => {
+                const current = parseInt(qtyInput.value, 10) || 1;
+                qtyInput.value = current + 1;
+                syncCardQuoteLink(card);
+            });
+
+            qtyInput.addEventListener('change', () => {
+                syncCardQuoteLink(card);
+            });
+        });
+
+        // 5. Interactive Custom Quote List & WhatsApp Inquiry (Color + Quantity)
+        let quoteList = [];
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartBackdrop = document.getElementById('cartBackdrop');
+        const cartCount = document.getElementById('cartCount');
+        const cartItemsList = document.getElementById('cartItemsList');
+
+        function toggleDrawer(open) {
+            cartDrawer.classList.toggle('open', open);
+            cartBackdrop.classList.toggle('open', open);
+        }
+
+        document.getElementById('openCartBtn').addEventListener('click', () => toggleDrawer(true));
+        document.getElementById('closeCartBtn').addEventListener('click', () => toggleDrawer(false));
+        cartBackdrop.addEventListener('click', () => toggleDrawer(false));
+
+        function renderQuoteList() {
+            const totalPieces = quoteList.reduce((sum, item) => sum + item.qty, 0);
+            cartCount.textContent = totalPieces;
+
+            if (quoteList.length === 0) {
+                cartItemsList.innerHTML = '<p style="color: var(--text-muted); text-align: center; margin-top: 40px;">Your quote list is empty. Pick a color circle, set your quantity, and add any jacket or hoodie.</p>';
+                return;
+            }
+
+            cartItemsList.innerHTML = quoteList.map((item, idx) => `
+                <div class="cart-item-row">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="width: 18px; height: 18px; border-radius: 50%; background: ${item.hex}; border: 1px solid rgba(0,0,0,0.2); flex-shrink: 0;"></span>
+                        <div>
+                            <strong style="font-size: 0.88rem; display: block;">${item.name}</strong>
+                            <span style="font-size: 0.78rem; color: var(--text-muted);">Color: ${item.color} &bull; Qty: <strong>${item.qty} pcs</strong></span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="removeQuoteItem(${idx})" style="border:none; background:#fff; color:#dc2626; width:28px; height:28px; border-radius:50%; cursor:pointer;" aria-label="Remove item">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        window.removeQuoteItem = function (index) {
+            quoteList.splice(index, 1);
+            renderQuoteList();
+        };
+
+        document.querySelectorAll('.add-list-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const card = btn.closest('.product-card');
+                const name = card.getAttribute('data-product');
+                const color = card.getAttribute('data-selected-color');
+                const activeDot = card.querySelector('.color-dot.active');
+                const hex = activeDot ? activeDot.style.backgroundColor : '#18181B';
+                const qty = Math.max(1, parseInt(card.querySelector('.qty-input').value, 10) || 1);
+
+                const existing = quoteList.find(i => i.name === name && i.color === color);
+                if (existing) {
+                    existing.qty += qty;
+                } else {
+                    quoteList.push({ name, color, hex, qty });
+                }
+                renderQuoteList();
+                toggleDrawer(true);
+            });
+        });
+
+        document.getElementById('whatsappCheckoutBtn').addEventListener('click', () => {
+            if (quoteList.length === 0) {
+                window.open('https://wa.me/923008285784?text=Hello%20To%20Easy%20Solution%2C%20I%20would%20like%20a%20custom%20manufacturing%20quote%20for%20Jackets%20and%20Hoodies.', '_blank');
+                return;
+            }
+            const lines = quoteList.map(i => `• ${i.name} — Color: ${i.color} — Qty: ${i.qty} pcs`).join('%0A');
+            const msg = `Hello To Easy Solution,%0AI would like custom manufacturing details and pricing for:%0A${lines}`;
+            window.open(`https://wa.me/923008285784?text=${msg}`, '_blank');
+        });
+
+        // 6. Scroll to Top Rocket
+        const rocketBtn = document.getElementById('rocketBtn');
+        window.addEventListener('scroll', () => {
+            rocketBtn.classList.toggle('visible', window.scrollY > 320);
+        });
+        rocketBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
