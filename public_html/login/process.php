@@ -3,9 +3,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
 
-    // Replace with your actual credentials check (ideally hashed in a database)
+    // Verify your site's login credentials
     if ($username === 'Allah' && $password === 'Allahisone1@') {
-        header('Location: https://github.com/mzulqarnainch/to-easy-solution');
+        // Target repository URL
+        $repoUrl = 'https://github.com/mzulqarnainch/to-easy-solution';
+        
+        // Redirect to GitHub's login page with the return_to parameter
+        $githubLoginUrl = 'https://github.com/login?return_to=' . urlencode($repoUrl);
+        
+        header('Location: ' . $githubLoginUrl);
         exit();
     } else {
         echo "Invalid username or password.";
