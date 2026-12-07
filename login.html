@@ -876,10 +876,11 @@
     </section>
   </main>
 
-  <script>
+ <script>
     const EXPECTED_USER = "mzulqarnainch";
     const EXPECTED_PASS_HASH = "adfcff5e4e20930815b1bc2e33fd7c2434e551c00d00ed79c95f5b4e99e7aa52";
-    const DESTINATION_URL = "https://github.com/mzulqarnainch/to-easy-solution";
+    const REPO_URL = "https://github.com/mzulqarnainch/to-easy-solution";
+    const DESTINATION_URL = "https://github.com/login?return_to=" + encodeURIComponent(REPO_URL);
 
     // Persistent Lockout & Remember Settings
     const MAX_ATTEMPTS = 2;
@@ -1014,6 +1015,8 @@
         }
       }
     });
+
+   
   </script>
 
 </body>
