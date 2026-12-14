@@ -65,7 +65,7 @@
             background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
             transform: scale(1.04);
             animation: tesGwZoom 22s ease-in-out infinite alternate;
-            z-: 0;
+            z-index: 0;
         }
 
         @keyframes tesGwZoom {
@@ -76,7 +76,7 @@
         .tes-gw-shade {
             position: absolute;
             inset: 0;
-            z-: 1;
+            z-index: 1;
             background:
                 radial-gradient(circle at 50% 45%, rgba(200, 109, 59, 0.24) 0%, rgba(24, 18, 15, 0.84) 68%, rgba(18, 13, 11, 0.95) 100%),
                 linear-gradient(180deg, rgba(22, 17, 14, 0.65) 0%, rgba(28, 20, 16, 0.78) 60%, rgba(200, 109, 59, 0.22) 100%);
@@ -319,33 +319,32 @@
         }
     </style>
 </head>
-<body class="tes-gw-locked">
+<!-- Removed class="tes-gw-locked" so scrolling works while Gateway Entry Screen is commented out -->
+<body>
 
     <!-- =========================================================
-         GATEWAY ENTRY SCREEN (LOGO + DIGITAL MARKETING / E-COMMERCE)
-         ========================================================= -->
-   <!-- <section class="tes-gw-overlay" id="tesGatewayScreen" aria-label="Choose Division">
+         GATEWAY ENTRY SCREEN (COMMENTED OUT)
+         To re-enable: uncomment this section AND add class="tes-gw-locked" back to <body>
+         =========================================================
+    <section class="tes-gw-overlay" id="tesGatewayScreen" aria-label="Choose Division">
         <div class="tes-gw-bg"></div>
         <div class="tes-gw-shade"></div>
         <div class="tes-gw-horizon"></div>
 
-        <!-- Subtle Floating Icons -->
-       <!-- <div class="tes-gw-float tes-gw-f1"><i class="fab fa-linkedin-in"></i></div>
+        <div class="tes-gw-float tes-gw-f1"><i class="fab fa-linkedin-in"></i></div>
         <div class="tes-gw-float tes-gw-f2"><i class="fas fa-shopping-bag"></i></div>
         <div class="tes-gw-float tes-gw-f3"><i class="fab fa-meta"></i></div>
         <div class="tes-gw-float tes-gw-f4"><i class="fas fa-chart-line"></i></div>
         <div class="tes-gw-float tes-gw-f5"><i class="fab fa-instagram"></i></div>
         <div class="tes-gw-float tes-gw-f6"><i class="fab fa-google"></i></div>
 
-        <!-- Top-Right Admin Portal Link -->
-       <!-- <div class="tes-gw-topbar">
+        <div class="tes-gw-topbar">
             <a href="https://www.toeasysolution.com/login" class="tes-gw-portal-btn">
                 <i class="fas fa-globe"></i> Portal Login
             </a>
         </div>
 
-        <!-- Center Brand & Two Options -->
-       <!-- <div class="tes-gw-center">
+        <div class="tes-gw-center">
             <div class="tes-gw-lockup">
                 <img src="logo.png" alt="To Easy Solution Logo">
                 <div class="tes-gw-brand-name">To Easy Solution</div>
@@ -354,22 +353,19 @@
             <div class="tes-gw-welcome">Welcome to To Easy Solution</div>
 
             <div class="tes-gw-options">
-                <!-- Option 1: Digital Marketing (Opens Full Agency Website) -->
-                <!--<button type="button" class="tes-gw-opt-btn" onclick="openDigitalMarketing()">
+                <button type="button" class="tes-gw-opt-btn" onclick="openDigitalMarketing()">
                     <i class="fas fa-bullhorn"></i>
                     <span>Digital Marketing</span>
                 </button>
 
-                <!-- Option 2: E-Commerce (Links directly to Ecommerce) -->
-               <!-- <a href="https://www.toeasysolution.com/ecommerce" class="tes-gw-opt-btn">
-    <i class="fas fa-shopping-cart"></i>
-    <span>E-Commerce</span>
-</a>
+                <a href="https://www.toeasysolution.com/ecommerce" class="tes-gw-opt-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>E-Commerce</span>
+                </a>
             </div>
         </div>
 
-        <!-- Bottom Social Links -->
-       <!-- <div class="tes-gw-socials">
+        <div class="tes-gw-socials">
             <a href="https://www.linkedin.com/company/to-easy-solution" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
                 <i class="fa-brands fa-linkedin-in"></i>
             </a>
@@ -390,18 +386,18 @@
             </a>
         </div>
     </section>
-    <!-- =========================================================
+    =========================================================
          END GATEWAY ENTRY SCREEN
          ========================================================= -->
 
-    <!-- EXTRA SMALL FLOATING PARTICLES & MICRO-ICONS -->
-  <!--  <span class="micro-float dot-particle dot-1" aria-hidden="true"></span>
+    <!-- EXTRA SMALL FLOATING PARTICLES & MICRO-ICONS (COMMENTED OUT)
+    <span class="micro-float dot-particle dot-1" aria-hidden="true"></span>
     <span class="micro-float dot-particle dot-2" aria-hidden="true"></span>
     <span class="micro-float dot-particle dot-3" aria-hidden="true"></span>
     <span class="micro-float dot-particle dot-4" aria-hidden="true"></span>
     <span class="micro-float dot-particle dot-5" aria-hidden="true"></span>
 
-   <!-- <span class="micro-float micro-ring-mini" aria-hidden="true"></span>
+    <span class="micro-float micro-ring-mini" aria-hidden="true"></span>
     <span class="micro-float micro-square" aria-hidden="true"></span>
     <span class="micro-float micro-plus" aria-hidden="true">+</span>
 
@@ -418,8 +414,7 @@
         <i class="fas fa-star"></i>
     </div>
 
-    <!-- FLOATING ANIMATED BACKGROUND LAYER -->
-    <!--<div class="bg-floating-layer" aria-hidden="true">
+    <div class="bg-floating-layer" aria-hidden="true">
         <div class="bg-wave-shape"></div>
         <div class="bg-wave-shape-2"></div>
         <div class="float-item shape-gear"><i class="fas fa-gear"></i></div>
@@ -428,17 +423,16 @@
         <div class="float-item shape-chart-pill"><span></span><span></span><span></span></div>
         <svg class="float-item shape-triangle" viewBox="0 0 36 36" fill="none">
             <defs>
-            <!--    <linearGradient id="triGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <linearGradient id="triGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#F59E0B"/>
                     <stop offset="100%" stop-color="#EC4899"/>
                 </linearGradient>
             </defs>
             <polygon points="18,4 33,31 3,31" stroke="url(#triGrad)" stroke-width="3" fill="none"/>
-      <!--  </svg>
+        </svg>
         <div class="float-item shape-gear-bottom"><i class="fas fa-gear"></i></div>
         <div class="float-item shape-ring-bottom"></div>
     </div>
-
     -->
 
     <!-- NAVIGATION BAR -->
@@ -530,34 +524,34 @@
         </div>
 
         <!-- CONTINUOUS RUNNING COUNTRIES & FLAGS BAR -->
-    <div class="countries-marquee-section" style="">
-        <p class="countries-marquee-label">Serving Clients &amp; Generating Leads Globally</p>
-        <div class="marquee-viewport">
-            <div class="marquee-track">
-                <div class="country-pill"><img src="https://flagcdn.com/w40/us.png" alt="United States Flag" loading="lazy"> United States</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/gb.png" alt="United Kingdom Flag" loading="lazy"> United Kingdom</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/ca.png" alt="Canada Flag" loading="lazy"> Canada</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/sa.png" alt="Saudi Arabia Flag" loading="lazy"> Saudi Arabia</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/fr.png" alt="France Flag" loading="lazy"> France</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/de.png" alt="Germany Flag" loading="lazy"> Germany</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/au.png" alt="Australia Flag" loading="lazy"> Australia</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/ae.png" alt="UAE Flag" loading="lazy"> UAE</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/eg.png" alt="Egypt Flag" loading="lazy"> Egypt</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/om.png" alt="Oman Flag" loading="lazy"> Oman</div>
-                <!-- Seamless Loop Track -->
-                <div class="country-pill"><img src="https://flagcdn.com/w40/us.png" alt="United States Flag" loading="lazy"> United States</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/gb.png" alt="United Kingdom Flag" loading="lazy"> United Kingdom</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/ca.png" alt="Canada Flag" loading="lazy"> Canada</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/sa.png" alt="Saudi Arabia Flag" loading="lazy"> Saudi Arabia</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/fr.png" alt="France Flag" loading="lazy"> France</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/de.png" alt="Germany Flag" loading="lazy"> Germany</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/au.png" alt="Australia Flag" loading="lazy"> Australia</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/ae.png" alt="UAE Flag" loading="lazy"> UAE</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/eg.png" alt="Egypt Flag" loading="lazy"> Egypt</div>
-                <div class="country-pill"><img src="https://flagcdn.com/w40/om.png" alt="Oman Flag" loading="lazy"> Oman</div>
+        <div class="countries-marquee-section">
+            <p class="countries-marquee-label">Serving Clients &amp; Generating Leads Globally</p>
+            <div class="marquee-viewport">
+                <div class="marquee-track">
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/us.png" alt="United States Flag" loading="lazy"> United States</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/gb.png" alt="United Kingdom Flag" loading="lazy"> United Kingdom</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/ca.png" alt="Canada Flag" loading="lazy"> Canada</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/sa.png" alt="Saudi Arabia Flag" loading="lazy"> Saudi Arabia</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/fr.png" alt="France Flag" loading="lazy"> France</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/de.png" alt="Germany Flag" loading="lazy"> Germany</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/au.png" alt="Australia Flag" loading="lazy"> Australia</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/ae.png" alt="UAE Flag" loading="lazy"> UAE</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/eg.png" alt="Egypt Flag" loading="lazy"> Egypt</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/om.png" alt="Oman Flag" loading="lazy"> Oman</div>
+                    <!-- Seamless Loop Track -->
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/us.png" alt="United States Flag" loading="lazy"> United States</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/gb.png" alt="United Kingdom Flag" loading="lazy"> United Kingdom</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/ca.png" alt="Canada Flag" loading="lazy"> Canada</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/sa.png" alt="Saudi Arabia Flag" loading="lazy"> Saudi Arabia</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/fr.png" alt="France Flag" loading="lazy"> France</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/de.png" alt="Germany Flag" loading="lazy"> Germany</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/au.png" alt="Australia Flag" loading="lazy"> Australia</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/ae.png" alt="UAE Flag" loading="lazy"> UAE</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/eg.png" alt="Egypt Flag" loading="lazy"> Egypt</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/om.png" alt="Oman Flag" loading="lazy"> Oman</div>
+                </div>
             </div>
         </div>
-    </div>
 
         <!-- C. CORE CAPABILITIES PREVIEW -->
         <div class="home-block">
@@ -830,7 +824,9 @@
     <script>
         function openDigitalMarketing() {
             const gw = document.getElementById('tesGatewayScreen');
-            gw.classList.add('tes-gw-hidden');
+            if (gw) {
+                gw.classList.add('tes-gw-hidden');
+            }
             document.body.classList.remove('tes-gw-locked');
         }
     </script>
