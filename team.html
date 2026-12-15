@@ -5,12 +5,257 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Team | To Easy Solution</title>
     <meta name="description" content="Meet the To Easy Solution leadership team behind our B2B lead generation, LinkedIn outreach, CRM management, and paid acquisition campaigns.">
-    <link rel="canonical" href="https://toeasysolution.com/team.html">
+    <link rel="canonical" href="https://www.toeasysolution.com/team">
     <meta name="google-site-verification" content="W6bohJSzX2D7-2wvBZaO-RDfSIpdfQzZ1fk7lxvx3VU" />
     <link rel="icon" type="image/png" href="logo.png">
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+
+    <!-- CUSTOM TEAM STRAIGHT-LINE CAROUSEL & 1:1 PORTRAIT STYLES -->
+    <style>
+        .tes-team-header {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .tes-team-header .team-hero-illustration {
+            max-width: 240px;
+            margin: 0 auto 1.2rem;
+        }
+
+        .tes-team-header .team-hero-illustration img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 16px;
+        }
+
+        .tes-team-header h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.1rem, 4vw, 3rem);
+            font-weight: 700;
+            color: #C86D3B;
+            margin-bottom: 0.65rem;
+        }
+
+        .tes-team-header h1 .highlight-word {
+            color: var(--text-dark, #1C1613);
+        }
+
+        .tes-team-header p {
+            color: var(--text-muted, #6B5E55);
+            font-size: 1rem;
+            line-height: 1.65;
+        }
+
+        /* Full-width Showcase Wrapper with Horizontal Terracotta/Gold Band */
+        .tes-team-showcase {
+            position: relative;
+            width: 100%;
+            padding: 18px 0 34px;
+            margin-bottom: 2.5rem;
+        }
+
+        .tes-team-band {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 155px;
+            background: linear-gradient(135deg, #C86D3B 0%, #E09145 100%);
+            border-radius: 18px;
+            box-shadow: 0 14px 32px rgba(200, 109, 59, 0.22);
+            z-index: 0;
+        }
+
+        /* Carousel Viewport & Side Arrow Buttons */
+        .tes-team-carousel-wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 58px;
+        }
+
+        .tes-team-track {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 26px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 12px 4px;
+        }
+
+        .tes-team-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Straight-Line Team Card (3 cards visible across on desktop) */
+        .tes-team-card {
+            flex: 0 0 calc((100% - 52px) / 3);
+            min-width: 270px;
+            scroll-snap-align: start;
+            background: #FAF6F0;
+            border: 1px solid rgba(200, 109, 59, 0.24);
+            border-radius: 16px;
+            padding: 34px 24px 28px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(28, 22, 19, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tes-team-card:hover {
+            transform: translateY(-6px);
+            border-color: #C86D3B;
+            box-shadow: 0 18px 38px rgba(28, 22, 19, 0.16);
+        }
+
+        /* 1:1 Circular Portrait Frame */
+        .tes-team-avatar {
+            width: 154px;
+            height: 154px;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 8px 22px rgba(200, 109, 59, 0.24);
+            background: #EFE7DC;
+            flex-shrink: 0;
+        }
+
+        .tes-team-avatar img {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .tes-team-card:hover .tes-team-avatar img {
+            transform: scale(1.06);
+        }
+
+        .tes-team-name {
+            font-family: 'Fraunces', serif;
+            font-size: 1.28rem;
+            font-weight: 700;
+            color: #1C1613;
+            margin-bottom: 6px;
+        }
+
+        .tes-team-role {
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #C86D3B;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .tes-team-bio {
+            font-size: 0.9rem;
+            color: #5C5048;
+            line-height: 1.62;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .tes-team-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tes-team-links a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(200, 109, 59, 0.12);
+            color: #C86D3B;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+
+        .tes-team-links a:hover {
+            background: linear-gradient(135deg, #C86D3B, #E09145);
+            color: #FFFFFF;
+            transform: translateY(-3px);
+        }
+
+        /* Left & Right Navigation Arrows */
+        .tes-team-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 2px solid #F6C26B;
+            background: #1C1613;
+            color: #F6C26B;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+            transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .tes-team-arrow:hover {
+            background: linear-gradient(135deg, #C86D3B, #E09145);
+            color: #FFFFFF;
+            border-color: #FFFFFF;
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .tes-team-arrow.prev {
+            left: 4px;
+        }
+
+        .tes-team-arrow.next {
+            right: 4px;
+        }
+
+        @media (max-width: 980px) {
+            .tes-team-card {
+                flex: 0 0 calc((100% - 26px) / 2);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .tes-team-carousel-wrap {
+                padding: 0 44px;
+            }
+            .tes-team-card {
+                flex: 0 0 100%;
+                min-width: 100%;
+            }
+            .tes-team-arrow {
+                width: 38px;
+                height: 38px;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -61,18 +306,18 @@
 
     <!-- NAVIGATION BAR -->
     <nav class="navbar">
-        <a class="brand" href="index.html">
+        <a class="brand" href="https://www.toeasysolution.com/">
             <img src="logo.png" alt="To Easy Solution Logo" class="brand-logo-img">
             <span class="brand-title">To Easy <span class="highlight">Solution</span></span>
         </a>
 
         <ul class="nav-links">
-            <li><a class="nav-item" href="https://www.toeasysolution.com">Home</a></li>
+            <li><a class="nav-item" href="https://www.toeasysolution.com/">Home</a></li>
             <li><a class="nav-item" href="https://www.toeasysolution.com/services">Services</a></li>
             <li><a class="nav-item" href="https://www.toeasysolution.com/portfolio">Portfolio</a></li>
             <li><a class="nav-item" href="https://www.toeasysolution.com/blog">Blog</a></li>
             <li><a class="nav-item" href="https://www.toeasysolution.com/learning">Learning</a></li>
-            <li><a class="nav-item" href="https://www.toeasysolution.com/team">Team</a></li>
+            <li><a class="nav-item active" href="https://www.toeasysolution.com/team">Team</a></li>
             <li><a class="nav-item" href="https://www.toeasysolution.com/contact">Contact Us</a></li>
             <!-- <li><a class="nav-item" href="https://www.toeasysolution.com/login">Admin</a></li> -->
         </ul>
@@ -80,90 +325,102 @@
 
     <!-- MAIN CONTENT -->
     <main class="page-container">
-        <div class="section-header">
-           <div class="team-hero-illustration">
+        <div class="tes-team-header">
+            <div class="team-hero-illustration">
                 <img src="team-hero.png" alt="To Easy Solution B2B Growth Team Collaboration">
-    </div>
-            <h1>Meet Our <span class="highlight-word">Specialists</span></h1>
+            </div>
+            <h1>Meet Our <span class="highlight-word">Team</span></h1>
             <p>Experienced strategists in B2B lead generation, CRM automation, and Meta &amp; Google performance marketing.</p>
         </div>
 
-        <div class="grid-cards team-grid">
-            <!-- Team Member 1 -->
-            <div class="cream-card">
-                <div class="card-img-wrapper team-img">
-                    <img src="ishfaq.png" alt="Muhammad Ishfaq - CEO">
-                </div>
-                <div class="card-body">
-                    <div class="role-tag">CEO &amp; Sales Development Representative</div>
-                    <h3>Muhammad Ishfaq</h3>
-                    <p>Experienced business development leader with 5+ years of expertise in building multi-channel B2B sales pipelines, developing outbound strategies, and driving qualified enterprise appointments.</p>
-                    <div class="team-contact-links">
-                        <a href="mailto:muhammad.ishfaq@toeasysolution.com" title="Email Ishfaq" aria-label="Email Muhammad Ishfaq">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/muhammad-ishfaqchoudhary/" target="_blank" rel="noopener" title="LinkedIn" aria-label="Muhammad Ishfaq LinkedIn">
-                            <i class="fa-brands fa-linkedin-in"></i>
-                        </a>
-                        <a href="https://www.upwork.com/freelancers/~01f47d4d863714634b" target="_blank" rel="noopener" title="Upwork" aria-label="Muhammad Ishfaq Upwork">
-                            <i class="fa-brands fa-upwork"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
+        <!-- STRAIGHT-LINE TEAM SHOWCASE WITH HORIZONTAL ACCENT BAND & SIDE ARROWS -->
+        <section class="tes-team-showcase" aria-label="To Easy Solution Team Members">
+            <div class="tes-team-band" aria-hidden="true"></div>
 
-            <!-- Team Member 2 -->
-            <div class="cream-card">
-                <div class="card-img-wrapper team-img">
-                    <img src="zulqarnain1.png" alt="Muhammad Zulqarnain - Executive Business Development">
-                </div>
-                <div class="card-body">
-                    <div class="role-tag">Executive Business Development</div>
-                    <h3>Muhammad Zulqarnain</h3>
-                    <p>3+ Years in B2B Lead Generation &amp; Sales Development Specialist specializing in targeted prospect research, LinkedIn outreach, email marketing, CRM management, and qualified appointment setting.</p>
-                    <div class="team-contact-links">
-                        <a href="mailto:m.zulqarnain@toeasysolution.com" title="Email Zulqarnain" aria-label="Email Muhammad Zulqarnain">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/chmzulqarnain" target="_blank" rel="noopener" title="LinkedIn" aria-label="Muhammad Zulqarnain LinkedIn">
-                            <i class="fa-brands fa-linkedin-in"></i>
-                        </a>
-                        <a href="https://www.upwork.com/freelancers/~015b4bef450d508574" target="_blank" rel="noopener" title="Upwork" aria-label="Muhammad Zulqarnain Upwork">
-                            <i class="fa-brands fa-upwork"></i>
-                        </a>
-                        <a href="https://www.instagram.com/___mzulqarnain___" target="_blank" rel="noopener" title="Instagram" aria-label="Muhammad Zulqarnain Instagram">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
+            <div class="tes-team-carousel-wrap">
+                <!-- LEFT ARROW -->
+                <button type="button" class="tes-team-arrow prev" id="tesTeamPrev" aria-label="Previous Team Member" title="Move Left">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
 
-            <!-- Team Member 3 -->
-            <div class="cream-card">
-                <div class="card-img-wrapper team-img">
-                    <img src="naveed.png" alt="Muhammad Naveed Sharif - Business Development">
+                <!-- STRAIGHT-LINE CARDS TRACK (1:1 PORTRAITS) -->
+                <div class="tes-team-track" id="tesTeamTrack">
+                    <!-- Team Member 1 -->
+                    <article class="tes-team-card">
+                        <div class="tes-team-avatar">
+                            <img src="ishfaq.png" alt="Muhammad Ishfaq - CEO">
+                        </div>
+                        <h2 class="tes-team-name">Muhammad Ishfaq</h2>
+                        <div class="tes-team-role">CEO &amp; Sales Development Representative</div>
+                        <p class="tes-team-bio">Experienced business development leader with 5+ years of expertise in building multi-channel B2B sales pipelines, developing outbound strategies, and driving qualified enterprise appointments.</p>
+                        <div class="tes-team-links">
+                            <a href="mailto:muhammad.ishfaq@toeasysolution.com" title="Email Ishfaq" aria-label="Email Muhammad Ishfaq">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/muhammad-ishfaqchoudhary/" target="_blank" rel="noopener" title="LinkedIn" aria-label="Muhammad Ishfaq LinkedIn">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://www.upwork.com/freelancers/~01f47d4d863714634b" target="_blank" rel="noopener" title="Upwork" aria-label="Muhammad Ishfaq Upwork">
+                                <i class="fa-brands fa-upwork"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Team Member 2 -->
+                    <article class="tes-team-card">
+                        <div class="tes-team-avatar">
+                            <img src="zulqarnain1.png" alt="Muhammad Zulqarnain - Executive Business Development">
+                        </div>
+                        <h2 class="tes-team-name">Muhammad Zulqarnain</h2>
+                        <div class="tes-team-role">Executive Business Development</div>
+                        <p class="tes-team-bio">3+ Years in B2B Lead Generation &amp; Sales Development Specialist specializing in targeted prospect research, LinkedIn outreach, email marketing, CRM management, and qualified appointment setting.</p>
+                        <div class="tes-team-links">
+                            <a href="mailto:m.zulqarnain@toeasysolution.com" title="Email Zulqarnain" aria-label="Email Muhammad Zulqarnain">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/chmzulqarnain" target="_blank" rel="noopener" title="LinkedIn" aria-label="Muhammad Zulqarnain LinkedIn">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://www.upwork.com/freelancers/~015b4bef450d508574" target="_blank" rel="noopener" title="Upwork" aria-label="Muhammad Zulqarnain Upwork">
+                                <i class="fa-brands fa-upwork"></i>
+                            </a>
+                            <a href="https://www.instagram.com/___mzulqarnain___" target="_blank" rel="noopener" title="Instagram" aria-label="Muhammad Zulqarnain Instagram">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Team Member 3 -->
+                    <article class="tes-team-card">
+                        <div class="tes-team-avatar">
+                            <img src="naveed.png" alt="Muhammad Naveed Sharif - Business Development">
+                        </div>
+                        <h2 class="tes-team-name">Muhammad Naveed Sharif</h2>
+                        <div class="tes-team-role">Business Development &amp; Sales Development</div>
+                        <p class="tes-team-bio">5+ Years of Experience in Business Development &amp; Sales Development, specializing in targeted prospect research, LinkedIn outreach, cold email marketing, CRM management, and qualified appointment setting.</p>
+                        <div class="tes-team-links">
+                            <a href="mailto:naveedfreed12345@gmail.com" title="Email Muhammad Naveed Sharif" aria-label="Email Muhammad Naveed Sharif">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/naveedshariffareed/" target="_blank" rel="noopener" title="LinkedIn" aria-label="Muhammad Naveed Sharif LinkedIn">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://www.upwork.com/freelancers/~018889d3a7b845991b" target="_blank" rel="noopener" title="Upwork" aria-label="Muhammad Naveed Sharif Upwork">
+                                <i class="fa-brands fa-upwork"></i>
+                            </a>
+                            <a href="https://www.instagram.com/naveedshariffareed/" target="_blank" rel="noopener" title="Instagram" aria-label="Muhammad Naveed Sharif Instagram">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                        </div>
+                    </article>
                 </div>
-                <div class="card-body">
-                    <div class="role-tag">Business Development &amp; Sales Development</div>
-                    <h3>Muhammad Naveed Sharif</h3>
-                    <p>5+ Years of Experience in Business Development &amp; Sales Development, specializing in targeted prospect research, LinkedIn outreach, cold email marketing, CRM management, and qualified appointment setting.</p>
-                    <div class="team-contact-links">
-                        <a href="mailto:naveedfreed12345@gmail.com" title="Email Muhammad Naveed Sharif" aria-label="Email Muhammad Naveed Sharif">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/naveedshariffareed/" target="_blank" rel="noopener" title="LinkedIn" aria-label="Muhammad Naveed Sharif LinkedIn">
-                            <i class="fa-brands fa-linkedin-in"></i>
-                        </a>
-                        <a href="https://www.upwork.com/freelancers/~018889d3a7b845991b" target="_blank" rel="noopener" title="Upwork" aria-label="Muhammad Naveed Sharif Upwork">
-                            <i class="fa-brands fa-upwork"></i>
-                        </a>
-                        <a href="https://www.instagram.com/naveedshariffareed/" target="_blank" rel="noopener" title="Instagram" aria-label="Muhammad Naveed Sharif Instagram">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                    </div>
-                </div>
+
+                <!-- RIGHT ARROW -->
+                <button type="button" class="tes-team-arrow next" id="tesTeamNext" aria-label="Next Team Member" title="Move Right">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
             </div>
-        </div>
+        </section>
     </main>
 
     <!-- FOOTER WITH LOGO, SOCIALS & GOOGLE MAPS LOCATION -->
@@ -202,5 +459,46 @@
     </button>
 
     <script src="script.js"></script>
+    <script>
+        (function () {
+            const track = document.getElementById('tesTeamTrack');
+            const prevBtn = document.getElementById('tesTeamPrev');
+            const nextBtn = document.getElementById('tesTeamNext');
+
+            if (!track || !prevBtn || !nextBtn) return;
+
+            function getStepWidth() {
+                const card = track.querySelector('.tes-team-card');
+                if (!card) return 320;
+                const gap = parseFloat(getComputedStyle(track).gap) || 26;
+                return card.offsetWidth + gap;
+            }
+
+            prevBtn.addEventListener('click', function () {
+                if (track.scrollLeft <= 5) {
+                    // Rotate last card to front so Left Arrow always shifts smoothly even with 3 cards
+                    const lastCard = track.lastElementChild;
+                    if (lastCard) {
+                        track.insertBefore(lastCard, track.firstElementChild);
+                    }
+                } else {
+                    track.scrollBy({ left: -getStepWidth(), behavior: 'smooth' });
+                }
+            });
+
+            nextBtn.addEventListener('click', function () {
+                const maxScroll = track.scrollWidth - track.clientWidth;
+                if (track.scrollLeft >= maxScroll - 5) {
+                    // Rotate first card to end so Right Arrow always moves right even with 3 cards
+                    const firstCard = track.firstElementChild;
+                    if (firstCard) {
+                        track.appendChild(firstCard);
+                    }
+                } else {
+                    track.scrollBy({ left: getStepWidth(), behavior: 'smooth' });
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
