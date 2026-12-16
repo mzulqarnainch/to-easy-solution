@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /login
+Disallow: /login.html
 
-Sitemap: https://toeasysolution.com/sitemap.xml
+Sitemap: https://www.toeasysolution.com/sitemap.xml
