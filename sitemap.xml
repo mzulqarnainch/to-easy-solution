@@ -1,59 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Core Pages -->
   <url>
-    <loc>https://toeasysolution.com/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://www.toeasysolution.com/</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://toeasysolution.com/services.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://www.toeasysolution.com/services</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://toeasysolution.com/portfolio.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://www.toeasysolution.com/portfolio</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://toeasysolution.com/blog.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://www.toeasysolution.com/blog</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://toeasysolution.com/learning.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://www.toeasysolution.com/learning</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://toeasysolution.com/team.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://www.toeasysolution.com/team</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://toeasysolution.com/contact.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://www.toeasysolution.com/contact</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://toeasysolution.com/blog/b2b-outbound-engine-guide.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://www.toeasysolution.com/ecommerce</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+
+  <!-- Blog Articles -->
+  <url>
+    <loc>https://www.toeasysolution.com/blog/b2b-outbound-engine-guide</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://toeasysolution.com/blog/spf-dkim-dmarc-checklist.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://www.toeasysolution.com/blog/spf-dkim-dmarc-checklist</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://toeasysolution.com/blog/zero-bounce-b2b-leads.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://www.toeasysolution.com/blog/zero-bounce-b2b-leads</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://toeasysolution.com/blog/whatsapp-ad-funnels.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://www.toeasysolution.com/blog/whatsapp-ad-funnels</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://toeasysolution.com/blog/hubspot-salesforce-hygiene.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://www.toeasysolution.com/blog/hubspot-salesforce-hygiene</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://toeasysolution.com/blog/linkedin-connection-scripts.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://www.toeasysolution.com/blog/linkedin-connection-scripts</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://toeasysolution.com/blog/global-outbound-localization.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://www.toeasysolution.com/blog/global-outbound-localization</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
 </urlset>
