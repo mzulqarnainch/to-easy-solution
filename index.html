@@ -30,8 +30,114 @@
     }
     </script>
 
-    <!-- GATEWAY ENTRY SCREEN STYLES -->
+    <!-- BACKGROUND ANIMATION & GATEWAY ENTRY SCREEN STYLES -->
     <style>
+        /* =========================================================
+           SMOOTH FLOATING BACKGROUND ANIMATION (CREAM + TERRACOTTA + GOLD)
+           ========================================================= */
+        .tes-bg-ambient {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* Soft Warm Ambient Glow Orbs */
+        .tes-ambient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(75px);
+            opacity: 0.45;
+            animation: tesOrbDrift 18s ease-in-out infinite alternate;
+        }
+
+        .tes-orb-1 {
+            width: 380px;
+            height: 380px;
+            top: -80px;
+            left: -90px;
+            background: radial-gradient(circle, rgba(224, 145, 69, 0.28), transparent 70%);
+            animation-duration: 20s;
+        }
+
+        .tes-orb-2 {
+            width: 420px;
+            height: 420px;
+            bottom: 5%;
+            right: -110px;
+            background: radial-gradient(circle, rgba(200, 109, 59, 0.24), transparent 70%);
+            animation-duration: 24s;
+            animation-delay: -6s;
+        }
+
+        .tes-orb-3 {
+            width: 300px;
+            height: 300px;
+            top: 45%;
+            left: 42%;
+            background: radial-gradient(circle, rgba(246, 194, 107, 0.22), transparent 70%);
+            animation-duration: 16s;
+            animation-delay: -3s;
+        }
+
+        @keyframes tesOrbDrift {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(28px, -24px) scale(1.08); }
+            100% { transform: translate(-22px, 30px) scale(0.95); }
+        }
+
+        /* Floating Brand & Platform Badges (Instagram, LinkedIn, Upwork, Facebook, Meta) */
+        .tes-float-badge {
+            position: absolute;
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: rgba(250, 246, 240, 0.78);
+            border: 1px solid rgba(200, 109, 59, 0.22);
+            box-shadow: 0 10px 24px rgba(200, 109, 59, 0.1);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            color: rgba(200, 109, 59, 0.65);
+            animation: tesBadgeFloat 11s ease-in-out infinite;
+        }
+
+        .tes-fb-linkedin { top: 15%; left: 4%; animation-delay: 0s; color: rgba(10, 102, 194, 0.55); }
+        .tes-fb-instagram { top: 22%; right: 4.5%; animation-delay: -2.2s; color: rgba(200, 109, 59, 0.65); }
+        .tes-fb-upwork { top: 52%; left: 3%; animation-delay: -4.5s; color: rgba(20, 168, 0, 0.55); }
+        .tes-fb-meta { top: 58%; right: 3.5%; animation-delay: -6.8s; color: rgba(200, 109, 59, 0.65); }
+        .tes-fb-facebook { bottom: 14%; left: 6%; animation-delay: -3.1s; color: rgba(24, 119, 242, 0.52); }
+        .tes-fb-ads { bottom: 18%; right: 6%; animation-delay: -5.4s; color: rgba(224, 145, 69, 0.75); }
+
+        @keyframes tesBadgeFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-16px) rotate(6deg); }
+            66% { transform: translateY(10px) rotate(-5deg); }
+        }
+
+        /* Ensure main layout sits cleanly above background layer */
+        .navbar,
+        .page-container,
+        footer {
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .tes-float-badge {
+                width: 36px;
+                height: 36px;
+                font-size: 0.95rem;
+                opacity: 0.6;
+            }
+        }
+
+        /* =========================================================
+           GATEWAY ENTRY SCREEN STYLES
+           ========================================================= */
         body.tes-gw-locked {
             overflow: hidden;
         }
@@ -58,7 +164,6 @@
             pointer-events: none;
         }
 
-        /* Animated Full-Screen Backdrop */
         .tes-gw-bg {
             position: absolute;
             inset: 0;
@@ -94,7 +199,6 @@
             z-index: 1;
         }
 
-        /* Floating Micro Icons */
         .tes-gw-float {
             position: absolute;
             z-index: 2;
@@ -124,7 +228,6 @@
             50% { transform: translateY(-15px) rotate(6deg); }
         }
 
-        /* Top-Right Portal Login Button */
         .tes-gw-topbar {
             position: absolute;
             top: 22px;
@@ -152,7 +255,6 @@
             box-shadow: 0 10px 24px rgba(224, 145, 69, 0.5);
         }
 
-        /* Center Content */
         .tes-gw-center {
             position: relative;
             z-index: 3;
@@ -202,7 +304,6 @@
             text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
         }
 
-        /* Two Side-by-Side Option Buttons */
         .tes-gw-options {
             display: grid;
             grid-template-columns: repeat(2, minmax(250px, 325px));
@@ -264,7 +365,6 @@
             z-index: 1;
         }
 
-        /* Bottom Social Bar on Gateway */
         .tes-gw-socials {
             position: absolute;
             bottom: 20px;
@@ -319,78 +419,23 @@
         }
     </style>
 </head>
-<!-- Removed class="tes-gw-locked" so scrolling works while Gateway Entry Screen is commented out -->
 <body>
 
-    <!-- =========================================================
-         GATEWAY ENTRY SCREEN (COMMENTED OUT)
-         To re-enable: uncomment this section AND add class="tes-gw-locked" back to <body>
-         =========================================================
-    <section class="tes-gw-overlay" id="tesGatewayScreen" aria-label="Choose Division">
-        <div class="tes-gw-bg"></div>
-        <div class="tes-gw-shade"></div>
-        <div class="tes-gw-horizon"></div>
+    <!-- AMBIENT GLOW ORBS & FLOATING PLATFORM ICONS -->
+    <div class="tes-bg-ambient" aria-hidden="true">
+        <div class="tes-ambient-orb tes-orb-1"></div>
+        <div class="tes-ambient-orb tes-orb-2"></div>
+        <div class="tes-ambient-orb tes-orb-3"></div>
 
-        <div class="tes-gw-float tes-gw-f1"><i class="fab fa-linkedin-in"></i></div>
-        <div class="tes-gw-float tes-gw-f2"><i class="fas fa-shopping-bag"></i></div>
-        <div class="tes-gw-float tes-gw-f3"><i class="fab fa-meta"></i></div>
-        <div class="tes-gw-float tes-gw-f4"><i class="fas fa-chart-line"></i></div>
-        <div class="tes-gw-float tes-gw-f5"><i class="fab fa-instagram"></i></div>
-        <div class="tes-gw-float tes-gw-f6"><i class="fab fa-google"></i></div>
+        <div class="tes-float-badge tes-fb-linkedin"><i class="fa-brands fa-linkedin-in"></i></div>
+        <div class="tes-float-badge tes-fb-instagram"><i class="fa-brands fa-instagram"></i></div>
+        <div class="tes-float-badge tes-fb-upwork"><i class="fa-brands fa-upwork"></i></div>
+        <div class="tes-float-badge tes-fb-meta"><i class="fa-brands fa-meta"></i></div>
+        <div class="tes-float-badge tes-fb-facebook"><i class="fa-brands fa-facebook-f"></i></div>
+        <div class="tes-float-badge tes-fb-ads"><i class="fas fa-chart-line"></i></div>
+    </div>
 
-        <div class="tes-gw-topbar">
-            <a href="https://www.toeasysolution.com/login" class="tes-gw-portal-btn">
-                <i class="fas fa-globe"></i> Portal Login
-            </a>
-        </div>
-
-        <div class="tes-gw-center">
-            <div class="tes-gw-lockup">
-                <img src="logo.png" alt="To Easy Solution Logo">
-                <div class="tes-gw-brand-name">To Easy Solution</div>
-            </div>
-
-            <div class="tes-gw-welcome">Welcome to To Easy Solution</div>
-
-            <div class="tes-gw-options">
-                <button type="button" class="tes-gw-opt-btn" onclick="openDigitalMarketing()">
-                    <i class="fas fa-bullhorn"></i>
-                    <span>Digital Marketing</span>
-                </button>
-
-                <a href="https://www.toeasysolution.com/ecommerce" class="tes-gw-opt-btn">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>E-Commerce</span>
-                </a>
-            </div>
-        </div>
-
-        <div class="tes-gw-socials">
-            <a href="https://www.linkedin.com/company/toeasysolution" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
-                <i class="fa-brands fa-linkedin-in"></i>
-            </a>
-            <a href="https://www.facebook.com/profile.php?id=61571688200284" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
-                <i class="fa-brands fa-facebook-f"></i>
-            </a>
-            <a href="https://www.instagram.com/muhammad_ixshfaq/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
-                <i class="fa-brands fa-instagram"></i>
-            </a>
-            <a href="https://wa.me/923008285784" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
-                <i class="fa-brands fa-whatsapp"></i>
-            </a>
-            <a href="https://share.google/ro9xQdBQQiIdsyvMj" target="_blank" rel="noopener" title="Google Maps Location" aria-label="Google Maps Location">
-                <i class="fas fa-location-dot"></i>
-            </a>
-            <a href="mailto:info@toeasysolution.com" title="Email Us" aria-label="Email Us">
-                <i class="fas fa-envelope"></i>
-            </a>
-        </div>
-    </section>
-    =========================================================
-         END GATEWAY ENTRY SCREEN
-         ========================================================= -->
-
-    <!-- EXTRA SMALL FLOATING PARTICLES & MICRO-ICONS (COMMENTED OUT)
+    <!-- EXTRA SMALL FLOATING PARTICLES & MICRO-ICONS -->
     <span class="micro-float dot-particle dot-1" aria-hidden="true"></span>
     <span class="micro-float dot-particle dot-2" aria-hidden="true"></span>
     <span class="micro-float dot-particle dot-3" aria-hidden="true"></span>
@@ -414,6 +459,7 @@
         <i class="fas fa-star"></i>
     </div>
 
+    <!-- FLOATING ANIMATED BACKGROUND LAYER -->
     <div class="bg-floating-layer" aria-hidden="true">
         <div class="bg-wave-shape"></div>
         <div class="bg-wave-shape-2"></div>
@@ -433,7 +479,6 @@
         <div class="float-item shape-gear-bottom"><i class="fas fa-gear"></i></div>
         <div class="float-item shape-ring-bottom"></div>
     </div>
-    -->
 
     <!-- NAVIGATION BAR -->
     <nav class="navbar">
@@ -811,7 +856,7 @@
             </a>
         </div>
 
-        <p>&copy; 2022 To Easy Solution. All Rights Reserved. | Lead Generation • Outreach • CRM • Meta &amp; Google Ads</p>
+        <p>&copy; 2026 To Easy Solution. All Rights Reserved. | Lead Generation • Outreach • CRM • Meta &amp; Google Ads</p>
     </footer>
 
     <!-- LAUNCHING ROCKET SCROLL-TO-TOP PILL -->
