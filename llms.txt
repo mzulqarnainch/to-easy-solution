@@ -1,0 +1,76 @@
+# To Easy Solution
+
+> To Easy Solution is a B2B lead generation, outbound sales development, CRM operations, and paid acquisition agency serving clients globally across the United States, United Kingdom, Canada, Europe, and GCC markets (UAE, Saudi Arabia, Oman). The company also runs To Easy Academy for hands-on growth training and a custom-manufactured sportswear, jackets, and hoodies e-commerce storefront.
+
+This file provides a curated, machine-readable overview of To Easy Solution's public pages, core services, training tracks, leadership team, and published B2B growth guides.
+
+### Verified Highlights & Key Metrics
+- **Verified B2B Leads Delivered:** 250K+ decision-maker contacts (human-verified, bounce rates under 1%; under 0.8% across 250K+ leads)
+- **Average Paid Ad Return:** 3.8x ROAS across Meta & Google Ads campaigns
+- **CRM & Data Entry Accuracy:** 99.4% across HubSpot, Salesforce, and Pipedrive pipelines
+- **Markets Served:** 10+ global markets including US, UK, Canada, and GCC countries
+
+### Core Services
+- **B2B Lead Generation & Prospect List Building:** ICP research, Apollo & LinkedIn Sales Navigator sourcing, SMTP/catch-all verification, and verified email finding
+- **LinkedIn Outreach & Social Selling:** Executive profile optimization, non-salesy connection sequences, company page verification, and targeted follower growth
+- **Cold Email Marketing & Deliverability:** Secondary domain setup, SPF/DKIM/DMARC DNS configuration, 14–21 day inbox warm-up, and multi-step follow-up sequences
+- **CRM Management, Automations & Data Entry:** HubSpot, Salesforce, and Pipedrive setup, deduplication, AI CRM automations, and enrichment
+- **Meta & Google Ads:** Lead generation funnels, search campaigns, retargeting, conversion tracking, and weekly KPI reporting
+- **Business & Sales Development (SDR):** Multi-channel prospecting and qualified B2B appointment setting
+
+### To Easy Academy Courses
+- **B2B Lead Generation Mastery (4 Weeks):** ICP research, prospecting lists, and email verification
+- **LinkedIn Outreach & Social Selling (3 Weeks):** Live coaching on profile optimization and non-salesy sequences
+- **Social Media Marketing — Meta & Google Ads (5 Weeks):** Hands-on lead forms, search ads, and conversion tracking
+- **Cold Email & Deliverability Bootcamp (3 Weeks):** DNS setup, domain warm-up, and high-reply copywriting
+- **CRM Management & Data Enrichment (3 Weeks):** HubSpot and Pipedrive hygiene, data entry, and pipeline automation
+- **Business & Sales Development — SDR (4 Weeks):** Discovery frameworks, objection handling, and B2B closing
+
+### Leadership & Team
+- **Muhammad Ishfaq:** CEO & Sales Development Representative (5+ years in multi-channel B2B sales pipelines and enterprise appointment setting)
+- **Muhammad Zulqarnain:** Executive Business Development (3+ years in B2B lead generation, LinkedIn outreach, email marketing, and CRM management)
+- **Muhammad Altaf:** Lead Generation & Sales Development (2+ years in prospect research, outbound sequences, and CRM operations)
+- **Muhammad Naveed Sharif:** Business Development & Sales Development (5+ years in B2B outbound prospecting, outreach, and appointment setting)
+
+### Contact Details
+- **Website:** https://www.toeasysolution.com/
+- **Email:** info@toeasysolution.com
+- **Phone / WhatsApp:** +92 300 8285784 (https://wa.me/923008285784)
+- **Office Address:** Thathi Sameja Main Road, Bhatti Hotel to Dhanote, Lodhran 59320, Punjab, Pakistan
+- **Business Hours:** Monday–Saturday, 9:00 AM – 01:00 AM (PKT)
+
+## Core Pages
+
+Primary pages describing To Easy Solution's services, portfolio, training academy, team, custom apparel storefront, and direct inquiry channels.
+
+- [Home](https://www.toeasysolution.com/): Overview of To Easy Solution's B2B lead generation, outbound sales, CRM operations, and Meta & Google Ads studio, including key metrics, 4-step workflow, and client feedback.
+- [Services](https://www.toeasysolution.com/services): Full breakdown of agency services including B2B lead generation, LinkedIn outreach, DNS/email deliverability, CRM management, appointment setting, and paid ads.
+- [Portfolio](https://www.toeasysolution.com/portfolio): Case studies and delivery highlights across lead generation, outreach, CRM hygiene, and performance marketing campaigns.
+- [Blog](https://www.toeasysolution.com/blog): Hub for practitioner guides on cold email infrastructure, B2B data verification, LinkedIn scripts, CRM hygiene, ad funnels, and regional outbound localization.
+- [Learning (To Easy Academy)](https://www.toeasysolution.com/learning): Six hands-on B2B growth, outreach, CRM, and paid ads courses with direct WhatsApp enrollment.
+- [Team](https://www.toeasysolution.com/team): Profiles and LinkedIn/Upwork credentials for To Easy Solution's leadership and sales development team.
+- [Contact Us](https://www.toeasysolution.com/contact): Direct project quote inquiry form and WhatsApp contact workflow for agencies, SaaS, real estate, e-commerce, and service businesses.
+- [Custom Apparel E-Commerce](https://www.toeasysolution.com/ecommerce): Custom-manufactured sportswear, jackets, and hoodies storefront operated on an order-to-manufacture basis by To Easy Solution.
+
+## B2B Growth & Outbound Guides
+
+Evergreen articles authored by To Easy Solution practitioners covering email deliverability, prospect verification, LinkedIn messaging, CRM hygiene, paid funnels, and global market expansion.
+
+- [How to Build a Predictable B2B Outbound Engine](https://www.toeasysolution.com/blog/b2b-outbound-engine-guide): Explains how to isolate 2–3 secondary sending domains, cap volume at 30–40 emails/inbox/day, hyper-segment ICP lists, and pair email with LinkedIn touchpoints.
+- [SPF, DKIM & DMARC Checklist for 98% Inbox Placement](https://www.toeasysolution.com/blog/spf-dkim-dmarc-checklist): Technical DNS authentication checklist with 14–21 day inbox warm-up and plain-text cold email best practices.
+- [How We Keep B2B Bounce Rates Under 0.8% Across 250K+ Leads](https://www.toeasysolution.com/blog/zero-bounce-b2b-leads): Covers SMTP server mailbox validation and manual catch-all domain verification to protect sender reputation.
+- [WhatsApp Ad Funnels](https://www.toeasysolution.com/blog/whatsapp-ad-funnels): Guide to connecting paid advertising campaigns directly with WhatsApp conversations for faster lead qualification and follow-up.
+- [5 HubSpot & Salesforce CRM Hygiene Rules](https://www.toeasysolution.com/blog/hubspot-salesforce-hygiene): Five automation and standardization rules (deduplication, picklists, lead-source tagging, and 90-day archiving) designed to save sales reps 10+ hours/week.
+- [Non-Salesy LinkedIn Connection Scripts That Get 40%+ Acceptance](https://www.toeasysolution.com/blog/linkedin-connection-scripts): Connection framework referencing shared niche, milestones, or goals without links in the first message, followed by a low-friction diagnostic question.
+- [US, UK & GCC Outbound Localization Guide](https://www.toeasysolution.com/blog/global-outbound-localization): Regional B2B outreach playbook comparing North America (ROI-focused, 8–11 AM local), UK/Europe (GDPR-compliant, consultative), and GCC (executive LinkedIn + WhatsApp follow-ups).
+
+## Policies & Official Profiles
+
+Legal documentation and verified external profiles for entity disambiguation and brand verification.
+
+- [Privacy Policy](https://www.toeasysolution.com/privacy-policy): Explains data handling, WhatsApp inquiry flow, third-party services, custom order fulfillment sharing, and B2B outreach opt-out/suppression requests.
+- [Sitemap XML](https://www.toeasysolution.com/sitemap.xml): Full index of public crawlable URLs on toeasysolution.com.
+- [LinkedIn Company Page](https://www.linkedin.com/company/toeasysolution): Official To Easy Solution LinkedIn profile.
+- [Facebook Page](https://www.facebook.com/profile.php?id=61571688200284): Official To Easy Solution Facebook page.
+- [Instagram](https://www.instagram.com/muhammad_ixshfaq/): Official Instagram profile linked from To Easy Solution.
+- [Google Business Profile & Maps](https://share.google/ro9xQdBQQiIdsyvMj): Verified Google Maps listing and business location in Lodhran, Punjab, Pakistan.
