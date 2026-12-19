@@ -1530,22 +1530,22 @@ body {
 }
 
 /* =========================================================
-   GLOBAL 4-COLUMN FOOTER (WORLD MAP STYLE)
+   GLOBAL 4-COLUMN FOOTER (ORANGE WORLD MAP STYLE)
    ========================================================= */
 .tes-pro-footer {
     position: relative;
     z-index: 2;
-    background-color: #082F4E;
+    background-color: #C25614;
     background-image:
-        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-        linear-gradient(180deg, #062A47 0%, #041F36 100%);
+        radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(180deg, #D4671C 0%, #A8440C 100%);
     background-size: 16px 16px, 100% 100%;
-    color: #E2E8F0;
+    color: #FFF8F0;
     font-family: 'Plus Jakarta Sans', sans-serif;
     padding-top: 64px;
     margin-top: 60px;
     text-align: left;
-    border-top: 3px solid #E09145; /* Subtle tie-in to your brand gold/terracotta */
+    border-top: 3px solid #F6C26B;
 }
 
 .tes-footer-container {
@@ -1583,13 +1583,13 @@ body {
 }
 
 .tes-footer-logo-text span {
-    color: #F6C26B;
+    color: #FFE2A8;
 }
 
 .tes-footer-desc {
     font-size: 0.92rem;
     line-height: 1.75;
-    color: #CBD5E1;
+    color: #FFF0E0;
     margin-bottom: 24px;
     max-width: 340px;
 }
@@ -1607,7 +1607,7 @@ body {
     height: 38px;
     border-radius: 8px;
     background: #FFFFFF;
-    color: #082F4E;
+    color: #B84B10;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1617,7 +1617,7 @@ body {
 }
 
 .tes-footer-socials a:hover {
-    background: #E09145;
+    background: #8F3709;
     color: #FFFFFF;
     transform: translateY(-3px);
 }
@@ -1630,7 +1630,7 @@ body {
     color: #FFFFFF;
     margin-bottom: 22px;
     padding-bottom: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 /* Links */
@@ -1645,14 +1645,14 @@ body {
 }
 
 .tes-footer-links a {
-    color: #CBD5E1;
+    color: #FFF0E0;
     text-decoration: none;
     font-size: 0.93rem;
     transition: color 0.25s ease, padding-left 0.25s ease;
 }
 
 .tes-footer-links a:hover {
-    color: #F6C26B;
+    color: #FFE2A8;
     padding-left: 5px;
 }
 
@@ -1670,7 +1670,7 @@ body {
 }
 
 .tes-footer-contact-item a {
-    color: #CBD5E1;
+    color: #FFF0E0;
     text-decoration: none;
     font-size: 0.92rem;
     line-height: 1.5;
@@ -1678,13 +1678,13 @@ body {
 }
 
 .tes-footer-contact-item a:hover {
-    color: #F6C26B;
+    color: #FFE2A8;
 }
 
 /* Bottom Copyright Bar */
 .tes-footer-bottom {
-    background-color: #03192B;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #8F3709;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
     padding: 18px 24px;
 }
 
@@ -1692,7 +1692,7 @@ body {
     max-width: 1200px;
     margin: 0 auto;
     font-size: 0.88rem;
-    color: #CBD5E1;
+    color: #FFF0E0;
 }
 
 .tes-footer-bottom-inner strong {
@@ -1713,7 +1713,6 @@ body {
         gap: 32px;
     }
 }
-
 
 /* ================= LAUNCHING ROCKET PILL ================= */
 .rocket-scroll-top {
