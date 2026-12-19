@@ -3,34 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | To Easy Solution</title>
-    <meta name="description" content="To Easy Solution helps B2B companies scale with verified lead generation, LinkedIn & cold email outreach, CRM management, and Meta & Google Ads.">
+    <title>B2B Lead Generation, Outreach &amp; Paid Ads Agency | To Easy Solution</title>
+    <meta name="description" content="To Easy Solution helps B2B companies scale with verified lead generation, LinkedIn &amp; cold email outreach, CRM management, and Meta &amp; Google Ads.">
+    <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.toeasysolution.com/">
-    <meta name="google-site-verification" content="W6bohJSzX2D7-2wvBZaO-RDfSIpdfQzZ1fk7lxvx3VU" />
+    <meta name="google-site-verification" content="W6bohJSzX2D7-2wvBZaO-RDfSIpdfQzZ1fk7lxvx3VU">
     <link rel="icon" type="image/png" href="logo.png">
+
+    <!-- Open Graph & Social Previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="To Easy Solution">
+    <meta property="og:title" content="B2B Lead Generation, Outreach &amp; Paid Ads Agency | To Easy Solution">
+    <meta property="og:description" content="Build predictable sales pipelines with verified B2B lead generation, LinkedIn &amp; cold email outreach, CRM operations, and Meta &amp; Google Ads.">
+    <meta property="og:url" content="https://www.toeasysolution.com/">
+    <meta property="og:image" content="https://www.toeasysolution.com/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="B2B Lead Generation, Outreach &amp; Paid Ads Agency | To Easy Solution">
+    <meta name="twitter:description" content="Verified B2B lead generation, LinkedIn &amp; cold email outreach, CRM management, and high-ROI Meta &amp; Google Ads.">
+    <meta name="twitter:image" content="https://www.toeasysolution.com/logo.png">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+
+    <!-- Organization / ProfessionalService Schema (Canonical WWW URLs) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
+      "@id": "https://www.toeasysolution.com/#organization",
       "name": "To Easy Solution",
-      "url": "https://toeasysolution.com/",
-      "logo": "https://toeasysolution.com/logo.png",
+      "url": "https://www.toeasysolution.com/",
+      "logo": "https://www.toeasysolution.com/logo.png",
+      "image": "https://www.toeasysolution.com/logo.png",
       "email": "info@toeasysolution.com",
       "telephone": "+92-300-8285784",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Thathi Sameja Main Road, Bhatti Hotel to Dhanote",
+        "addressLocality": "Lodhran",
+        "addressRegion": "Punjab",
+        "postalCode": "59320",
+        "addressCountry": "PK"
+      },
       "sameAs": [
         "https://www.linkedin.com/company/toeasysolution",
         "https://www.facebook.com/profile.php?id=61571688200284",
         "https://www.instagram.com/muhammad_ixshfaq/",
+        "https://www.upwork.com/freelancers/~01f47d4d863714634b",
         "https://share.google/ro9xQdBQQiIdsyvMj"
       ],
       "description": "B2B Lead Generation, Business & Sales Development, LinkedIn Outreach, Email Marketing, CRM Management, Data Entry, and Meta & Google Ads agency."
     }
     </script>
 
-    <!-- BACKGROUND ANIMATION & GATEWAY ENTRY SCREEN STYLES -->
+    <!-- BACKGROUND ANIMATION, CONTEXTUAL LINKS & ORANGE FOOTER STYLES -->
     <style>
         /* =========================================================
            SMOOTH FLOATING BACKGROUND ANIMATION (CREAM + TERRACOTTA + GOLD)
@@ -43,12 +73,12 @@
             overflow: hidden;
         }
 
-        /* Soft Warm Ambient Glow Orbs */
         .tes-ambient-orb {
             position: absolute;
             border-radius: 50%;
             filter: blur(75px);
             opacity: 0.45;
+            will-change: transform;
             animation: tesOrbDrift 18s ease-in-out infinite alternate;
         }
 
@@ -87,7 +117,7 @@
             100% { transform: translate(-22px, 30px) scale(0.95); }
         }
 
-        /* Floating Brand & Platform Badges (Instagram, LinkedIn, Upwork, Facebook, Meta) */
+        /* Floating Brand & Platform Badges */
         .tes-float-badge {
             position: absolute;
             width: 46px;
@@ -102,6 +132,7 @@
             justify-content: center;
             font-size: 1.15rem;
             color: rgba(200, 109, 59, 0.65);
+            will-change: transform;
             animation: tesBadgeFloat 11s ease-in-out infinite;
         }
 
@@ -118,12 +149,26 @@
             66% { transform: translateY(10px) rotate(-5deg); }
         }
 
-        /* Ensure main layout sits cleanly above background layer */
+        /* Keep main layout above ambient background */
         .navbar,
         .page-container,
-        footer {
+        footer.tes-pro-footer {
             position: relative;
             z-index: 2;
+        }
+
+        /* Subtle contextual inline links for SEO internal linking */
+        .tes-inline-link {
+            color: var(--accent-terracotta, #C86D3B);
+            font-weight: 600;
+            text-decoration: underline;
+            text-decoration-thickness: 1.5px;
+            text-underline-offset: 3px;
+            transition: opacity 0.2s ease;
+        }
+
+        .tes-inline-link:hover {
+            opacity: 0.8;
         }
 
         @media (max-width: 768px) {
@@ -135,286 +180,210 @@
             }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            .tes-ambient-orb,
+            .tes-float-badge,
+            .marquee-track {
+                animation: none !important;
+            }
+        }
+
         /* =========================================================
-           GATEWAY ENTRY SCREEN STYLES
+           GLOBAL 4-COLUMN FOOTER (ORANGE WORLD MAP STYLE)
            ========================================================= */
-        body.tes-gw-locked {
-            overflow: hidden;
-        }
-
-        .tes-gw-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 99999;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            background-color: #1C1613;
-            color: #FAF6F0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow: hidden;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
-        }
-
-        .tes-gw-overlay.tes-gw-hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .tes-gw-bg {
-            position: absolute;
-            inset: 0;
-            background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
-            transform: scale(1.04);
-            animation: tesGwZoom 22s ease-in-out infinite alternate;
-            z-index: 0;
-        }
-
-        @keyframes tesGwZoom {
-            0% { transform: scale(1.02); }
-            100% { transform: scale(1.09); }
-        }
-
-        .tes-gw-shade {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            background:
-                radial-gradient(circle at 50% 45%, rgba(200, 109, 59, 0.24) 0%, rgba(24, 18, 15, 0.84) 68%, rgba(18, 13, 11, 0.95) 100%),
-                linear-gradient(180deg, rgba(22, 17, 14, 0.65) 0%, rgba(28, 20, 16, 0.78) 60%, rgba(200, 109, 59, 0.22) 100%);
-        }
-
-        .tes-gw-horizon {
-            position: absolute;
-            bottom: -90px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 85vw;
-            height: 220px;
-            background: radial-gradient(ellipse at center, rgba(224, 145, 69, 0.36) 0%, rgba(200, 109, 59, 0.12) 50%, transparent 75%);
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .tes-gw-float {
-            position: absolute;
-            z-index: 2;
-            pointer-events: none;
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: rgba(250, 246, 240, 0.07);
-            border: 1px solid rgba(246, 194, 107, 0.2);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: rgba(246, 194, 107, 0.5);
-            font-size: 1.05rem;
-            animation: tesGwFloat 9s ease-in-out infinite;
-        }
-        .tes-gw-f1 { top: 12%; left: 8%; animation-delay: 0s; }
-        .tes-gw-f2 { top: 14%; right: 8%; animation-delay: -2s; }
-        .tes-gw-f3 { top: 46%; left: 5%; animation-delay: -4s; }
-        .tes-gw-f4 { top: 46%; right: 5%; animation-delay: -6s; }
-        .tes-gw-f5 { bottom: 16%; left: 10%; animation-delay: -1.5s; }
-        .tes-gw-f6 { bottom: 16%; right: 10%; animation-delay: -3.5s; }
-
-        @keyframes tesGwFloat {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-15px) rotate(6deg); }
-        }
-
-        .tes-gw-topbar {
-            position: absolute;
-            top: 22px;
-            right: 26px;
-            z-index: 4;
-        }
-
-        .tes-gw-portal-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 9px 16px;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #E09145, #C86D3B);
-            color: #FFFFFF;
-            font-size: 0.84rem;
-            font-weight: 700;
-            text-decoration: none;
-            box-shadow: 0 6px 18px rgba(200, 109, 59, 0.35);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .tes-gw-portal-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(224, 145, 69, 0.5);
-        }
-
-        .tes-gw-center {
-            position: relative;
-            z-index: 3;
-            max-width: 840px;
+        footer.tes-pro-footer {
+            box-sizing: border-box;
+            display: block;
             width: 100%;
-            text-align: center;
-            padding: 16px;
-            animation: tesGwFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        @keyframes tesGwFadeUp {
-            0% { opacity: 0; transform: translateY(22px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-
-        .tes-gw-lockup {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            margin-bottom: 20px;
-        }
-
-        .tes-gw-lockup img {
-            height: 68px;
-            width: auto;
-            border-radius: 14px;
-            background: #FAF6F0;
-            padding: 5px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(246, 194, 107, 0.45);
-        }
-
-        .tes-gw-brand-name {
-            font-family: 'Fraunces', serif;
-            font-size: clamp(1.9rem, 4.2vw, 2.85rem);
-            font-weight: 700;
-            letter-spacing: -0.01em;
-            color: #FAF6F0;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
-        }
-
-        .tes-gw-welcome {
-            font-size: clamp(1.45rem, 3.3vw, 2.3rem);
-            font-weight: 700;
-            color: #FFFFFF;
-            margin-bottom: 36px;
-            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
-        }
-
-        .tes-gw-options {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(250px, 325px));
-            justify-content: center;
-            gap: 32px;
-        }
-
-        .tes-gw-opt-btn {
-            position: relative;
-            overflow: hidden;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 18px 28px;
-            border-radius: 10px;
-            border: 2px solid #F6C26B;
-            background: rgba(28, 22, 19, 0.62);
-            backdrop-filter: blur(8px);
-            color: #F6C26B;
+            max-width: none;
+            margin: 60px 0 0 0;
+            padding: 64px 0 0 0;
+            border: 0;
+            border-top: 3px solid #F6C26B;
+            box-shadow: none;
+            background-color: #C25614;
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+                linear-gradient(180deg, #D4671C 0%, #A8440C 100%);
+            background-size: 16px 16px, 100% 100%;
+            color: #FFF8F0;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 700;
+            text-align: left;
+        }
+
+        footer.tes-pro-footer *,
+        footer.tes-pro-footer *::before,
+        footer.tes-pro-footer *::after {
+            box-sizing: border-box;
+        }
+
+        .tes-footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 52px;
+            display: grid;
+            grid-template-columns: 1.45fr 1fr 1fr 1.25fr;
+            gap: 40px;
+        }
+
+        .tes-footer-logo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
             text-decoration: none;
-            cursor: pointer;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-            transition: transform 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+            margin-bottom: 18px;
         }
 
-        .tes-gw-opt-btn::before {
-            content: "";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            background: linear-gradient(135deg, #C86D3B, #E09145);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            transition: width 0.5s ease, height 0.5s ease;
-            z-index: 0;
+        .tes-footer-logo-img {
+            height: 46px;
+            width: auto;
+            border-radius: 10px;
+            background: #FAF6F0;
+            padding: 4px;
+            display: block;
         }
 
-        .tes-gw-opt-btn:hover {
+        .tes-footer-logo-text {
+            font-family: 'Fraunces', serif;
+            font-size: 1.65rem;
+            font-weight: 700;
             color: #FFFFFF;
-            border-color: #E09145;
-            transform: translateY(-4px);
-            box-shadow: 0 16px 36px rgba(200, 109, 59, 0.48);
+            letter-spacing: -0.01em;
         }
 
-        .tes-gw-opt-btn:hover::before {
-            width: 440px;
-            height: 440px;
+        .tes-footer-logo-text span {
+            color: #FFE2A8;
         }
 
-        .tes-gw-opt-btn i,
-        .tes-gw-opt-btn span {
-            position: relative;
-            z-index: 1;
+        footer.tes-pro-footer .tes-footer-desc {
+            font-size: 0.92rem;
+            line-height: 1.75;
+            color: #FFF0E0;
+            margin: 0 0 24px 0;
+            max-width: 340px;
+            text-align: left;
         }
 
-        .tes-gw-socials {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 4;
+        footer.tes-pro-footer .tes-footer-socials {
             display: flex;
             align-items: center;
+            justify-content: flex-start;
             gap: 10px;
-            padding: 8px 16px;
-            border-radius: 999px;
-            background: rgba(28, 22, 19, 0.68);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(246, 194, 107, 0.22);
+            flex-wrap: wrap;
         }
 
-        .tes-gw-socials a {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
+        footer.tes-pro-footer .tes-footer-socials a {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: #B84B10;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #FAF6F0;
+            font-size: 1.05rem;
             text-decoration: none;
-            font-size: 0.9rem;
-            transition: background 0.25s ease, transform 0.25s ease;
+            transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
         }
 
-        .tes-gw-socials a:hover {
-            background: #C86D3B;
+        footer.tes-pro-footer .tes-footer-socials a:hover {
+            background: #8F3709;
+            color: #FFFFFF;
             transform: translateY(-3px);
         }
 
-        @media (max-width: 680px) {
-            .tes-gw-lockup {
-                flex-direction: column;
-                gap: 10px;
+        .tes-footer-heading {
+            font-family: 'Fraunces', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin: 0 0 22px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+            text-align: left;
+        }
+
+        .tes-footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .tes-footer-links li {
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .tes-footer-links a {
+            color: #FFF0E0;
+            text-decoration: none;
+            font-size: 0.93rem;
+            transition: color 0.25s ease, padding-left 0.25s ease;
+        }
+
+        .tes-footer-links a:hover {
+            color: #FFE2A8;
+            padding-left: 5px;
+        }
+
+        .tes-footer-contact-item {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .tes-contact-label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+
+        .tes-footer-contact-item a {
+            color: #FFF0E0;
+            text-decoration: none;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            transition: color 0.25s ease;
+        }
+
+        .tes-footer-contact-item a:hover {
+            color: #FFE2A8;
+        }
+
+        .tes-footer-bottom {
+            background-color: #8F3709;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 18px 24px;
+        }
+
+        .tes-footer-bottom-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        footer.tes-pro-footer .tes-footer-bottom-inner p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: #FFF0E0;
+            text-align: left;
+        }
+
+        .tes-footer-bottom-inner strong {
+            color: #FFFFFF;
+        }
+
+        @media (max-width: 992px) {
+            .tes-footer-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 36px;
             }
-            .tes-gw-lockup img {
-                height: 58px;
-            }
-            .tes-gw-options {
+        }
+
+        @media (max-width: 576px) {
+            .tes-footer-container {
                 grid-template-columns: 1fr;
-                max-width: 320px;
-                margin: 0 auto;
-                gap: 16px;
-            }
-            .tes-gw-float {
-                display: none;
+                gap: 32px;
             }
         }
     </style>
@@ -453,7 +422,7 @@
         <i class="fas fa-bullseye"></i>
     </div>
     <div class="micro-float micro-icon icon-spark-1" aria-hidden="true">
-        <i class="fas fa-sparkles"></i>
+        <i class="fas fa-wand-magic-sparkles"></i>
     </div>
     <div class="micro-float micro-icon icon-spark-2" aria-hidden="true">
         <i class="fas fa-star"></i>
@@ -481,14 +450,14 @@
     </div>
 
     <!-- NAVIGATION BAR -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary Navigation">
         <a class="brand" href="https://www.toeasysolution.com/">
             <img src="logo.png" alt="To Easy Solution Logo" class="brand-logo-img">
             <span class="brand-title">To Easy <span class="highlight">Solution</span></span>
         </a>
 
         <ul class="nav-links">
-            <li><a class="nav-item" href="https://www.toeasysolution.com/">Home</a></li>
+            <li><a class="nav-item active" aria-current="page" href="https://www.toeasysolution.com/">Home</a></li>
             <li><a class="nav-item" href="https://www.toeasysolution.com/services">Services</a></li>
             <li><a class="nav-item" href="https://www.toeasysolution.com/portfolio">Portfolio</a></li>
             <li><a class="nav-item" href="https://www.toeasysolution.com/blog">Blog</a></li>
@@ -502,10 +471,10 @@
     <!-- MAIN CONTENT -->
     <main class="page-container">
         <!-- A. HERO SECTION -->
-        <div class="hero-section">
+        <section class="hero-section">
             <div>
                 <div class="hero-badge">
-                    <i class="fas fa-sparkles"></i>
+                    <i class="fas fa-wand-magic-sparkles"></i>
                     <span>B2B Lead Generation &amp; Paid Acquisition Studio</span>
                 </div>
                 <h1 class="hero-title">Smart Outreach &amp; <span class="highlight-word">High-ROI Ads</span> Made Effortless.</h1>
@@ -525,28 +494,28 @@
             <!-- Photo Collage -->
             <div class="hero-visual-grid">
                 <div class="hero-photo-card tall">
-                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80" alt="To Easy Solution B2B Growth Strategy Team">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="To Easy Solution B2B Growth Strategy Team" decoding="async">
                     <div class="photo-caption">
                         <div>B2B Growth Strategy</div>
                         <span>Global Clients</span>
                     </div>
                 </div>
                 <div class="hero-photo-card">
-                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Meta and Google Ads Performance Analytics">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Meta and Google Ads Performance Analytics" decoding="async">
                     <div class="photo-caption">
                         <div>Meta &amp; Google Ads</div>
                         <span>ROI Focused</span>
                     </div>
                 </div>
                 <div class="hero-photo-card">
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Verified B2B CRM and Lead Database">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Verified B2B CRM and Lead Database" decoding="async">
                     <div class="photo-caption">
                         <div>Verified B2B Leads</div>
                         <span>250K+ Delivered</span>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- B. KEY METRICS BAR -->
         <div class="stats-banner">
@@ -583,32 +552,32 @@
                     <div class="country-pill"><img src="https://flagcdn.com/w40/ae.png" alt="UAE Flag" loading="lazy"> UAE</div>
                     <div class="country-pill"><img src="https://flagcdn.com/w40/eg.png" alt="Egypt Flag" loading="lazy"> Egypt</div>
                     <div class="country-pill"><img src="https://flagcdn.com/w40/om.png" alt="Oman Flag" loading="lazy"> Oman</div>
-                    <!-- Seamless Loop Track -->
-                    <div class="country-pill"><img src="https://flagcdn.com/w40/us.png" alt="United States Flag" loading="lazy"> United States</div>
-                    <div class="country-pill"><img src="https://flagcdn.com/w40/gb.png" alt="United Kingdom Flag" loading="lazy"> United Kingdom</div>
-                    <div class="country-pill"><img src="https://flagcdn.com/w40/ca.png" alt="Canada Flag" loading="lazy"> Canada</div>
-                    <div class="country-pill"><img src="https://flagcdn.com/w40/sa.png" alt="Saudi Arabia Flag" loading="lazy"> Saudi Arabia</div>
-                    <div class="country-pill"><img src="https://flagcdn.com/w40/fr.png" alt="France Flag" loading="lazy"> France</div>
-                    <div class="country-pill"><img src="https://flagcdn.com/w40/de.png" alt="Germany Flag" loading="lazy"> Germany</div>
-                    <div class="country-pill"><img src="https://flagcdn.com/w40/au.png" alt="Australia Flag" loading="lazy"> Australia</div>
-                    <div class="country-pill"><img src="https://flagcdn.com/w40/ae.png" alt="UAE Flag" loading="lazy"> UAE</div>
-                    <div class="country-pill"><img src="https://flagcdn.com/w40/eg.png" alt="Egypt Flag" loading="lazy"> Egypt</div>
-                    <div class="country-pill"><img src="https://flagcdn.com/w40/om.png" alt="Oman Flag" loading="lazy"> Oman</div>
+                    <!-- Seamless Loop Track (hidden from screen readers) -->
+                    <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/us.png" alt="" loading="lazy"> United States</div>
+                    <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/gb.png" alt="" loading="lazy"> United Kingdom</div>
+                    <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/ca.png" alt="" loading="lazy"> Canada</div>
+                    <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/sa.png" alt="" loading="lazy"> Saudi Arabia</div>
+                    <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/fr.png" alt="" loading="lazy"> France</div>
+                    <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/de.png" alt="" loading="lazy"> Germany</div>
+                    <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/au.png" alt="" loading="lazy"> Australia</div>
+                    <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/ae.png" alt="" loading="lazy"> UAE</div>
+                    <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/eg.png" alt="" loading="lazy"> Egypt</div>
+                    <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/om.png" alt="" loading="lazy"> Oman</div>
                 </div>
             </div>
         </div>
 
         <!-- C. CORE CAPABILITIES PREVIEW -->
-        <div class="home-block">
+        <section class="home-block">
             <div class="section-header">
                 <h2>Everything You Need To <span class="highlight-word">Fill Your Pipeline</span></h2>
-                <p>We handle the heavy lifting across outbound prospecting, CRM hygiene, and paid traffic so your team focuses on closing deals.</p>
+                <p>We handle the heavy lifting across outbound prospecting, CRM hygiene, and paid traffic so your team focuses on closing deals. Browse our <a class="tes-inline-link" href="https://www.toeasysolution.com/blog">B2B outbound guides</a> or <a class="tes-inline-link" href="https://www.toeasysolution.com/learning">learning resources</a> to see our playbook in action.</p>
             </div>
 
             <div class="grid-cards">
                 <div class="cream-card">
                     <div class="card-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80" alt="B2B Lead Generation and SDR Prospecting">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="B2B Lead Generation and SDR Prospecting" loading="lazy" decoding="async">
                         <div class="card-floating-icon"><i class="fas fa-bullseye"></i></div>
                     </div>
                     <div class="card-body">
@@ -620,7 +589,7 @@
 
                 <div class="cream-card">
                     <div class="card-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1611944212129-29977ae1398c?auto=format&fit=crop&w=800&q=80" alt="LinkedIn and Cold Email Outreach Campaigns">
+                        <img src="https://images.unsplash.com/photo-1611944212129-29977ae1398c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="LinkedIn and Cold Email Outreach Campaigns" loading="lazy" decoding="async">
                         <div class="card-floating-icon"><i class="fa-brands fa-linkedin"></i></div>
                     </div>
                     <div class="card-body">
@@ -632,7 +601,7 @@
 
                 <div class="cream-card">
                     <div class="card-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80" alt="HubSpot and Salesforce CRM Data Operations">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="HubSpot and Salesforce CRM Data Operations" loading="lazy" decoding="async">
                         <div class="card-floating-icon"><i class="fas fa-database"></i></div>
                     </div>
                     <div class="card-body">
@@ -644,7 +613,7 @@
 
                 <div class="cream-card">
                     <div class="card-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=800&q=80" alt="Meta Ads and Google Ads Paid Acquisition">
+                        <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Meta Ads and Google Ads Paid Acquisition" loading="lazy" decoding="async">
                         <div class="card-floating-icon"><i class="fas fa-bullhorn"></i></div>
                     </div>
                     <div class="card-body">
@@ -654,12 +623,12 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- D. WHY CHOOSE US SECTION -->
-        <div class="home-block">
+        <section class="home-block">
             <div class="why-us-grid">
-                <img class="why-us-img" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" alt="To Easy Solution Dedicated Growth Strategists">
+                <img class="why-us-img" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="To Easy Solution Dedicated Growth Strategists" loading="lazy" decoding="async">
                 <div>
                     <div class="hero-badge" style="margin-bottom: 0.9rem;">
                         <i class="fas fa-award"></i>
@@ -667,7 +636,7 @@
                     </div>
                     <h2 style="font-size: 2.3rem; line-height: 1.2; margin-bottom: 1rem;">Built For Speed, Accuracy &amp; Measurable ROI.</h2>
                     <p style="color: var(--text-muted); line-height: 1.7;">
-                        Hiring, training, and managing separate specialists for lead research, cold email, CRM administration, and paid ads takes months. We plug a ready-made growth team directly into your business in days.
+                        Hiring, training, and managing separate specialists for lead research, cold email, CRM administration, and paid ads takes months. We plug our <a class="tes-inline-link" href="https://www.toeasysolution.com/team">ready-made growth team</a> directly into your business in days.
                     </p>
 
                     <div class="feature-list">
@@ -694,10 +663,10 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- E. HOW WE WORK (4-STEP WORKFLOW) -->
-        <div class="home-block">
+        <section class="home-block">
             <div class="section-header">
                 <h2>How We <span class="highlight-word">Scale Your Business</span></h2>
                 <p>A simple 4-step process that turns cold markets into booked meetings and paying customers.</p>
@@ -725,10 +694,10 @@
                     <p>We A/B test messaging and ad creatives weekly while booking qualified leads straight to your calendar.</p>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- F. VERIFIED CLIENT FEEDBACK & TRUST SIGNALS -->
-        <div class="home-block">
+        <section class="home-block">
             <div class="section-header">
                 <h2>Verified Client <span class="highlight-word">Feedback &amp; Reviews</span></h2>
                 <p>Real feedback from B2B founders and sales leaders who partnered with our team on Upwork, LinkedIn, and Google.</p>
@@ -750,7 +719,7 @@
                                 <span style="font-size: 0.8rem; color: var(--text-muted);">United States</span>
                             </div>
                         </div>
-                        <a href="https://www.upwork.com/freelancers/~01f47d4d863714634b" target="_blank" rel="noopener" class="verified-platform-link">
+                        <a href="https://www.upwork.com/freelancers/~01f47d4d863714634b" target="_blank" rel="noopener noreferrer" class="verified-platform-link">
                             <i class="fa-brands fa-upwork"></i> Verified Client
                         </a>
                     </div>
@@ -771,7 +740,7 @@
                                 <span style="font-size: 0.8rem; color: var(--text-muted);">UAE &amp; UK</span>
                             </div>
                         </div>
-                        <a href="https://share.google/ro9xQdBQQiIdsyvMj" target="_blank" rel="noopener" class="verified-platform-link">
+                        <a href="https://share.google/ro9xQdBQQiIdsyvMj" target="_blank" rel="noopener noreferrer" class="verified-platform-link">
                             <i class="fas fa-location-dot"></i> Google Profile
                         </a>
                     </div>
@@ -792,7 +761,7 @@
                                 <span style="font-size: 0.8rem; color: var(--text-muted);">Canada &amp; Australia</span>
                             </div>
                         </div>
-                        <a href="https://www.linkedin.com/company/toeasysolution" target="_blank" rel="noopener" class="verified-platform-link">
+                        <a href="https://www.linkedin.com/company/toeasysolution" target="_blank" rel="noopener noreferrer" class="verified-platform-link">
                             <i class="fa-brands fa-linkedin-in"></i> LinkedIn
                         </a>
                     </div>
@@ -801,20 +770,20 @@
 
             <!-- Verifiable Third-Party Profiles Bar -->
             <div class="trust-verification-bar">
-                <a href="https://share.google/ro9xQdBQQiIdsyvMj" target="_blank" rel="noopener" class="trust-pill">
+                <a href="https://share.google/ro9xQdBQQiIdsyvMj" target="_blank" rel="noopener noreferrer" class="trust-pill">
                     <i class="fas fa-location-dot" style="color: var(--accent-terracotta);"></i> View Google Business Reviews
                 </a>
-                <a href="https://www.linkedin.com/company/toeasysolution" target="_blank" rel="noopener" class="trust-pill">
+                <a href="https://www.linkedin.com/company/toeasysolution" target="_blank" rel="noopener noreferrer" class="trust-pill">
                     <i class="fa-brands fa-linkedin" style="color: #0A66C2;"></i> Official LinkedIn Company Page
                 </a>
-                <a href="https://www.upwork.com/freelancers/~01f47d4d863714634b" target="_blank" rel="noopener" class="trust-pill">
+                <a href="https://www.upwork.com/freelancers/~01f47d4d863714634b" target="_blank" rel="noopener noreferrer" class="trust-pill">
                     <i class="fa-brands fa-upwork" style="color: #14A800;"></i> Verified Upwork Leadership Profile
                 </a>
             </div>
-        </div>
+        </section>
 
         <!-- G. HOME BOTTOM CALL-TO-ACTION BANNER -->
-        <div class="home-block">
+        <section class="home-block">
             <div class="cta-banner">
                 <h2>Ready To Accelerate Your Sales Pipeline?</h2>
                 <p>Tell us which service you need—Lead Generation, Outreach, CRM Management, or Meta &amp; Google Ads—and get a custom growth roadmap today.</p>
@@ -827,109 +796,99 @@
                     </a>
                 </div>
             </div>
-        </div>
+        </section>
     </main>
 
-    <!-- GLOBAL 4-COLUMN FOOTER -->
-<footer class="tes-pro-footer">
-    <div class="tes-footer-container">
-        <!-- Column 1: Brand & Socials -->
-        <div class="tes-footer-col tes-footer-brand">
-            <a href="https://www.toeasysolution.com/" class="tes-footer-logo-link">
-                <img src="logo.png" alt="To Easy Solution Logo" class="tes-footer-logo-img">
-                <span class="tes-footer-logo-text">To Easy <span>Solution</span></span>
-            </a>
-            <p class="tes-footer-desc">
-                Discover top-notch B2B lead generation, outreach, and paid ads aligned with your growth goals. Our expert team delivers quality, efficiency, and dedicated support to drive your revenue.
-            </p>
-            <div class="tes-footer-socials">
-                <a href="https://www.facebook.com/profile.php?id=61571688200284" target="_blank" rel="noopener" aria-label="Facebook">
-                    <i class="fa-brands fa-facebook-f"></i>
+    <!-- GLOBAL 4-COLUMN ORANGE FOOTER -->
+    <footer class="tes-pro-footer">
+        <div class="tes-footer-container">
+            <!-- Column 1: Brand & Socials -->
+            <div class="tes-footer-col tes-footer-brand">
+                <a href="https://www.toeasysolution.com/" class="tes-footer-logo-link">
+                    <img src="logo.png" alt="To Easy Solution Logo" class="tes-footer-logo-img">
+                    <span class="tes-footer-logo-text">To Easy <span>Solution</span></span>
                 </a>
-                <a href="https://www.instagram.com/muhammad_ixshfaq/" target="_blank" rel="noopener" aria-label="Instagram">
-                    <i class="fa-brands fa-instagram"></i>
-                </a>
-                <a href="https://wa.me/923008285784" target="_blank" rel="noopener" aria-label="WhatsApp">
-                    <i class="fa-brands fa-whatsapp"></i>
-                </a>
-                <a href="https://www.linkedin.com/company/toeasysolution" target="_blank" rel="noopener" aria-label="LinkedIn">
-                    <i class="fa-brands fa-linkedin-in"></i>
-                </a>
-                <a href="https://share.google/ro9xQdBQQiIdsyvMj" target="_blank" rel="noopener" aria-label="Google Business Profile">
-                    <i class="fas fa-location-dot"></i>
-                </a>
+                <p class="tes-footer-desc">
+                    Discover top-notch B2B lead generation, outreach, and paid ads aligned with your growth goals. Our expert team delivers quality, efficiency, and dedicated support to drive your revenue.
+                </p>
+                <div class="tes-footer-socials">
+                    <a href="https://www.facebook.com/profile.php?id=61571688200284" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/muhammad_ixshfaq/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/923008285784" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/company/toeasysolution" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://share.google/ro9xQdBQQiIdsyvMj" target="_blank" rel="noopener noreferrer" aria-label="Google Business Profile">
+                        <i class="fas fa-location-dot"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Column 2: Our Services -->
+            <div class="tes-footer-col">
+                <h4 class="tes-footer-heading">Our Services</h4>
+                <ul class="tes-footer-links">
+                    <li><a href="https://www.toeasysolution.com/services">B2B Lead Generation</a></li>
+                    <li><a href="https://www.toeasysolution.com/services">LinkedIn Outreach</a></li>
+                    <li><a href="https://www.toeasysolution.com/services">Cold Email Marketing</a></li>
+                    <li><a href="https://www.toeasysolution.com/services">CRM &amp; Data Entry</a></li>
+                    <li><a href="https://www.toeasysolution.com/services">Meta &amp; Google Ads</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Useful Links -->
+            <div class="tes-footer-col">
+                <h4 class="tes-footer-heading">Useful Links</h4>
+                <ul class="tes-footer-links">
+                    <li><a href="https://www.toeasysolution.com/">Home</a></li>
+                    <li><a href="https://www.toeasysolution.com/portfolio">Portfolio</a></li>
+                    <li><a href="https://www.toeasysolution.com/team">Our Team</a></li>
+                    <li><a href="https://www.toeasysolution.com/blog">Blog</a></li>
+                    <li><a href="https://www.toeasysolution.com/learning">Learning</a></li>
+                    <li><a href="https://www.toeasysolution.com/contact">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Contact Info -->
+            <div class="tes-footer-col">
+                <h4 class="tes-footer-heading">Contact Info</h4>
+                <div class="tes-footer-contact-item">
+                    <span class="tes-contact-label">Phone / WhatsApp</span>
+                    <a href="tel:+923008285784">+92 300 8285784</a>
+                </div>
+                <div class="tes-footer-contact-item">
+                    <span class="tes-contact-label">Email</span>
+                    <a href="mailto:info@toeasysolution.com">info@toeasysolution.com</a>
+                </div>
+                <div class="tes-footer-contact-item">
+                    <span class="tes-contact-label">Location</span>
+                    <a href="https://share.google/ro9xQdBQQiIdsyvMj" target="_blank" rel="noopener noreferrer">
+                        Thathi Sameja Main Road, Bhatti Hotel to Dhanote, Lodhran 59320, Punjab, PK
+                    </a>
+                </div>
             </div>
         </div>
 
-        <!-- Column 2: Our Services -->
-        <div class="tes-footer-col">
-            <h4 class="tes-footer-heading">Our Services</h4>
-            <ul class="tes-footer-links">
-                <li><a href="https://www.toeasysolution.com/services">B2B Lead Generation</a></li>
-                <li><a href="https://www.toeasysolution.com/services">LinkedIn Outreach</a></li>
-                <li><a href="https://www.toeasysolution.com/services">Cold Email Marketing</a></li>
-                <li><a href="https://www.toeasysolution.com/services">CRM &amp; Data Entry</a></li>
-                <li><a href="https://www.toeasysolution.com/services">Meta &amp; Google Ads</a></li>
-            </ul>
-        </div>
-
-        <!-- Column 3: Useful Links -->
-        <div class="tes-footer-col">
-            <h4 class="tes-footer-heading">Useful Links</h4>
-            <ul class="tes-footer-links">
-                <li><a href="https://www.toeasysolution.com/">Home</a></li>
-                <li><a href="https://www.toeasysolution.com/portfolio">Portfolio</a></li>
-                <li><a href="https://www.toeasysolution.com/team">Our Team</a></li>
-                <li><a href="https://www.toeasysolution.com/blog">Blog</a></li>
-                <li><a href="https://www.toeasysolution.com/learning">Learning</a></li>
-                <li><a href="https://www.toeasysolution.com/contact">Contact Us</a></li>
-            </ul>
-        </div>
-
-        <!-- Column 4: Contact Info -->
-        <div class="tes-footer-col">
-            <h4 class="tes-footer-heading">Contact Info</h4>
-            <div class="tes-footer-contact-item">
-                <span class="tes-contact-label">Phone / WhatsApp</span>
-                <a href="tel:+923008285784">+92 300 8285784</a>
-            </div>
-            <div class="tes-footer-contact-item">
-                <span class="tes-contact-label">Email</span>
-                <a href="mailto:info@toeasysolution.com">info@toeasysolution.com</a>
-            </div>
-            <div class="tes-footer-contact-item">
-                <span class="tes-contact-label">Location</span>
-                <a href="https://share.google/ro9xQdBQQiIdsyvMj" target="_blank" rel="noopener">
-                    Thathi Sameja Main Road &bull;Bhatti Hotle to Dhanote Lodhran 59320, Punjab, PK
-                </a>
+        <!-- Bottom Copyright Bar -->
+        <div class="tes-footer-bottom">
+            <div class="tes-footer-bottom-inner">
+                <p>&copy; 2026 <strong>To Easy Solution</strong> &ndash; All Rights Reserved.</p>
             </div>
         </div>
-    </div>
-
-    <!-- Bottom Copyright Bar -->
-    <div class="tes-footer-bottom">
-        <div class="tes-footer-bottom-inner">
-            <p>&copy; 2026 <strong>To Easy Solution</strong> &ndash; All Rights Reserved.</p>
-        </div>
-    </div>
-</footer>
-
+    </footer>
 
     <!-- LAUNCHING ROCKET SCROLL-TO-TOP PILL -->
-    <button id="rocketTopBtn" class="rocket-scroll-top" aria-label="Scroll to top" title="Back to Top">
+    <button id="rocketTopBtn" type="button" class="rocket-scroll-top" aria-label="Scroll to top" title="Back to Top">
         <i class="fas fa-rocket rocket-icon"></i>
         <span class="rocket-flame"></span>
     </button>
 
     <script src="script.js"></script>
-    <script>
-        function openDigitalMarketing() {
-            const gw = document.getElementById('tesGatewayScreen');
-            if (gw) {
-                gw.classList.add('tes-gw-hidden');
-            }
-            document.body.classList.remove('tes-gw-locked');
-        }
-    </script>
 </body>
 </html>
