@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 
-    <!-- Organization / ProfessionalService Schema (Canonical WWW URLs) -->
+    <!-- Organization / ProfessionalService Schema -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -60,17 +60,46 @@
     }
     </script>
 
-    <!-- BACKGROUND ANIMATION, CONTEXTUAL LINKS & ORANGE FOOTER STYLES -->
+    <!-- NAVBAR LOCK, BACKGROUND ANIMATION & ORANGE FOOTER STYLES -->
     <style>
+        /* Ensure no top gap pushes the navbar downward */
+        html,
+        body {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
+
+        /* Lock navbar flush at the top above all background layers */
+        nav.navbar {
+            position: sticky !important;
+            top: 0 !important;
+            left: 0;
+            right: 0;
+            margin-top: 0 !important;
+            z-index: 1000 !important;
+        }
+
+        /* Keep background layers behind page content and non-clickable */
+        .bg-floating-layer {
+            pointer-events: none !important;
+            z-index: 0 !important;
+        }
+
+        .page-container,
+        footer.tes-pro-footer {
+            position: relative;
+            z-index: 2;
+        }
+
         /* =========================================================
            SMOOTH FLOATING BACKGROUND ANIMATION (CREAM + TERRACOTTA + GOLD)
            ========================================================= */
         .tes-bg-ambient {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
+            position: fixed !important;
+            inset: 0 !important;
+            pointer-events: none !important;
+            z-index: 0 !important;
+            overflow: hidden !important;
         }
 
         .tes-ambient-orb {
@@ -147,14 +176,6 @@
             0%, 100% { transform: translateY(0px) rotate(0deg); }
             33% { transform: translateY(-16px) rotate(6deg); }
             66% { transform: translateY(10px) rotate(-5deg); }
-        }
-
-        /* Keep main layout above ambient background */
-        .navbar,
-        .page-container,
-        footer.tes-pro-footer {
-            position: relative;
-            z-index: 2;
         }
 
         /* Subtle contextual inline links for SEO internal linking */
@@ -404,30 +425,6 @@
         <div class="tes-float-badge tes-fb-ads"><i class="fas fa-chart-line"></i></div>
     </div>
 
-    <!-- EXTRA SMALL FLOATING PARTICLES & MICRO-ICONS -->
-    <span class="micro-float dot-particle dot-1" aria-hidden="true"></span>
-    <span class="micro-float dot-particle dot-2" aria-hidden="true"></span>
-    <span class="micro-float dot-particle dot-3" aria-hidden="true"></span>
-    <span class="micro-float dot-particle dot-4" aria-hidden="true"></span>
-    <span class="micro-float dot-particle dot-5" aria-hidden="true"></span>
-
-    <span class="micro-float micro-ring-mini" aria-hidden="true"></span>
-    <span class="micro-float micro-square" aria-hidden="true"></span>
-    <span class="micro-float micro-plus" aria-hidden="true">+</span>
-
-    <div class="micro-float micro-icon icon-plane" aria-hidden="true">
-        <i class="fas fa-paper-plane"></i>
-    </div>
-    <div class="micro-float micro-icon icon-target" aria-hidden="true">
-        <i class="fas fa-bullseye"></i>
-    </div>
-    <div class="micro-float micro-icon icon-spark-1" aria-hidden="true">
-        <i class="fas fa-wand-magic-sparkles"></i>
-    </div>
-    <div class="micro-float micro-icon icon-spark-2" aria-hidden="true">
-        <i class="fas fa-star"></i>
-    </div>
-
     <!-- FLOATING ANIMATED BACKGROUND LAYER -->
     <div class="bg-floating-layer" aria-hidden="true">
         <div class="bg-wave-shape"></div>
@@ -552,7 +549,7 @@
                     <div class="country-pill"><img src="https://flagcdn.com/w40/ae.png" alt="UAE Flag" loading="lazy"> UAE</div>
                     <div class="country-pill"><img src="https://flagcdn.com/w40/eg.png" alt="Egypt Flag" loading="lazy"> Egypt</div>
                     <div class="country-pill"><img src="https://flagcdn.com/w40/om.png" alt="Oman Flag" loading="lazy"> Oman</div>
-                    <!-- Seamless Loop Track (hidden from screen readers) -->
+                    <!-- Seamless Loop Track -->
                     <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/us.png" alt="" loading="lazy"> United States</div>
                     <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/gb.png" alt="" loading="lazy"> United Kingdom</div>
                     <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/ca.png" alt="" loading="lazy"> Canada</div>
