@@ -258,6 +258,103 @@ nav, header, footer {
   }
 }
 
+/* Keep navbar pinned above all background animations */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.page-container,
+footer.tes-pro-footer {
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================================================
+   FIX: MICRO-FLOAT PARTICLES & ICONS (OUT OF DOCUMENT FLOW)
+   ========================================================= */
+.micro-float {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+    animation: tesMicroDrift 12s ease-in-out infinite;
+}
+
+/* Small glowing dots */
+.dot-particle {
+    border-radius: 50%;
+    background: rgba(200, 109, 59, 0.35);
+}
+.dot-1 { width: 8px; height: 8px; top: 18%; left: 12%; animation-duration: 10s; }
+.dot-2 { width: 6px; height: 6px; top: 34%; right: 11%; background: rgba(246, 194, 107, 0.55); animation-duration: 13s; animation-delay: -2s; }
+.dot-3 { width: 10px; height: 10px; top: 68%; left: 9%; background: rgba(224, 145, 69, 0.3); animation-duration: 15s; animation-delay: -4s; }
+.dot-4 { width: 7px; height: 7px; bottom: 24%; right: 14%; animation-duration: 11s; animation-delay: -1s; }
+.dot-5 { width: 5px; height: 5px; top: 52%; left: 22%; background: rgba(246, 194, 107, 0.45); animation-duration: 14s; animation-delay: -5s; }
+
+/* Geometric shapes */
+.micro-ring-mini {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(200, 109, 59, 0.32);
+    border-radius: 50%;
+    top: 28%;
+    left: 7%;
+    animation-duration: 14s;
+}
+
+.micro-square {
+    width: 10px;
+    height: 10px;
+    border: 2px solid rgba(224, 145, 69, 0.32);
+    border-radius: 3px;
+    transform: rotate(22deg);
+    bottom: 32%;
+    right: 8%;
+    animation-duration: 16s;
+}
+
+.micro-plus {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: rgba(200, 109, 59, 0.38);
+    top: 40%;
+    right: 13%;
+    line-height: 1;
+    animation-duration: 11s;
+    animation-delay: -3s;
+}
+
+/* Micro FontAwesome icons */
+.micro-icon {
+    font-size: 1.05rem;
+    color: rgba(200, 109, 59, 0.32);
+    line-height: 1;
+}
+.icon-plane   { top: 24%; left: 16%; animation-duration: 13s; animation-delay: -1s; }
+.icon-target  { bottom: 26%; left: 13%; color: rgba(224, 145, 69, 0.35); animation-duration: 15s; animation-delay: -3.5s; }
+.icon-spark-1 { top: 36%; right: 7%; color: rgba(246, 194, 107, 0.5); animation-duration: 12s; animation-delay: -2s; }
+.icon-spark-2 { bottom: 38%; left: 5%; color: rgba(246, 194, 107, 0.45); animation-duration: 10s; animation-delay: -4s; }
+
+@keyframes tesMicroDrift {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(10deg); }
+}
+
+@media (max-width: 768px) {
+    .micro-float {
+        opacity: 0.4;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .micro-float {
+        animation: none !important;
+    }
+}
+
+
 /* ================= INFINITE COUNTRIES & FLAGS MARQUEE ================= */
 .countries-marquee-section {
     width: 100%;
