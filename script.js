@@ -175,3 +175,222 @@ document.querySelectorAll(".enroll-whatsapp-btn").forEach(button => {
         }, 750);
     });
 })();
+
+/* =========================================
+   GLOBAL PAGE LOADER & TRANSITION HANDLER
+   ========================================= */
+(function () {
+    const NAV_LABEL_KEY = "tes_nav_label";
+    const FIRST_LOAD_MIN_MS = 850;  // First visit display time
+    const NEXT_LOAD_MIN_MS = 350;   // Smooth fade-out on destination page
+    const CLICK_DELAY_MS = 450;     // Visible animation before leaving page
+    const MAX_WAIT_MS = 2200;       // Failsafe cap so slow images never trap users
+
+    const PAGE_LABELS = {
+        "/": "Home",
+        "/index": "Home",
+        "/index.html": "Home",
+        "/services": "Services",
+        "/services.html": "Services",
+        "/portfolio": "Portfolio",
+        "/portfolio.html": "Portfolio",
+        "/blog": "Blog",
+        "/blog.html": "Blog",
+        "/learning": "Learning Academy",
+        "/learning.html": "Learning Academy",
+        "/team": "Our Team",
+        "/team.html": "Our Team",
+        "/contact": "Contact Us",
+        "/contact.html": "Contact Us",
+        "/privacy-policy": "Privacy Policy",
+        "/privacy-policy.html": "Privacy Policy",
+        "/ecommerce": "E-Commerce Store",
+        "/ecommerce.html": "E-Commerce Store"
+    };
+
+    const startTime = Date.now();
+    let hideTimer = null;
+    let failsafeTimer = null;
+    let isNavigating = false;
+    let isHidden = false;
+
+    function getLogoSrc() {
+        const navLogo = document.querySelector(".brand-logo-img");
+        return navLogo ? navLogo.getAttribute("src") : "/logo.png";
+    }
+
+    function ensureLoader() {
+        let loader = document.getElementById("tesPreloader");
+        if (!loader) {
+            loader = document.createElement("div");
+            loader.id = "tesPreloader";
+            loader.className = "tes-preloader";
+            loader.setAttribute("role", "status");
+            loader.setAttribute("aria-live", "polite");
+            loader.innerHTML =
+                '<div class="tes-loader-logo-wrap" aria-hidden="true">' +
+                    '<div class="tes-loader-ring-outer"></div>' +
+                    '<div class="tes-loader-ring-inner"></div>' +
+                    '<div class="tes-loader-logo-core">' +
+                        '<img src="' + getLogoSrc() + '" alt="To Easy Solution Logo">' +
+                    '</div>' +
+                '</div>' +
+                '<div class="tes-loader-text" id="tesLoaderText">Loading To Easy Solution...</div>' +
+                '<div class="tes-loader-bar" aria-hidden="true"></div>';
+            document.body.prepend(loader);
+        }
+        return loader;
+    }
+
+    const loader = ensureLoader();
+    const loaderText = document.getElementById("tesLoaderText") || loader.querySelector(".tes-loader-text");
+
+    function setLoaderText(text) {
+        if (loaderText) loaderText.textContent = text;
+    }
+
+    function showLoader(text) {
+        if (hideTimer) clearTimeout(hideTimer);
+        if (failsafeTimer) clearTimeout(failsafeTimer);
+        isHidden = false;
+        setLoaderText(text);
+        loader.setAttribute("aria-hidden", "false");
+        loader.classList.remove("tes-hide");
+        document.body.classList.add("tes-loading");
+    }
+
+    function hideLoader(instant) {
+        if (hideTimer) clearTimeout(hideTimer);
+        if (failsafeTimer) clearTimeout(failsafeTimer);
+        isHidden = true;
+
+        if (instant) {
+            const prevTransition = loader.style.transition;
+            loader.style.transition = "none";
+            loader.classList.add("tes-hide");
+            loader.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("tes-loading");
+            void loader.offsetWidth;
+            loader.style.transition = prevTransition;
+            return;
+        }
+
+        loader.classList.add("tes-hide");
+        loader.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("tes-loading");
+    }
+
+    function getTargetLabel(targetUrl, linkEl) {
+        const custom = linkEl.getAttribute("data-loader-text");
+        if (custom) return custom.trim();
+
+        const path = targetUrl.pathname.replace(/\/+$/, "") || "/";
+        if (PAGE_LABELS[path]) return PAGE_LABELS[path];
+        if (path.startsWith("/blog/")) return "Article";
+
+        const rawText = (linkEl.textContent || "").replace(/\s+/g, " ").trim();
+        if (rawText.length > 0 && rawText.length <= 28 && !/read more|learn more|click here/i.test(rawText)) {
+            return rawText;
+        }
+        return "Page";
+    }
+
+    // 1. Initial load: "Loading To Easy Solution..." on first visit, or "Loading <Page>..." after clicking a link
+    let incomingLabel = null;
+    try {
+        incomingLabel = sessionStorage.getItem(NAV_LABEL_KEY);
+        if (incomingLabel) sessionStorage.removeItem(NAV_LABEL_KEY);
+    } catch (err) {
+        incomingLabel = null;
+    }
+
+    const minDuration = incomingLabel ? NEXT_LOAD_MIN_MS : FIRST_LOAD_MIN_MS;
+    showLoader(incomingLabel ? ("Loading " + incomingLabel + "...") : "Loading To Easy Solution...");
+
+    function scheduleInitialHide() {
+        if (isNavigating || isHidden) return;
+        const elapsed = Date.now() - startTime;
+        const wait = Math.max(0, minDuration - elapsed);
+        if (hideTimer) clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () {
+            if (!isNavigating) hideLoader(false);
+        }, wait);
+    }
+
+    if (document.readyState === "complete") {
+        scheduleInitialHide();
+    } else {
+        window.addEventListener("load", scheduleInitialHide, { once: true });
+    }
+
+    // Failsafe so slow external images never block the page
+    failsafeTimer = setTimeout(function () {
+        if (!isNavigating && !isHidden) hideLoader(false);
+    }, MAX_WAIT_MS);
+
+    // 2. Intercept internal page link clicks -> show loader -> then open next page
+    document.addEventListener("click", function (e) {
+        if (e.defaultPrevented) return;
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+        const link = e.target.closest("a[href]");
+        if (!link) return;
+        if (link.hasAttribute("download") || link.hasAttribute("data-no-loader")) return;
+
+        const targetAttr = (link.getAttribute("target") || "").toLowerCase();
+        if (targetAttr && targetAttr !== "_self") return;
+
+        const rawHref = (link.getAttribute("href") || "").trim();
+        if (
+            !rawHref ||
+            rawHref.startsWith("#") ||
+            /^(mailto:|tel:|javascript:)/i.test(rawHref)
+        ) {
+            return;
+        }
+
+        let targetUrl;
+        try {
+            targetUrl = new URL(rawHref, window.location.href);
+        } catch (err) {
+            return;
+        }
+
+        // Skip external sites (WhatsApp, LinkedIn, Facebook, Instagram, Maps, etc.)
+        if (targetUrl.origin !== window.location.origin) return;
+
+        // Skip same-page hash jumps (e.g., Privacy Policy TOC links)
+        const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+        const nextPath = targetUrl.pathname.replace(/\/+$/, "") || "/";
+        if (currentPath === nextPath && targetUrl.search === window.location.search) return;
+
+        if (isNavigating) {
+            e.preventDefault();
+            return;
+        }
+
+        e.preventDefault();
+        isNavigating = true;
+
+        const label = getTargetLabel(targetUrl, link);
+        try {
+            sessionStorage.setItem(NAV_LABEL_KEY, label);
+        } catch (err) {
+            // Ignore storage restrictions
+        }
+
+        showLoader("Loading " + label + "...");
+
+        setTimeout(function () {
+            window.location.assign(targetUrl.href);
+        }, CLICK_DELAY_MS);
+    });
+
+    // 3. Reset loader if visitor presses browser Back/Forward (bfcache restore)
+    window.addEventListener("pageshow", function (e) {
+        isNavigating = false;
+        if (e.persisted) {
+            hideLoader(true);
+        }
+    });
+})();
