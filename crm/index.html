@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>To Easy Solution — CRM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>To Easy Solution <span>CRM</span></h1>
+      <p class="tagline">Local Browser Storage • Zero-Cost Pipeline</p>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="btn-export-csv" class="btn-outline">Export CSV</button>
+      <button type="button" id="btn-backup-json" class="btn-outline">Backup JSON</button>
+      <label class="btn-outline file-label" for="input-restore-json">Restore JSON</label>
+      <input type="file" id="input-restore-json" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats">
+      <div class="stat-card"><strong id="stat-open">0</strong><span>Open Deals</span></div>
+      <div class="stat-card"><strong id="stat-value">$0</strong><span>Open Pipeline</span></div>
+      <div class="stat-card"><strong id="stat-won">$0</strong><span>Won Revenue</span></div>
+      <div class="stat-card accent-amber"><strong id="stat-due">0</strong><span>Follow-Ups Due</span></div>
+    </section>
+
+    <section class="card">
+      <h2>Add Lead / Deal</h2>
+      <form id="lead-form" class="grid-form">
+        <input name="full_name" placeholder="Full Name *" required>
+        <input name="email" type="email" placeholder="Email">
+        <input name="phone" placeholder="WhatsApp / Phone (+92...)">
+        <input name="company_name" placeholder="Company Name">
+        <input name="domain" placeholder="Website (e.g. example.com)">
+        <select name="track" id="form-track">
+          <option value="Agency Service">Agency Service</option>
+          <option value="Academy Course">Academy Course</option>
+        </select>
+        <select name="offer" id="form-offer" required></select>
+        <select name="source">
+          <option value="Website">Website</option>
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="Cold Email">Cold Email</option>
+          <option value="Meta Ads">Meta Ads</option>
+          <option value="Google Ads">Google Ads</option>
+          <option value="WhatsApp">WhatsApp</option>
+          <option value="Referral">Referral</option>
+        </select>
+        <input name="deal_value" type="number" min="0" step="0.01" placeholder="Value ($)">
+        <input name="next_follow_up" type="date" title="Next Follow-Up Date">
+        <input name="note" placeholder="Initial note (optional)" class="span-wide">
+        <button type="submit" class="btn-primary">Save Lead</button>
+      </form>
+      <p id="form-msg" class="msg" role="status"></p>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>Pipeline</h2>
+        <div class="filters">
+          <input id="filter-q" placeholder="Search name, email, company, offer...">
+          <select id="filter-track">
+            <option value="">All Tracks</option>
+            <option value="Agency Service">Agency Service</option>
+            <option value="Academy Course">Academy Course</option>
+          </select>
+          <select id="filter-stage">
+            <option value="">All Stages</option>
+            <option value="New">New</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Discovery">Discovery</option>
+            <option value="Proposal Sent">Proposal Sent</option>
+            <option value="Won">Won</option>
+            <option value="Lost">Lost</option>
+          </select>
+          <button type="button" id="btn-due-only" class="btn-toggle">Due / Idle Only</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Contact / Company</th>
+              <th>Track &amp; Offer</th>
+              <th>Source</th>
+              <th>Value</th>
+              <th>Follow-Up</th>
+              <th>Stage</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="deals-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Data is saved privately inside this browser. Click <strong>Backup JSON</strong> regularly (and before clearing browser history) to save a copy or move data between your laptop and phone.
+    </p>
+  </main>
+
+  <dialog id="activity-dialog" class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="dialog-title">Deal Notes</h3>
+        <p id="dialog-meta" class="sub"></p>
+      </div>
+      <button type="button" id="dialog-close" class="btn-icon" aria-label="Close">✕</button>
+    </div>
+
+    <form id="activity-form" class="activity-form">
+      <select name="channel">
+        <option value="WhatsApp">WhatsApp</option>
+        <option value="Email">Email</option>
+        <option value="LinkedIn">LinkedIn</option>
+        <option value="Call">Call</option>
+        <option value="Meeting">Meeting</option>
+        <option value="Note">Internal Note</option>
+      </select>
+      <select name="direction">
+        <option value="Outbound">Outbound</option>
+        <option value="Inbound">Inbound</option>
+        <option value="Internal">Internal</option>
+      </select>
+      <input name="next_follow_up" id="activity-followup" type="date" title="Update Next Follow-Up Date">
+      <textarea name="note" rows="2" placeholder="Log reply, call outcome, or next step..." required></textarea>
+      <button type="submit" class="btn-primary">Log Activity</button>
+    </form>
+
+    <ul id="activity-list" class="activity-list"></ul>
+
+    <div class="modal-foot">
+      <button type="button" id="btn-delete-deal" class="btn-danger">Delete Deal</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
