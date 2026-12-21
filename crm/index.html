@@ -8,137 +8,425 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <h1>To Easy Solution <span>CRM</span></h1>
-      <p class="tagline">Local Browser Storage • Zero-Cost Pipeline</p>
-    </div>
-    <div class="top-actions">
-      <button type="button" id="btn-export-csv" class="btn-outline">Export CSV</button>
-      <button type="button" id="btn-backup-json" class="btn-outline">Backup JSON</button>
-      <label class="btn-outline file-label" for="input-restore-json">Restore JSON</label>
-      <input type="file" id="input-restore-json" accept=".json,application/json" hidden>
-    </div>
-  </header>
+  <div class="app-shell">
+    <!-- Sidebar Backdrop (mobile) -->
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
 
-  <main class="container">
-    <section class="stats">
-      <div class="stat-card"><strong id="stat-open">0</strong><span>Open Deals</span></div>
-      <div class="stat-card"><strong id="stat-value">$0</strong><span>Open Pipeline</span></div>
-      <div class="stat-card"><strong id="stat-won">$0</strong><span>Won Revenue</span></div>
-      <div class="stat-card accent-amber"><strong id="stat-due">0</strong><span>Follow-Ups Due</span></div>
-    </section>
-
-    <section class="card">
-      <h2>Add Lead / Deal</h2>
-      <form id="lead-form" class="grid-form">
-        <input name="full_name" placeholder="Full Name *" required>
-        <input name="email" type="email" placeholder="Email">
-        <input name="phone" placeholder="WhatsApp / Phone (+92...)">
-        <input name="company_name" placeholder="Company Name">
-        <input name="domain" placeholder="Website (e.g. example.com)">
-        <select name="track" id="form-track">
-          <option value="Agency Service">Agency Service</option>
-          <option value="Academy Course">Academy Course</option>
-        </select>
-        <select name="offer" id="form-offer" required></select>
-        <select name="source">
-          <option value="Website">Website</option>
-          <option value="LinkedIn">LinkedIn</option>
-          <option value="Cold Email">Cold Email</option>
-          <option value="Meta Ads">Meta Ads</option>
-          <option value="Google Ads">Google Ads</option>
-          <option value="WhatsApp">WhatsApp</option>
-          <option value="Referral">Referral</option>
-        </select>
-        <input name="deal_value" type="number" min="0" step="0.01" placeholder="Value ($)">
-        <input name="next_follow_up" type="date" title="Next Follow-Up Date">
-        <input name="note" placeholder="Initial note (optional)" class="span-wide">
-        <button type="submit" class="btn-primary">Save Lead</button>
-      </form>
-      <p id="form-msg" class="msg" role="status"></p>
-    </section>
-
-    <section class="card">
-      <div class="toolbar">
-        <h2>Pipeline</h2>
-        <div class="filters">
-          <input id="filter-q" placeholder="Search name, email, company, offer...">
-          <select id="filter-track">
-            <option value="">All Tracks</option>
-            <option value="Agency Service">Agency Service</option>
-            <option value="Academy Course">Academy Course</option>
-          </select>
-          <select id="filter-stage">
-            <option value="">All Stages</option>
-            <option value="New">New</option>
-            <option value="Contacted">Contacted</option>
-            <option value="Discovery">Discovery</option>
-            <option value="Proposal Sent">Proposal Sent</option>
-            <option value="Won">Won</option>
-            <option value="Lost">Lost</option>
-          </select>
-          <button type="button" id="btn-due-only" class="btn-toggle">Due / Idle Only</button>
+    <!-- Left Workspace Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="CRM Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">TE</div>
+        <div>
+          <div class="brand-name">To Easy Solution</div>
+          <div class="brand-sub">Sales &amp; Academy CRM</div>
         </div>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Contact / Company</th>
-              <th>Track &amp; Offer</th>
-              <th>Source</th>
-              <th>Value</th>
-              <th>Follow-Up</th>
-              <th>Stage</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="deals-body"></tbody>
-        </table>
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-btn active" data-view="board">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="14" rx="1.5"/></svg>
+          <span>Pipeline Board</span>
+          <span class="nav-badge" id="nav-count-board">0</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="table">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span>Deals Table</span>
+          <span class="nav-badge" id="nav-count-table">0</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="followups">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <span>Follow-Ups</span>
+          <span class="nav-badge warn" id="nav-count-followups">0</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="contacts">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M16.5 7.5a2.8 2.8 0 0 1 0 5.5M18 14.5c2 .6 3.5 2.2 3.5 4.5"/></svg>
+          <span>Contacts</span>
+          <span class="nav-badge" id="nav-count-contacts">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Data &amp; Backups</div>
+        <button type="button" id="btn-export-csv" class="side-action">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+          <span>Export CSV</span>
+        </button>
+        <button type="button" id="btn-backup-json" class="side-action">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+          <span>Backup JSON</span>
+        </button>
+        <label class="side-action" for="input-restore-json">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4M4 19h16"/></svg>
+          <span>Restore JSON</span>
+        </label>
+        <input type="file" id="input-restore-json" accept=".json,application/json" hidden>
       </div>
-    </section>
 
-    <p class="footer-note">
-      Data is saved privately inside this browser. Click <strong>Backup JSON</strong> regularly (and before clearing browser history) to save a copy or move data between your laptop and phone.
-    </p>
-  </main>
+      <div class="sidebar-footer">
+        <div id="storage-status" class="storage-pill">Private local storage</div>
+        <div id="backup-status" class="backup-meta">No backup downloaded yet</div>
+      </div>
+    </aside>
 
-  <dialog id="activity-dialog" class="modal">
-    <div class="modal-head">
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="btn-mobile-menu" class="icon-btn mobile-only" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div>
+            <h1 id="view-title">Pipeline Board</h1>
+            <p id="view-subtitle" class="topbar-sub">Drag deals across stages or tap any card to log notes</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="btn-new-deal" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>New Deal</span>
+            <kbd class="kbd-hint">N</kbd>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Quick Tabs -->
+      <div class="mobile-tabs mobile-only" role="tablist" aria-label="Switch view">
+        <button type="button" class="nav-tab active" data-view="board">Board</button>
+        <button type="button" class="nav-tab" data-view="table">Table</button>
+        <button type="button" class="nav-tab" data-view="followups">Due</button>
+        <button type="button" class="nav-tab" data-view="contacts">Contacts</button>
+      </div>
+
+      <main class="workspace">
+        <!-- KPI Summary Strip -->
+        <section class="stats-grid" aria-label="Pipeline metrics">
+          <div class="stat-card">
+            <div class="stat-label">Open Deals</div>
+            <div class="stat-val" id="stat-open">0</div>
+            <div class="stat-meta" id="stat-open-sub">0 Agency • 0 Academy</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Open Pipeline</div>
+            <div class="stat-val" id="stat-value">$0</div>
+            <div class="stat-meta">Weighted across active stages</div>
+          </div>
+          <div class="stat-card accent-won">
+            <div class="stat-label">Won Revenue</div>
+            <div class="stat-val" id="stat-won">$0</div>
+            <div class="stat-meta" id="stat-winrate">Win rate: —</div>
+          </div>
+          <button type="button" id="card-due-jump" class="stat-card accent-amber clickable">
+            <div class="stat-label">Follow-Ups Due →</div>
+            <div class="stat-val" id="stat-due">0</div>
+            <div class="stat-meta">Overdue, today, or idle 5+ days</div>
+          </button>
+        </section>
+
+        <!-- Proportional Open Pipeline Bar -->
+        <section class="meter-card" aria-label="Pipeline distribution by stage">
+          <div id="stage-meter" class="stage-meter"></div>
+          <div id="stage-legend" class="stage-legend"></div>
+        </section>
+
+        <!-- Unified Filter & Search Toolbar -->
+        <section class="filter-bar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="filter-q" type="search" placeholder="Search name, company, email, offer...  (Press /)">
+            <button type="button" id="btn-clear-q" class="clear-x" aria-label="Clear search" hidden>✕</button>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Filter by track">
+            <button type="button" class="seg-btn active" data-track="">All Tracks</button>
+            <button type="button" class="seg-btn" data-track="Agency Service">Agency</button>
+            <button type="button" class="seg-btn" data-track="Academy Course">Academy</button>
+          </div>
+
+          <div class="filter-selects">
+            <div id="filter-stage-wrap">
+              <select id="filter-stage" aria-label="Filter by stage">
+                <option value="">All Stages</option>
+                <option value="New">New</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Discovery">Discovery</option>
+                <option value="Proposal Sent">Proposal Sent</option>
+                <option value="Won">Won</option>
+                <option value="Lost">Lost</option>
+              </select>
+            </div>
+            <select id="filter-source" aria-label="Filter by source">
+              <option value="">All Sources</option>
+              <option value="Website">Website</option>
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="Cold Email">Cold Email</option>
+              <option value="Meta Ads">Meta Ads</option>
+              <option value="Google Ads">Google Ads</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Referral">Referral</option>
+            </select>
+            <button type="button" id="btn-reset-filters" class="btn btn-ghost" hidden>Reset</button>
+          </div>
+        </section>
+
+        <!-- View: Kanban Pipeline Board -->
+        <section id="view-board" class="view-panel"></section>
+
+        <!-- View: Deals Table -->
+        <section id="view-table" class="view-panel card-surface" hidden>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="name">Contact / Company <span class="sort-ind"></span></th>
+                  <th>Track &amp; Offer</th>
+                  <th>Source</th>
+                  <th class="sortable" data-sort="value">Value <span class="sort-ind"></span></th>
+                  <th class="sortable" data-sort="followup">Follow-Up <span class="sort-ind"></span></th>
+                  <th class="sortable" data-sort="stage">Stage <span class="sort-ind"></span></th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="deals-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- View: Follow-Ups Queue -->
+        <section id="view-followups" class="view-panel" hidden></section>
+
+        <!-- View: Contacts Directory -->
+        <section id="view-contacts" class="view-panel card-surface" hidden>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Contact</th>
+                  <th>Company</th>
+                  <th>Channels</th>
+                  <th>Deals</th>
+                  <th>Total Value</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="contacts-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer: Add / Edit Deal -->
+  <div id="form-drawer-backdrop" class="backdrop" hidden></div>
+  <aside id="form-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="form-drawer-title" hidden>
+    <div class="drawer-head">
       <div>
-        <h3 id="dialog-title">Deal Notes</h3>
-        <p id="dialog-meta" class="sub"></p>
+        <h2 id="form-drawer-title">Add New Deal</h2>
+        <p class="drawer-sub">Contacts auto-match on email or phone number</p>
       </div>
-      <button type="button" id="dialog-close" class="btn-icon" aria-label="Close">✕</button>
+      <button type="button" id="form-drawer-close" class="icon-btn" aria-label="Close drawer">✕</button>
     </div>
 
-    <form id="activity-form" class="activity-form">
-      <select name="channel">
-        <option value="WhatsApp">WhatsApp</option>
-        <option value="Email">Email</option>
-        <option value="LinkedIn">LinkedIn</option>
-        <option value="Call">Call</option>
-        <option value="Meeting">Meeting</option>
-        <option value="Note">Internal Note</option>
-      </select>
-      <select name="direction">
-        <option value="Outbound">Outbound</option>
-        <option value="Inbound">Inbound</option>
-        <option value="Internal">Internal</option>
-      </select>
-      <input name="next_follow_up" id="activity-followup" type="date" title="Update Next Follow-Up Date">
-      <textarea name="note" rows="2" placeholder="Log reply, call outcome, or next step..." required></textarea>
-      <button type="submit" class="btn-primary">Log Activity</button>
+    <form id="lead-form" class="drawer-body" novalidate>
+      <div id="form-dup-hint" class="dup-banner" hidden></div>
+      <div id="form-error" class="form-error" role="alert" hidden></div>
+
+      <div class="field-group">
+        <div class="field-group-title">Contact Information</div>
+        <div class="field-grid">
+          <label class="field span-2">
+            <span>Full Name *</span>
+            <input name="full_name" id="f-full-name" placeholder="e.g. Usman Tariq" required>
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input name="email" id="f-email" type="email" placeholder="usman@company.com">
+          </label>
+          <label class="field">
+            <span>WhatsApp / Phone</span>
+            <input name="phone" id="f-phone" placeholder="+92 300 0000000">
+          </label>
+          <label class="field span-2">
+            <span>LinkedIn URL <em class="opt">(optional)</em></span>
+            <input name="linkedin_url" id="f-linkedin" type="url" placeholder="https://linkedin.com/in/...">
+          </label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-group-title">Company</div>
+        <div class="field-grid">
+          <label class="field">
+            <span>Company Name</span>
+            <input name="company_name" id="f-company" placeholder="e.g. Crescent Logistics">
+          </label>
+          <label class="field">
+            <span>Website</span>
+            <input name="domain" id="f-domain" placeholder="company.com">
+          </label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-group-title">Deal Details</div>
+        <div class="field-grid">
+          <label class="field">
+            <span>Track</span>
+            <select name="track" id="form-track">
+              <option value="Agency Service">Agency Service</option>
+              <option value="Academy Course">Academy Course</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Offer / Course</span>
+            <select name="offer" id="form-offer" required></select>
+          </label>
+          <label class="field">
+            <span>Lead Source</span>
+            <select name="source" id="f-source">
+              <option value="Website">Website</option>
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="Cold Email">Cold Email</option>
+              <option value="Meta Ads">Meta Ads</option>
+              <option value="Google Ads">Google Ads</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Referral">Referral</option>
+            </select>
+          </label>
+          <label class="field" id="form-stage-wrap">
+            <span>Stage</span>
+            <select name="stage" id="f-stage">
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Discovery">Discovery</option>
+              <option value="Proposal Sent">Proposal Sent</option>
+              <option value="Won">Won</option>
+              <option value="Lost">Lost</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Deal Value ($)</span>
+            <input name="deal_value" id="f-value" type="number" min="0" step="0.01" placeholder="500">
+          </label>
+          <label class="field">
+            <span>Next Follow-Up</span>
+            <input name="next_follow_up" id="f-followup" type="date">
+          </label>
+          <label class="field span-2" id="form-note-wrap">
+            <span>Initial Note <em class="opt">(optional)</em></span>
+            <textarea name="note" id="f-note" rows="2" placeholder="Where did this lead come from or what do they need?"></textarea>
+          </label>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button type="button" id="form-cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button type="submit" id="form-submit-btn" class="btn btn-primary">Save Deal</button>
+      </div>
     </form>
+  </aside>
 
-    <ul id="activity-list" class="activity-list"></ul>
-
-    <div class="modal-foot">
-      <button type="button" id="btn-delete-deal" class="btn-danger">Delete Deal</button>
+  <!-- Slide-Over Drawer: Deal Detail & Activity Timeline -->
+  <div id="detail-drawer-backdrop" class="backdrop" hidden></div>
+  <aside id="detail-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="drawer-head">
+      <div class="detail-head-text">
+        <div class="detail-badges" id="detail-badges"></div>
+        <h2 id="detail-title">Deal Details</h2>
+        <p id="detail-meta" class="drawer-sub"></p>
+      </div>
+      <button type="button" id="detail-close" class="icon-btn" aria-label="Close details">✕</button>
     </div>
-  </dialog>
+
+    <div class="drawer-body">
+      <div class="detail-controls">
+        <select id="detail-stage" aria-label="Change stage"></select>
+        <button type="button" id="detail-edit-btn" class="btn btn-secondary btn-sm">Edit</button>
+        <button type="button" id="detail-quick-win" class="btn btn-won btn-sm">Win</button>
+        <button type="button" id="detail-quick-lost" class="btn btn-ghost-danger btn-sm">Lost</button>
+      </div>
+
+      <div id="detail-quick-contact" class="quick-contact-row"></div>
+
+      <div class="detail-kv-grid">
+        <div class="kv-box">
+          <span class="kv-k">Deal Value</span>
+          <strong class="kv-v" id="detail-value">$0</strong>
+        </div>
+        <div class="kv-box">
+          <span class="kv-k">Lead Source</span>
+          <strong class="kv-v" id="detail-source">—</strong>
+        </div>
+        <div class="kv-box">
+          <span class="kv-k">Next Follow-Up</span>
+          <strong class="kv-v" id="detail-followup">—</strong>
+        </div>
+        <div class="kv-box">
+          <span class="kv-k">Created</span>
+          <strong class="kv-v" id="detail-created">—</strong>
+        </div>
+      </div>
+
+      <div class="preset-bar">
+        <span class="preset-label">Quick follow-up:</span>
+        <button type="button" class="chip-btn" data-days="0">Today</button>
+        <button type="button" class="chip-btn" data-days="1">Tomorrow</button>
+        <button type="button" class="chip-btn" data-days="3">+3 Days</button>
+        <button type="button" class="chip-btn" data-days="7">+7 Days</button>
+        <button type="button" class="chip-btn muted" data-days="clear">Clear</button>
+      </div>
+
+      <div class="field-group">
+        <div class="field-group-title">Log Activity</div>
+        <form id="detail-activity-form" class="activity-composer">
+          <div class="activity-row">
+            <select name="channel" aria-label="Channel">
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Email">Email</option>
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="Call">Call</option>
+              <option value="Meeting">Meeting</option>
+              <option value="Note">Internal Note</option>
+            </select>
+            <select name="direction" aria-label="Direction">
+              <option value="Outbound">Outbound</option>
+              <option value="Inbound">Inbound</option>
+              <option value="Internal">Internal</option>
+            </select>
+            <input type="date" name="next_follow_up" id="detail-followup-input" title="Update follow-up date">
+          </div>
+          <textarea name="note" rows="2" placeholder="Log reply, call outcome, proposal link, or next step..." required></textarea>
+          <button type="submit" class="btn btn-primary btn-sm">Add Note</button>
+        </form>
+      </div>
+
+      <div class="field-group">
+        <div class="field-group-title">Activity Timeline</div>
+        <ul id="detail-activity-list" class="timeline"></ul>
+      </div>
+
+      <div class="drawer-danger-zone">
+        <button type="button" id="detail-delete-btn" class="btn btn-ghost-danger btn-sm">Delete This Deal</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirm-backdrop" class="backdrop confirm-z" hidden></div>
+  <div id="confirm-modal" class="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+    <h3 id="confirm-title">Confirm Action</h3>
+    <p id="confirm-message"></p>
+    <div class="confirm-actions">
+      <button type="button" id="confirm-cancel" class="btn btn-secondary">Cancel</button>
+      <button type="button" id="confirm-ok" class="btn btn-danger-solid">Confirm</button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>
