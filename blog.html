@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 
     <!-- Blog & Articles Schema -->
     <script type="application/ld+json">
@@ -153,31 +153,31 @@
         <div class="float-item shape-ring-bottom"></div>
     </div>
 
-    <!-- NAVIGATION BAR -->
-    <nav class="navbar" aria-label="Primary Navigation">
-        <a class="brand" href="https://www.toeasysolution.com/">
-            <img src="logo.png" alt="To Easy Solution Logo" class="brand-logo-img">
-            <span class="brand-title">To Easy <span class="highlight">Solution</span></span>
-        </a>
+    <!-- GLOBAL STICKY HEADER & NAVIGATION BAR -->
+    <header>
+        <nav class="navbar" aria-label="Primary Navigation">
+            <a class="brand" href="https://www.toeasysolution.com/">
+                <img src="logo.png" alt="To Easy Solution Logo" class="brand-logo-img">
+                <span class="brand-title">To Easy <span class="highlight">Solution</span></span>
+            </a>
 
-        <ul class="nav-links">
-            <li><a class="nav-item" href="https://www.toeasysolution.com/">Home</a></li>
-            <li><a class="nav-item" href="https://www.toeasysolution.com/services">Services</a></li>
-            <li><a class="nav-item" href="https://www.toeasysolution.com/portfolio">Portfolio</a></li>
-            <li><a class="nav-item active" aria-current="page" href="https://www.toeasysolution.com/blog">Blog</a></li>
-            <li><a class="nav-item" href="https://www.toeasysolution.com/learning">Learning</a></li>
-            <li><a class="nav-item" href="https://www.toeasysolution.com/team">Team</a></li>
-            <li><a class="nav-item" href="https://www.toeasysolution.com/contact">Contact Us</a></li>
-             <!--<li><a href="https://www.toeasysolution.com/privacy-policy">Privacy Policy</a></li>-->
-            <!-- <li><a class="nav-item" href="https://www.toeasysolution.com/login">Admin</a></li> -->
-        </ul>
-    </nav>
+            <ul class="nav-links">
+                <li><a class="nav-item" href="https://www.toeasysolution.com/">Home</a></li>
+                <li><a class="nav-item" href="https://www.toeasysolution.com/services">Services</a></li>
+                <li><a class="nav-item" href="https://www.toeasysolution.com/portfolio">Portfolio</a></li>
+                <li><a class="nav-item active" aria-current="page" href="https://www.toeasysolution.com/blog">Blog</a></li>
+                <li><a class="nav-item" href="https://www.toeasysolution.com/learning">Learning</a></li>
+                <li><a class="nav-item" href="https://www.toeasysolution.com/team">Team</a></li>
+                <li><a class="nav-item" href="https://www.toeasysolution.com/contact">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
 
     <!-- MAIN CONTENT -->
     <main class="page-container">
         <div class="section-header">
             <span class="hero-badge" style="margin-bottom: 0.8rem;">
-                <i class="fas fa-newspaper"></i>
+                <i class="fas fa-newspaper" aria-hidden="true"></i>
                 <span>INSIGHTS &amp; PLAYBOOKS</span>
             </span>
             <h1>Growth, Outreach &amp; <span class="highlight-word">Ads Blog</span></h1>
@@ -185,15 +185,15 @@
         </div>
 
         <!-- Featured Article Banner -->
-        <article class="blog-featured-banner">
-            <img class="blog-featured-img" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Predictable B2B Outbound Engine Guide" decoding="async">
+        <article class="blog-featured-banner" aria-labelledby="featured-guide-title">
+            <img class="blog-featured-img" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Predictable B2B Outbound Engine Guide" fetchpriority="high" decoding="async">
             <div class="blog-featured-content">
                 <div class="blog-meta-row">
                     <span class="blog-tag-badge">Featured Guide</span>
-                    <span><i class="far fa-calendar-alt"></i> <time datetime="2026-11">Nov 2026</time></span>
-                    <span><i class="far fa-clock"></i> 6 min read</span>
+                    <span><i class="far fa-calendar-alt" aria-hidden="true"></i> <time datetime="2026-11">Nov 2026</time></span>
+                    <span><i class="far fa-clock" aria-hidden="true"></i> 6 min read</span>
                 </div>
-                <h2 style="font-size: 1.85rem; line-height: 1.25; margin-bottom: 0.8rem;">
+                <h2 id="featured-guide-title" style="font-size: 1.85rem; line-height: 1.25; margin-bottom: 0.8rem;">
                     How to Build a Predictable B2B Outbound Engine Without Burning Your Domain
                 </h2>
                 <p style="color: var(--text-muted); line-height: 1.65; margin-bottom: 1.5rem;">
@@ -201,131 +201,149 @@
                 </p>
                 <div>
                     <a class="btn-primary" href="https://www.toeasysolution.com/blog/b2b-outbound-engine-guide.html">
-                        Read Full Article <i class="fas fa-arrow-right"></i>
+                        Read Full Article <i class="fas fa-arrow-right" aria-hidden="true"></i>
                     </a>
                 </div>
             </div>
         </article>
 
         <!-- Category Filter Pills -->
-        <div class="portfolio-filters" id="blogFilters">
-            <button type="button" class="filter-pill-btn active" data-blog-filter="all">All Posts (6)</button>
-            <button type="button" class="filter-pill-btn" data-blog-filter="lead-gen">Lead Generation</button>
-            <button type="button" class="filter-pill-btn" data-blog-filter="outreach">Cold Email &amp; LinkedIn</button>
-            <button type="button" class="filter-pill-btn" data-blog-filter="ads">Meta &amp; Google Ads</button>
-            <button type="button" class="filter-pill-btn" data-blog-filter="crm">CRM &amp; Data</button>
+        <div class="portfolio-filters" id="blogFilters" role="group" aria-label="Filter blog posts by category">
+            <button type="button" class="filter-pill-btn active" data-blog-filter="all" aria-pressed="true">All Posts (6)</button>
+            <button type="button" class="filter-pill-btn" data-blog-filter="lead-gen" aria-pressed="false">Lead Generation (2)</button>
+            <button type="button" class="filter-pill-btn" data-blog-filter="outreach" aria-pressed="false">Cold Email &amp; LinkedIn (2)</button>
+            <button type="button" class="filter-pill-btn" data-blog-filter="ads" aria-pressed="false">Meta &amp; Google Ads (1)</button>
+            <button type="button" class="filter-pill-btn" data-blog-filter="crm" aria-pressed="false">CRM &amp; Data (1)</button>
         </div>
 
-        <!-- Blog Posts Grid with Full Dedicated URLs -->
-        <div class="grid-cards">
-            <article class="cream-card blog-card" data-blog-category="outreach">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="SPF DKIM DMARC Cold Email Deliverability Checklist" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-envelope-open-text"></i></div>
-                </div>
-                <div class="card-body">
-                    <div class="blog-meta-row">
-                        <span class="blog-tag-badge">Cold Email</span>
-                        <span>4 min read</span>
+        <!-- Blog Posts Grid -->
+        <section aria-label="All Blog Articles">
+            <div class="grid-cards">
+                <article class="cream-card blog-card" data-blog-category="outreach">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="SPF DKIM DMARC Cold Email Deliverability Checklist" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-envelope-open-text"></i></div>
                     </div>
-                    <h3>SPF, DKIM &amp; DMARC Checklist for 98% Inbox Placement</h3>
-                    <p>Stop landing in spam. Follow this step-by-step authentication and inbox warm-up protocol before launching your next cold email sequence.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/blog/spf-dkim-dmarc-checklist.html">
-                        Read Article <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-            </article>
+                    <div class="card-body">
+                        <div class="blog-meta-row">
+                            <span class="blog-tag-badge">Cold Email</span>
+                            <span>4 min read</span>
+                        </div>
+                        <h3>SPF, DKIM &amp; DMARC Checklist for 98% Inbox Placement</h3>
+                        <p>Stop landing in spam. Follow this step-by-step authentication and inbox warm-up protocol before launching your next cold email sequence.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/blog/spf-dkim-dmarc-checklist.html" aria-label="Read article: SPF, DKIM and DMARC Checklist for 98% Inbox Placement">
+                            Read Article <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
 
-            <article class="cream-card blog-card" data-blog-category="lead-gen">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Zero Bounce B2B Lead Verification Process" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-bullseye"></i></div>
-                </div>
-                <div class="card-body">
-                    <div class="blog-meta-row">
-                        <span class="blog-tag-badge">Lead Generation</span>
-                        <span>5 min read</span>
+                <article class="cream-card blog-card" data-blog-category="lead-gen">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Zero Bounce B2B Lead Verification Process" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-bullseye"></i></div>
                     </div>
-                    <h3>How We Keep B2B Bounce Rates Under 0.8% Across 250K+ Leads</h3>
-                    <p>Learn our 3-layer human and waterfall verification workflow to eliminate invalid contacts and protect your sender reputation.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/blog/zero-bounce-b2b-leads.html">
-                        Read Article <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-            </article>
+                    <div class="card-body">
+                        <div class="blog-meta-row">
+                            <span class="blog-tag-badge">Lead Generation</span>
+                            <span>5 min read</span>
+                        </div>
+                        <h3>How We Keep B2B Bounce Rates Under 0.8% Across 250K+ Leads</h3>
+                        <p>Learn our 3-layer human and waterfall verification workflow to eliminate invalid contacts and protect your sender reputation.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/blog/zero-bounce-b2b-leads.html" aria-label="Read article: How We Keep B2B Bounce Rates Under 0.8% Across 250K+ Leads">
+                            Read Article <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
 
-            <article class="cream-card blog-card" data-blog-category="ads">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Meta and Google Ads Instant WhatsApp Lead Funnels" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-bullhorn"></i></div>
-                </div>
-                <div class="card-body">
-                    <div class="blog-meta-row">
-                        <span class="blog-tag-badge">Meta &amp; Google Ads</span>
-                        <span>5 min read</span>
+                <article class="cream-card blog-card" data-blog-category="ads">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Meta and Google Ads Instant WhatsApp Lead Funnels" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-bullhorn"></i></div>
                     </div>
-                    <h3>Lowering Cost-Per-Lead by 40% Using Instant WhatsApp Funnels</h3>
-                    <p>Why routing high-intent Meta Lead Ads and Google Search clicks directly into WhatsApp dramatically improves speed-to-lead and close rates.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/blog/whatsapp-ad-funnels.html">
-                        Read Article <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-            </article>
+                    <div class="card-body">
+                        <div class="blog-meta-row">
+                            <span class="blog-tag-badge">Meta &amp; Google Ads</span>
+                            <span>5 min read</span>
+                        </div>
+                        <h3>Lowering Cost-Per-Lead by 40% Using Instant WhatsApp Funnels</h3>
+                        <p>Why routing high-intent Meta Lead Ads and Google Search clicks directly into WhatsApp dramatically improves speed-to-lead and close rates.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/blog/whatsapp-ad-funnels.html" aria-label="Read article: Lowering Cost-Per-Lead by 40% Using Instant WhatsApp Funnels">
+                            Read Article <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
 
-            <article class="cream-card blog-card" data-blog-category="crm">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="HubSpot and Salesforce CRM Hygiene Automation" loading="lazy" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-database"></i></div>
-                </div>
-                <div class="card-body">
-                    <div class="blog-meta-row">
-                        <span class="blog-tag-badge">CRM &amp; Data</span>
-                        <span>4 min read</span>
+                <article class="cream-card blog-card" data-blog-category="crm">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="HubSpot and Salesforce CRM Hygiene Automation" loading="lazy" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
                     </div>
-                    <h3>5 HubSpot &amp; Salesforce Hygiene Rules That Save Reps 10+ Hours/Week</h3>
-                    <p>Duplicate contacts and missing job titles stall deals. Use these automated enrichment and lifecycle rules to keep your pipeline spotless.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/blog/hubspot-salesforce-hygiene.html">
-                        Read Article <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-            </article>
+                    <div class="card-body">
+                        <div class="blog-meta-row">
+                            <span class="blog-tag-badge">CRM &amp; Data</span>
+                            <span>4 min read</span>
+                        </div>
+                        <h3>5 HubSpot &amp; Salesforce Hygiene Rules That Save Reps 10+ Hours/Week</h3>
+                        <p>Duplicate contacts and missing job titles stall deals. Use these automated enrichment and lifecycle rules to keep your pipeline spotless.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/blog/hubspot-salesforce-hygiene.html" aria-label="Read article: 5 HubSpot and Salesforce Hygiene Rules That Save Reps 10+ Hours per Week">
+                            Read Article <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
 
-            <article class="cream-card blog-card" data-blog-category="outreach">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1611944212129-29977ae1398c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="LinkedIn Connection Scripts for B2B Social Selling" loading="lazy" decoding="async">
-                    <div class="card-floating-icon"><i class="fa-brands fa-linkedin"></i></div>
-                </div>
-                <div class="card-body">
-                    <div class="blog-meta-row">
-                        <span class="blog-tag-badge">LinkedIn Outreach</span>
-                        <span>5 min read</span>
+                <article class="cream-card blog-card" data-blog-category="outreach">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1611944212129-29977ae1398c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="LinkedIn Connection Scripts for B2B Social Selling" loading="lazy" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fa-brands fa-linkedin"></i></div>
                     </div>
-                    <h3>Non-Salesy LinkedIn Connection Scripts That Get 40%+ Acceptance</h3>
-                    <p>Ditch the instant pitch slap. See the conversational openers our SDRs use to turn C-suite connections into booked discovery calls.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/blog/linkedin-connection-scripts.html">
-                        Read Article <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-            </article>
+                    <div class="card-body">
+                        <div class="blog-meta-row">
+                            <span class="blog-tag-badge">LinkedIn Outreach</span>
+                            <span>5 min read</span>
+                        </div>
+                        <h3>Non-Salesy LinkedIn Connection Scripts That Get 40%+ Acceptance</h3>
+                        <p>Ditch the instant pitch slap. See the conversational openers our SDRs use to turn C-suite connections into booked discovery calls.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/blog/linkedin-connection-scripts.html" aria-label="Read article: Non-Salesy LinkedIn Connection Scripts That Get 40%+ Acceptance">
+                            Read Article <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
 
-            <article class="cream-card blog-card" data-blog-category="lead-gen">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="US UK and GCC Outbound Localization Guide" loading="lazy" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-chart-line"></i></div>
-                </div>
-                <div class="card-body">
-                    <div class="blog-meta-row">
-                        <span class="blog-tag-badge">Business Growth</span>
-                        <span>6 min read</span>
+                <article class="cream-card blog-card" data-blog-category="lead-gen">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="US UK and GCC Outbound Localization Guide" loading="lazy" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-chart-line"></i></div>
                     </div>
-                    <h3>Expanding Into US, UK &amp; GCC Markets: Outbound Localization Guide</h3>
-                    <p>Timing, messaging tone, and compliance differences when running B2B outreach across North America, Europe, and the Middle East.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/blog/global-outbound-localization.html">
-                        Read Article <i class="fas fa-arrow-right"></i>
+                    <div class="card-body">
+                        <div class="blog-meta-row">
+                            <span class="blog-tag-badge">Business Growth</span>
+                            <span>6 min read</span>
+                        </div>
+                        <h3>Expanding Into US, UK &amp; GCC Markets: Outbound Localization Guide</h3>
+                        <p>Timing, messaging tone, and compliance differences when running B2B outreach across North America, Europe, and the Middle East.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/blog/global-outbound-localization.html" aria-label="Read article: Expanding Into US, UK and GCC Markets: Outbound Localization Guide">
+                            Read Article <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Bottom CTA Banner -->
+        <section class="home-block" aria-labelledby="blog-cta-heading">
+            <div class="cta-banner">
+                <h2 id="blog-cta-heading">Want Our Team to Run This <span class="highlight-word">For You?</span></h2>
+                <p>Skip the trial and error. Let our practitioners handle your B2B lead research, cold email &amp; LinkedIn outreach, CRM hygiene, and paid ads campaigns.</p>
+                <div class="btn-group" style="justify-content: center;">
+                    <a class="btn-primary" href="https://www.toeasysolution.com/contact">
+                        Get a Free Strategy Call <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <a class="btn-outline" href="https://wa.me/923008285784" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp
                     </a>
                 </div>
-            </article>
-        </div>
+            </div>
+        </section>
     </main>
 
     <!-- GLOBAL 4-COLUMN ORANGE FOOTER -->
@@ -342,19 +360,19 @@
                 </p>
                 <div class="tes-footer-socials">
                     <a href="https://www.facebook.com/toeasysolution" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                        <i class="fa-brands fa-facebook-f"></i>
+                        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
                     </a>
                     <a href="https://www.instagram.com/toeasysolution/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
                     </a>
                     <a href="https://wa.me/923008285784" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                        <i class="fa-brands fa-whatsapp"></i>
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                     </a>
                     <a href="https://www.linkedin.com/company/toeasysolution" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                        <i class="fa-brands fa-linkedin-in"></i>
+                        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
                     </a>
                     <a href="https://share.google/ro9xQdBQQiIdsyvMj" target="_blank" rel="noopener noreferrer" aria-label="Google Business Profile">
-                        <i class="fas fa-location-dot"></i>
+                        <i class="fas fa-location-dot" aria-hidden="true"></i>
                     </a>
                 </div>
             </div>
@@ -416,8 +434,8 @@
 
     <!-- LAUNCHING ROCKET SCROLL-TO-TOP PILL -->
     <button id="rocketTopBtn" type="button" class="rocket-scroll-top" aria-label="Scroll to top" title="Back to Top">
-        <i class="fas fa-rocket rocket-icon"></i>
-        <span class="rocket-flame"></span>
+        <i class="fas fa-rocket rocket-icon" aria-hidden="true"></i>
+        <span class="rocket-flame" aria-hidden="true"></span>
     </button>
 
     <script src="script.js"></script>
