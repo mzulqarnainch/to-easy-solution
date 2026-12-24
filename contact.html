@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 
     <!-- Contact Page & Local Business Schema -->
     <script type="application/ld+json">
@@ -103,69 +103,82 @@
         <div class="float-item shape-ring-bottom"></div>
     </div>
 
-    <!-- NAVIGATION BAR -->
-    <nav class="navbar" aria-label="Primary Navigation">
-        <a class="brand" href="https://www.toeasysolution.com/">
-            <img src="logo.png" alt="To Easy Solution Logo" class="brand-logo-img">
-            <span class="brand-title">To Easy <span class="highlight">Solution</span></span>
-        </a>
+    <!-- GLOBAL STICKY HEADER & NAVIGATION BAR -->
+    <header>
+        <nav class="navbar" aria-label="Primary Navigation">
+            <a class="brand" href="https://www.toeasysolution.com/">
+                <img src="logo.png" alt="To Easy Solution Logo" class="brand-logo-img">
+                <span class="brand-title">To Easy <span class="highlight">Solution</span></span>
+            </a>
 
-        <ul class="nav-links">
-            <li><a class="nav-item" href="https://www.toeasysolution.com/">Home</a></li>
-            <li><a class="nav-item" href="https://www.toeasysolution.com/services">Services</a></li>
-            <li><a class="nav-item" href="https://www.toeasysolution.com/portfolio">Portfolio</a></li>
-            <li><a class="nav-item" href="https://www.toeasysolution.com/blog">Blog</a></li>
-            <li><a class="nav-item" href="https://www.toeasysolution.com/learning">Learning</a></li>
-            <li><a class="nav-item" href="https://www.toeasysolution.com/team">Team</a></li>
-            <li><a class="nav-item active" aria-current="page" href="https://www.toeasysolution.com/contact">Contact Us</a></li>
-            <!--<li><a href="https://www.toeasysolution.com/privacy-policy">Privacy Policy</a></li>-->
-            <!-- <li><a class="nav-item" href="https://www.toeasysolution.com/login">Admin</a></li> -->
-        </ul>
-    </nav>
+            <ul class="nav-links">
+                <li><a class="nav-item" href="https://www.toeasysolution.com/">Home</a></li>
+                <li><a class="nav-item" href="https://www.toeasysolution.com/services">Services</a></li>
+                <li><a class="nav-item" href="https://www.toeasysolution.com/portfolio">Portfolio</a></li>
+                <li><a class="nav-item" href="https://www.toeasysolution.com/blog">Blog</a></li>
+                <li><a class="nav-item" href="https://www.toeasysolution.com/learning">Learning</a></li>
+                <li><a class="nav-item" href="https://www.toeasysolution.com/team">Team</a></li>
+                <li><a class="nav-item active" aria-current="page" href="https://www.toeasysolution.com/contact">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
 
     <!-- MAIN CONTENT -->
     <main class="page-container">
         <div class="section-header">
+            <span class="hero-badge" style="margin-bottom: 0.8rem;">
+                <i class="fas fa-comments" aria-hidden="true"></i>
+                <span>FREE GROWTH QUOTE</span>
+            </span>
             <h1>Let's <span class="highlight-word">Grow Together</span></h1>
-            <p>Fill out your details below and send your inquiry directly to our team on WhatsApp for an instant response.</p>
+            <p>Fill out your details below and send your inquiry directly to our team on WhatsApp for a fast response.</p>
         </div>
 
-        <div class="contact-wrapper">
-            <div>
-                <img class="contact-photo" src="contactimg.png" alt="To Easy Solution Team Consultation" decoding="async">
-                <h3 style="font-size: 1.5rem; margin-bottom: 0.8rem;">Get In Touch</h3>
+        <section class="contact-wrapper" aria-labelledby="get-in-touch-heading">
+            <div class="contact-info">
+                <img class="contact-photo" src="contactimg.png" alt="To Easy Solution Team Consultation" fetchpriority="high" decoding="async">
+                <h2 id="get-in-touch-heading" style="font-size: 1.5rem; margin-bottom: 0.8rem;">Get In Touch</h2>
                 <p style="color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6;">
                     Ready to delegate your Lead Generation, LinkedIn Outreach, CRM Management, or Meta &amp; Google Ads? Message us directly.
                 </p>
-                <p style="margin-bottom: 0.9rem;">
-                    <i class="fas fa-envelope" style="color: var(--accent-terracotta); margin-right: 10px;"></i>
-                    <a href="mailto:info@toeasysolution.com" style="color: var(--text-dark); text-decoration: none; font-weight: 500;">info@toeasysolution.com</a>
-                </p>
-                <p style="margin-bottom: 0.9rem;">
-                    <i class="fa-brands fa-whatsapp" style="color: #25D366; margin-right: 10px; font-size: 1.1rem;"></i>
-                    <a href="https://wa.me/923008285784" target="_blank" rel="noopener noreferrer" style="color: var(--text-dark); text-decoration: none; font-weight: 500;">+92 300 8285784</a>
-                </p>
-                <p style="margin-bottom: 0.9rem;">
-                    <i class="fas fa-location-dot" style="color: var(--accent-terracotta); margin-right: 10px;"></i>
-                    <a href="https://share.google/ro9xQdBQQiIdsyvMj" target="_blank" rel="noopener noreferrer" style="color: var(--text-dark); font-weight: 600;">View on Google Maps</a>
-                </p>
-                <p><i class="fas fa-clock" style="color: var(--accent-terracotta); margin-right: 10px;"></i> Mon &ndash; Sat: 9:00 AM &ndash; 01:00 AM</p>
+
+                <address style="font-style: normal;">
+                    <p style="margin-bottom: 0.9rem; display: flex; align-items: flex-start; gap: 10px;">
+                        <i class="fas fa-envelope" aria-hidden="true" style="color: var(--accent-terracotta); margin-top: 4px; width: 18px; text-align: center;"></i>
+                        <a href="mailto:info@toeasysolution.com" style="color: var(--text-dark); text-decoration: none; font-weight: 500;">info@toeasysolution.com</a>
+                    </p>
+                    <p style="margin-bottom: 0.9rem; display: flex; align-items: flex-start; gap: 10px;">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true" style="color: #25D366; font-size: 1.1rem; margin-top: 3px; width: 18px; text-align: center;"></i>
+                        <a href="https://wa.me/923008285784" target="_blank" rel="noopener noreferrer" style="color: var(--text-dark); text-decoration: none; font-weight: 500;">+92 300 8285784</a>
+                    </p>
+                    <p style="margin-bottom: 0.9rem; display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;">
+                        <i class="fas fa-location-dot" aria-hidden="true" style="color: var(--accent-terracotta); margin-top: 4px; width: 18px; text-align: center;"></i>
+                        <span>
+                            Thathi Sameja Main Road, Bhatti Hotel to Dhanote, Lodhran 59320, Punjab, PK<br>
+                            <a href="https://share.google/ro9xQdBQQiIdsyvMj" target="_blank" rel="noopener noreferrer" class="tes-inline-link">View on Google Maps</a>
+                        </span>
+                    </p>
+                    <p style="display: flex; align-items: flex-start; gap: 10px;">
+                        <i class="fas fa-clock" aria-hidden="true" style="color: var(--accent-terracotta); margin-top: 4px; width: 18px; text-align: center;"></i>
+                        <span>Mon &ndash; Sat: 9:00 AM &ndash; 1:00 AM (PKT)</span>
+                    </p>
+                </address>
             </div>
 
-            <form id="contactForm">
+            <form id="contactForm" aria-label="Request a quote form">
                 <div class="form-group">
-                    <label for="name">Full Name <span style="color: #C86D3B;">*</span></label>
-                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    <label for="name">Full Name <span aria-hidden="true" style="color: #C86D3B;">*</span></label>
+                    <input type="text" id="name" name="name" required autocomplete="name" placeholder="Enter your full name">
                 </div>
 
                 <div class="form-group">
-                    <label for="email">Work Email <span style="color: #C86D3B;">*</span></label>
-                    <input type="email" id="email" name="email" required placeholder="you@company.com">
+                    <label for="email">Work Email <span aria-hidden="true" style="color: #C86D3B;">*</span></label>
+                    <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@company.com">
                 </div>
 
                 <!-- INDUSTRY SELECTOR FIELD -->
                 <div class="form-group">
-                    <label for="industrySelect">Your Industry <span style="color: #C86D3B;">*</span></label>
+                    <label for="industrySelect">Your Industry <span aria-hidden="true" style="color: #C86D3B;">*</span></label>
                     <select id="industrySelect" name="industry" required style="cursor: pointer;">
                         <option value="" disabled selected>-- Select Your Industry --</option>
                         <option value="B2B SaaS &amp; Technology">B2B SaaS &amp; Technology</option>
@@ -184,8 +197,8 @@
 
                 <!-- COUNTRY SELECTOR FIELD -->
                 <div class="form-group">
-                    <label for="countrySelect">Your Country <span style="color: #C86D3B;">*</span></label>
-                    <select id="countrySelect" name="country" required style="cursor: pointer;">
+                    <label for="countrySelect">Your Country <span aria-hidden="true" style="color: #C86D3B;">*</span></label>
+                    <select id="countrySelect" name="country" required autocomplete="country-name" style="cursor: pointer;">
                         <option value="" disabled selected>-- Select Your Country --</option>
                         <option value="United States">United States</option>
                         <option value="United Kingdom">United Kingdom</option>
@@ -204,106 +217,105 @@
 
                 <!-- SERVICE NEEDED JELLY DROPDOWN -->
                 <div class="form-group">
-                    <label id="serviceLabel">Service Needed <span style="color: #C86D3B;">*</span></label>
+                    <label id="serviceLabel">Service Needed <span aria-hidden="true" style="color: #C86D3B;">*</span></label>
                     <input type="hidden" id="serviceSelect" name="service" value="Lead Generation">
 
                     <div class="jelly-select-wrapper" id="jellyServiceDropdown">
-                        <div class="jelly-select-trigger" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="serviceLabel jellySelectedText">
+                        <div class="jelly-select-trigger" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-controls="jellyServiceMenu" aria-labelledby="serviceLabel jellySelectedText">
                             <span class="trigger-left">
-                                <i class="fas fa-wand-magic-sparkles trigger-icon"></i>
+                                <i class="fas fa-wand-magic-sparkles trigger-icon" aria-hidden="true"></i>
                                 <span id="jellySelectedText">Lead Generation</span>
                             </span>
-                            <i class="fas fa-chevron-down chevron-icon"></i>
+                            <i class="fas fa-chevron-down chevron-icon" aria-hidden="true"></i>
                         </div>
 
-                        <div class="jelly-options-menu" role="listbox" aria-labelledby="serviceLabel">
-                            <div class="jelly-option selected" role="option" data-value="Lead Generation">
+                        <div class="jelly-options-menu" id="jellyServiceMenu" role="listbox" aria-labelledby="serviceLabel">
+                            <div class="jelly-option selected" role="option" aria-selected="true" data-value="Lead Generation">
                                 <span>Lead Generation</span>
-                                <i class="fas fa-check check-mark"></i>
+                                <i class="fas fa-check check-mark" aria-hidden="true"></i>
                             </div>
-                            <div class="jelly-option" role="option" data-value="DNS Configuration &amp; Deliverability">
+                            <div class="jelly-option" role="option" aria-selected="false" data-value="DNS Configuration &amp; Deliverability">
                                 <span>DNS Configuration &amp; Deliverability</span>
-                                <i class="fas fa-check check-mark"></i>
+                                <i class="fas fa-check check-mark" aria-hidden="true"></i>
                             </div>
-                            <div class="jelly-option" role="option" data-value="LinkedIn Company Page Verification">
+                            <div class="jelly-option" role="option" aria-selected="false" data-value="LinkedIn Company Page Verification">
                                 <span>LinkedIn Company Page Verification</span>
-                                <i class="fas fa-check check-mark"></i>
+                                <i class="fas fa-check check-mark" aria-hidden="true"></i>
                             </div>
-                            <div class="jelly-option" role="option" data-value="Prospect List Building">
+                            <div class="jelly-option" role="option" aria-selected="false" data-value="Prospect List Building">
                                 <span>Prospect List Building</span>
-                                <i class="fas fa-check check-mark"></i>
+                                <i class="fas fa-check check-mark" aria-hidden="true"></i>
                             </div>
-                            <div class="jelly-option" role="option" data-value="AI CRM Automations">
+                            <div class="jelly-option" role="option" aria-selected="false" data-value="AI CRM Automations">
                                 <span>AI CRM Automations</span>
-                                <i class="fas fa-check check-mark"></i>
+                                <i class="fas fa-check check-mark" aria-hidden="true"></i>
                             </div>
-                            <div class="jelly-option" role="option" data-value="B2B Appointment Setting">
+                            <div class="jelly-option" role="option" aria-selected="false" data-value="B2B Appointment Setting">
                                 <span>B2B Appointment Setting</span>
-                                <i class="fas fa-check check-mark"></i>
+                                <i class="fas fa-check check-mark" aria-hidden="true"></i>
                             </div>
-                            <div class="jelly-option" role="option" data-value="Targeted Profile Follower Growth">
+                            <div class="jelly-option" role="option" aria-selected="false" data-value="Targeted Profile Follower Growth">
                                 <span>Targeted Profile Follower Growth</span>
-                                <i class="fas fa-check check-mark"></i>
+                                <i class="fas fa-check check-mark" aria-hidden="true"></i>
                             </div>
-                            <div class="jelly-option" role="option" data-value="Company Page Follower Growth">
+                            <div class="jelly-option" role="option" aria-selected="false" data-value="Company Page Follower Growth">
                                 <span>Company Page Follower Growth</span>
-                                <i class="fas fa-check check-mark"></i>
+                                <i class="fas fa-check check-mark" aria-hidden="true"></i>
                             </div>
-                            <div class="jelly-option" role="option" data-value="Business Development">
+                            <div class="jelly-option" role="option" aria-selected="false" data-value="Business Development">
                                 <span>Business Development</span>
-                                <i class="fas fa-check check-mark"></i>
+                                <i class="fas fa-check check-mark" aria-hidden="true"></i>
                             </div>
-                            <div class="jelly-option" role="option" data-value="Sales Development">
+                            <div class="jelly-option" role="option" aria-selected="false" data-value="Sales Development">
                                 <span>Sales Development</span>
-                                <i class="fas fa-check check-mark"></i>
+                                <i class="fas fa-check check-mark" aria-hidden="true"></i>
                             </div>
-                            <div class="jelly-option" role="option" data-value="Email Marketing">
+                            <div class="jelly-option" role="option" aria-selected="false" data-value="Email Marketing">
                                 <span>Email Marketing</span>
-                                <i class="fas fa-check check-mark"></i>
+                                <i class="fas fa-check check-mark" aria-hidden="true"></i>
                             </div>
-                            <div class="jelly-option" role="option" data-value="LinkedIn Page Verification">
-                                <span>LinkedIn Page Verification</span>
-                                <i class="fas fa-check check-mark"></i>
-                            </div>
-                            <div class="jelly-option" role="option" data-value="Email Find">
+                            <div class="jelly-option" role="option" aria-selected="false" data-value="Email Find">
                                 <span>Email Find</span>
-                                <i class="fas fa-check check-mark"></i>
+                                <i class="fas fa-check check-mark" aria-hidden="true"></i>
                             </div>
-                            <div class="jelly-option" role="option" data-value="Data Entry">
+                            <div class="jelly-option" role="option" aria-selected="false" data-value="Data Entry">
                                 <span>Data Entry</span>
-                                <i class="fas fa-check check-mark"></i>
+                                <i class="fas fa-check check-mark" aria-hidden="true"></i>
                             </div>
-                            <div class="jelly-option" role="option" data-value="CRM Management">
+                            <div class="jelly-option" role="option" aria-selected="false" data-value="CRM Management">
                                 <span>CRM Management</span>
-                                <i class="fas fa-check check-mark"></i>
+                                <i class="fas fa-check check-mark" aria-hidden="true"></i>
                             </div>
-                            <div class="jelly-option" role="option" data-value="LinkedIn Outreach">
+                            <div class="jelly-option" role="option" aria-selected="false" data-value="LinkedIn Outreach">
                                 <span>LinkedIn Outreach</span>
-                                <i class="fas fa-check check-mark"></i>
+                                <i class="fas fa-check check-mark" aria-hidden="true"></i>
                             </div>
-                            <div class="jelly-option" role="option" data-value="Social Media Marketing (Meta &amp; Google Ads)">
+                            <div class="jelly-option" role="option" aria-selected="false" data-value="Social Media Marketing (Meta &amp; Google Ads)">
                                 <span>Social Media Marketing (Meta &amp; Google Ads)</span>
-                                <i class="fas fa-check check-mark"></i>
+                                <i class="fas fa-check check-mark" aria-hidden="true"></i>
                             </div>
-                            <div class="jelly-option" role="option" data-value="Other">
+                            <div class="jelly-option" role="option" aria-selected="false" data-value="Other">
                                 <span>Other</span>
-                                <i class="fas fa-check check-mark"></i>
+                                <i class="fas fa-check check-mark" aria-hidden="true"></i>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="message">Project Details <span style="color: #C86D3B;">*</span></label>
+                    <label for="message">Project Details <span aria-hidden="true" style="color: #C86D3B;">*</span></label>
                     <textarea id="message" name="message" rows="4" required placeholder="Tell us about your target audience, CRM, or ad goals..."></textarea>
                 </div>
 
                 <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; background: #25D366; box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);">
-                    <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> Send Inquiry via WhatsApp
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true" style="font-size: 1.2rem;"></i> Send Inquiry via WhatsApp
                 </button>
-                <p id="formResponse" aria-live="polite" style="margin-top: 1rem; color: var(--accent-olive); font-weight: 700;"></p>
+                <p style="margin-top: 0.85rem; text-align: center; font-size: 0.88rem; color: var(--text-muted);">
+                    Prefer email? Write directly to <a href="mailto:info@toeasysolution.com" class="tes-inline-link">info@toeasysolution.com</a>
+                </p>
+                <p id="formResponse" role="status" aria-live="polite" style="margin-top: 1rem; color: var(--accent-olive); font-weight: 700;"></p>
             </form>
-        </div>
+        </section>
     </main>
 
     <!-- GLOBAL 4-COLUMN ORANGE FOOTER -->
@@ -320,19 +332,19 @@
                 </p>
                 <div class="tes-footer-socials">
                     <a href="https://www.facebook.com/toeasysolution" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                        <i class="fa-brands fa-facebook-f"></i>
+                        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
                     </a>
                     <a href="https://www.instagram.com/toeasysolution/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
                     </a>
                     <a href="https://wa.me/923008285784" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                        <i class="fa-brands fa-whatsapp"></i>
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                     </a>
                     <a href="https://www.linkedin.com/company/toeasysolution" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                        <i class="fa-brands fa-linkedin-in"></i>
+                        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
                     </a>
                     <a href="https://share.google/ro9xQdBQQiIdsyvMj" target="_blank" rel="noopener noreferrer" aria-label="Google Business Profile">
-                        <i class="fas fa-location-dot"></i>
+                        <i class="fas fa-location-dot" aria-hidden="true"></i>
                     </a>
                 </div>
             </div>
@@ -394,8 +406,8 @@
 
     <!-- LAUNCHING ROCKET SCROLL-TO-TOP PILL -->
     <button id="rocketTopBtn" type="button" class="rocket-scroll-top" aria-label="Scroll to top" title="Back to Top">
-        <i class="fas fa-rocket rocket-icon"></i>
-        <span class="rocket-flame"></span>
+        <i class="fas fa-rocket rocket-icon" aria-hidden="true"></i>
+        <span class="rocket-flame" aria-hidden="true"></span>
     </button>
 
     <script src="script.js"></script>
