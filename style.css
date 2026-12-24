@@ -2331,6 +2331,26 @@ body.tes-loading {
     animation: tesBarSlide 1.1s ease-in-out infinite;
 }
 
+/* === Header: Block Floating Animations === */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #FAF6F0; /* match your header's exact background color */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+header .navbar {
+    background: #FAF6F0; /* same solid color, no transparency */
+}
+
+header,
+header * {
+    animation: none !important;
+}
+
+
 @keyframes spinClockwise {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
