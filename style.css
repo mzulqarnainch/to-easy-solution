@@ -2349,6 +2349,37 @@ header,
 header * {
     animation: none !important;
 }
+/* === Remove RGB Rainbow Glow from Header Nav Buttons === */
+.nav-links li::before,
+.nav-links li::after,
+.nav-links .nav-item::before,
+.nav-links .nav-item::after,
+.nav-links a::before,
+.nav-links a::after {
+    display: none !important;
+    content: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    animation: none !important;
+}
+
+.nav-links .nav-item.active,
+.nav-links a.active {
+    background: #C86D3B !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+    border-image: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+    animation: none !important;
+}
+
+.nav-links .nav-item:hover,
+.nav-links a:hover {
+    box-shadow: none !important;
+    filter: none !important;
+    animation: none !important;
+}
 
 
 @keyframes spinClockwise {
