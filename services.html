@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=4">
 
     <!-- Services Catalog Schema -->
     <script type="application/ld+json">
@@ -114,214 +114,236 @@
         <div class="float-item shape-ring-bottom"></div>
     </div>
 
-    <!-- NAVIGATION BAR -->
-    <nav class="navbar" aria-label="Primary Navigation">
-        <a class="brand" href="https://www.toeasysolution.com/">
-            <img src="logo.png" alt="To Easy Solution Logo" class="brand-logo-img">
-            <span class="brand-title">To Easy <span class="highlight">Solution</span></span>
-        </a>
+    <!-- GLOBAL STICKY HEADER & NAVIGATION BAR -->
+    <header>
+        <nav class="navbar" aria-label="Primary Navigation">
+            <a class="brand" href="https://www.toeasysolution.com/">
+                <img src="logo.png" alt="To Easy Solution Logo" class="brand-logo-img">
+                <span class="brand-title">To Easy <span class="highlight">Solution</span></span>
+            </a>
 
-        <ul class="nav-links">
-            <li><a class="nav-item" href="https://www.toeasysolution.com/">Home</a></li>
-            <li><a class="nav-item active" aria-current="page" href="https://www.toeasysolution.com/services">Services</a></li>
-            <li><a class="nav-item" href="https://www.toeasysolution.com/portfolio">Portfolio</a></li>
-            <li><a class="nav-item" href="https://www.toeasysolution.com/blog">Blog</a></li>
-            <li><a class="nav-item" href="https://www.toeasysolution.com/learning">Learning</a></li>
-            <li><a class="nav-item" href="https://www.toeasysolution.com/team">Team</a></li>
-            <li><a class="nav-item" href="https://www.toeasysolution.com/contact">Contact Us</a></li>
-          <!--<li><a href="https://www.toeasysolution.com/privacy-policy">Privacy Policy</a></li>-->
-            <!-- <li><a class="nav-item" href="https://www.toeasysolution.com/login">Admin</a></li> -->
-        </ul>
-    </nav>
+            <ul class="nav-links">
+                <li><a class="nav-item" href="https://www.toeasysolution.com/">Home</a></li>
+                <li><a class="nav-item active" aria-current="page" href="https://www.toeasysolution.com/services">Services</a></li>
+                <li><a class="nav-item" href="https://www.toeasysolution.com/portfolio">Portfolio</a></li>
+                <li><a class="nav-item" href="https://www.toeasysolution.com/blog">Blog</a></li>
+                <li><a class="nav-item" href="https://www.toeasysolution.com/learning">Learning</a></li>
+                <li><a class="nav-item" href="https://www.toeasysolution.com/team">Team</a></li>
+                <li><a class="nav-item" href="https://www.toeasysolution.com/contact">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
 
     <!-- MAIN CONTENT -->
     <main class="page-container">
-        <div class="section-header">
+        <div class="section-header" style="max-width: 720px; margin: 0 auto 3rem;">
+            <span class="hero-badge" style="margin-bottom: 0.8rem;">
+                <i class="fas fa-layer-group" aria-hidden="true"></i>
+                <span>15 CORE GROWTH SERVICES</span>
+            </span>
             <h1>Our Core <span class="highlight-word">Growth Services</span></h1>
             <p>Complete outbound sales, CRM operations, and paid social media solutions tailored to scale your revenue.</p>
         </div>
 
-        <div class="grid-cards">
-            <div class="cream-card">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="B2B Lead Generation Prospect Lists" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-bullseye"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>Lead Generation</h3>
-                    <p>Targeted B2B and B2C prospect lists built with verified decision-maker emails and direct contact intelligence.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Lead%20Generation">Request Leads <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+        <section aria-label="Growth Services Catalog">
+            <div class="grid-cards">
+                <article class="cream-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="B2B Lead Generation Prospect Lists" fetchpriority="high" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-bullseye"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h2 style="font-size: 1.3rem; margin-bottom: 0.6rem; color: var(--text-dark);">Lead Generation</h2>
+                        <p>Targeted B2B and B2C prospect lists built with verified decision-maker emails and direct contact intelligence.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Lead%20Generation" aria-label="Request Leads for Lead Generation">Request Leads <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
 
-            <div class="cream-card">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="B2B Business Development Strategy" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-chart-line"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>Business Development</h3>
-                    <p>Market expansion roadmaps, high-value partnership outreach, and sustainable revenue growth systems.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Business%20Development">Scale Business <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+                <article class="cream-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="B2B Business Development Strategy" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-chart-line"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h2 style="font-size: 1.3rem; margin-bottom: 0.6rem; color: var(--text-dark);">Business Development</h2>
+                        <p>Market expansion roadmaps, high-value partnership outreach, and sustainable revenue growth systems.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Business%20Development" aria-label="Scale Business with Business Development">Scale Business <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
 
-            <div class="cream-card">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Sales Development Representative Appointment Setting" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-handshake"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>Sales Development</h3>
-                    <p>Dedicated SDR qualification, multi-channel follow-ups, and calendar appointment setting for your closers.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Sales%20Development">Book Meetings <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+                <article class="cream-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Sales Development Representative Appointment Setting" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-handshake"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h2 style="font-size: 1.3rem; margin-bottom: 0.6rem; color: var(--text-dark);">Sales Development</h2>
+                        <p>Dedicated SDR qualification, multi-channel follow-ups, and calendar appointment setting for your closers.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Sales%20Development" aria-label="Book Meetings with Sales Development">Book Meetings <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
 
-            <div class="cream-card">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Cold Email Marketing Deliverability" loading="lazy" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-envelope-open-text"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>Email Marketing</h3>
-                    <p>High-deliverability cold email sequences, domain warming, and persuasive copywriting that converts.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Email%20Marketing">Start Campaign <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+                <article class="cream-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Cold Email Marketing Deliverability" loading="lazy" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-envelope-open-text"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h2 style="font-size: 1.3rem; margin-bottom: 0.6rem; color: var(--text-dark);">Email Marketing</h2>
+                        <p>High-deliverability cold email sequences, domain warming, and persuasive copywriting that converts.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Email%20Marketing" aria-label="Start Campaign for Email Marketing">Start Campaign <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
 
-            <div class="cream-card">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="B2B Data Entry and Web Research" loading="lazy" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-database"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>Data Entry</h3>
-                    <p>99.4% accurate data mining, web research, spreadsheet cleansing, and structured database formatting.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Data%20Entry">Outsource Data <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+                <article class="cream-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="B2B Data Entry and Web Research" loading="lazy" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h2 style="font-size: 1.3rem; margin-bottom: 0.6rem; color: var(--text-dark);">Data Entry</h2>
+                        <p>99.4% accurate data mining, web research, spreadsheet cleansing, and structured database formatting.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Data%20Entry" aria-label="Outsource Data Entry services">Outsource Data <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
 
-            <div class="cream-card">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="HubSpot and Salesforce CRM Management" loading="lazy" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-network-wired"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>CRM Management</h3>
-                    <p>Full setup, lead scoring, workflow automation, and daily hygiene for HubSpot, Salesforce, and Pipedrive.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=CRM%20Management">Optimize CRM <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+                <article class="cream-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="HubSpot and Salesforce CRM Management" loading="lazy" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-network-wired"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h2 style="font-size: 1.3rem; margin-bottom: 0.6rem; color: var(--text-dark);">CRM Management</h2>
+                        <p>Full setup, lead scoring, workflow automation, and daily hygiene for HubSpot, Salesforce, and Pipedrive.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=CRM%20Management" aria-label="Optimize CRM with CRM Management">Optimize CRM <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
 
-            <div class="cream-card">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1611944212129-29977ae1398c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Executive LinkedIn Outreach Campaigns" loading="lazy" decoding="async">
-                    <div class="card-floating-icon"><i class="fa-brands fa-linkedin"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>LinkedIn Outreach</h3>
-                    <p>Executive profile optimization and personalized B2B connection campaigns that spark warm conversations.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=LinkedIn%20Outreach">Grow Network <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+                <article class="cream-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1611944212129-29977ae1398c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Executive LinkedIn Outreach Campaigns" loading="lazy" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fa-brands fa-linkedin"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h2 style="font-size: 1.3rem; margin-bottom: 0.6rem; color: var(--text-dark);">LinkedIn Outreach</h2>
+                        <p>Executive profile optimization and personalized B2B connection campaigns that spark warm conversations.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=LinkedIn%20Outreach" aria-label="Grow Network with LinkedIn Outreach">Grow Network <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
 
-            <div class="cream-card">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Social Media Marketing Meta and Google Ads" loading="lazy" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-bullhorn"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>Social Media Marketing (Meta &amp; Google Ads)</h3>
-                    <p>ROI-focused paid acquisition across Facebook, Instagram, and Google Search &amp; Display networks.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Social%20Media%20Marketing%20(Meta%20%26%20Google%20Ads)">Launch Ads <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+                <article class="cream-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Social Media Marketing Meta and Google Ads" loading="lazy" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-bullhorn"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h2 style="font-size: 1.3rem; margin-bottom: 0.6rem; color: var(--text-dark);">Social Media Marketing (Meta &amp; Google Ads)</h2>
+                        <p>ROI-focused paid acquisition across Facebook, Instagram, and Google Search &amp; Display networks.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Social%20Media%20Marketing%20(Meta%20%26%20Google%20Ads)" aria-label="Launch Ads with Meta and Google Ads management">Launch Ads <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
 
-            <div class="cream-card">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="DNS Configuration and Email Deliverability Infrastructure" loading="lazy" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-server"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>DNS Configuration &amp; Deliverability</h3>
-                    <p>Complete domain DNS setup including A, CNAME, MX, SPF, DKIM, and DMARC records so your website resolves globally and emails hit the primary inbox.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=DNS%20Configuration%20%26%20Deliverability">Configure DNS <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+                <article class="cream-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="DNS Configuration and Email Deliverability Infrastructure" loading="lazy" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-server"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h2 style="font-size: 1.3rem; margin-bottom: 0.6rem; color: var(--text-dark);">DNS Configuration &amp; Deliverability</h2>
+                        <p>Complete domain DNS setup including A, CNAME, MX, SPF, DKIM, and DMARC records so your website resolves globally and emails hit the primary inbox.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=DNS%20Configuration%20%26%20Deliverability" aria-label="Configure DNS and Email Deliverability">Configure DNS <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
 
-            <div class="cream-card">
-                <div class="card-img-wrapper">
-                    <img src="LinkedInVerify.png" alt="LinkedIn Company Page Verification Badge" loading="lazy" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-circle-check"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>LinkedIn Company Page Verification</h3>
-                    <p>End-to-end assistance securing the official LinkedIn Verified Badge for your company page—boosting brand authority, trust, and outreach acceptance.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=LinkedIn%20Company%20Page%20Verification">Get Verified <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+                <article class="cream-card">
+                    <div class="card-img-wrapper">
+                        <img src="LinkedInVerify.png" alt="LinkedIn Company Page Verification Badge" loading="lazy" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-circle-check"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h2 style="font-size: 1.3rem; margin-bottom: 0.6rem; color: var(--text-dark);">LinkedIn Company Page Verification</h2>
+                        <p>End-to-end assistance securing the official LinkedIn Verified Badge for your company page&mdash;boosting brand authority, trust, and outreach acceptance.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=LinkedIn%20Company%20Page%20Verification" aria-label="Get Verified with LinkedIn Company Page Verification">Get Verified <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
 
-            <div class="cream-card">
-                <div class="card-img-wrapper">
-                    <img src="Prospect.png" alt="Custom B2B Prospect List Building" loading="lazy" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-users-viewfinder"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>Prospect List Building</h3>
-                    <p>Human-verified B2B decision-maker lists filtered by industry, headcount, job title, and target country—delivered with SMTP-verified emails and LinkedIn URLs.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Prospect%20List%20Building">Request Sample List <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+                <article class="cream-card">
+                    <div class="card-img-wrapper">
+                        <img src="Prospect.png" alt="Custom B2B Prospect List Building" loading="lazy" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-users-viewfinder"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h2 style="font-size: 1.3rem; margin-bottom: 0.6rem; color: var(--text-dark);">Prospect List Building</h2>
+                        <p>Human-verified B2B decision-maker lists filtered by industry, headcount, job title, and target country&mdash;delivered with SMTP-verified emails and LinkedIn URLs.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Prospect%20List%20Building" aria-label="Request Sample List for Prospect List Building">Request Sample List <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
 
-            <div class="cream-card">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="AI CRM Workflow Automations" loading="lazy" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-robot"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>AI CRM Automations</h3>
-                    <p>Automate lead capture, AI lead scoring, instant WhatsApp and email follow-ups, and pipeline updates across HubSpot, Salesforce, GoHighLevel, and Zoho.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=AI%20CRM%20Automations">Automate Pipeline <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+                <article class="cream-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="AI CRM Workflow Automations" loading="lazy" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-robot"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h2 style="font-size: 1.3rem; margin-bottom: 0.6rem; color: var(--text-dark);">AI CRM Automations</h2>
+                        <p>Automate lead capture, AI lead scoring, instant WhatsApp and email follow-ups, and pipeline updates across HubSpot, Salesforce, GoHighLevel, and Zoho.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=AI%20CRM%20Automations" aria-label="Automate Pipeline with AI CRM Automations">Automate Pipeline <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
 
-            <div class="cream-card">
-                <div class="card-img-wrapper">
-                    <img src="Meeting.png" alt="B2B Appointment Setting and Client Meeting Booking" loading="lazy" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-calendar-check"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>B2B Appointment Setting</h3>
-                    <p>Dedicated SDR outreach that qualifies interested decision makers and books sales-ready discovery meetings directly onto your calendar so you focus on closing.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=B2B%20Appointment%20Setting">Book More Calls <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+                <article class="cream-card">
+                    <div class="card-img-wrapper">
+                        <img src="Meeting.png" alt="B2B Appointment Setting and Client Meeting Booking" loading="lazy" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-calendar-check"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h2 style="font-size: 1.3rem; margin-bottom: 0.6rem; color: var(--text-dark);">B2B Appointment Setting</h2>
+                        <p>Dedicated SDR outreach that qualifies interested decision makers and books sales-ready discovery meetings directly onto your calendar so you focus on closing.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=B2B%20Appointment%20Setting" aria-label="Book More Calls with B2B Appointment Setting">Book More Calls <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
 
-            <div class="cream-card">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Targeted Profile Follower Growth with Right Audience" loading="lazy" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-user-plus"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>Targeted Profile Follower Growth</h3>
-                    <p>Organic, niche-targeted growth for executive and founder profiles—attracting real founders, C-level buyers, and ideal prospects in your exact industry.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Targeted%20Profile%20Follower%20Growth">Grow Profile <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+                <article class="cream-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Targeted Profile Follower Growth with Right Audience" loading="lazy" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-user-plus"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h2 style="font-size: 1.3rem; margin-bottom: 0.6rem; color: var(--text-dark);">Targeted Profile Follower Growth</h2>
+                        <p>Organic, niche-targeted growth for executive and founder profiles&mdash;attracting real founders, C-level buyers, and ideal prospects in your exact industry.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Targeted%20Profile%20Follower%20Growth" aria-label="Grow Profile with Targeted Profile Follower Growth">Grow Profile <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
 
-            <div class="cream-card">
-                <div class="card-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Company Page Follower Growth and Brand Authority" loading="lazy" decoding="async">
-                    <div class="card-floating-icon"><i class="fas fa-building-circle-arrow-right"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>Company Page Follower Growth</h3>
-                    <p>Strategic audience expansion for your LinkedIn and social business pages—building credible social proof and warm inbound visibility among relevant B2B buyers.</p>
-                    <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Company%20Page%20Follower%20Growth">Grow Company Page <i class="fas fa-arrow-right"></i></a>
+                <article class="cream-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Company Page Follower Growth and Brand Authority" loading="lazy" decoding="async">
+                        <div class="card-floating-icon" aria-hidden="true"><i class="fas fa-building-circle-arrow-right"></i></div>
+                    </div>
+                    <div class="card-body">
+                        <h2 style="font-size: 1.3rem; margin-bottom: 0.6rem; color: var(--text-dark);">Company Page Follower Growth</h2>
+                        <p>Strategic audience expansion for your LinkedIn and social business pages&mdash;building credible social proof and warm inbound visibility among relevant B2B buyers.</p>
+                        <a class="card-action-link" href="https://www.toeasysolution.com/contact?service=Company%20Page%20Follower%20Growth" aria-label="Grow Company Page with Company Page Follower Growth">Grow Company Page <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Bottom CTA Banner -->
+        <section class="home-block" aria-labelledby="services-cta-heading">
+            <div class="cta-banner">
+                <h2 id="services-cta-heading">Not Sure Which Service Fits <span class="highlight-word">Your Growth Goals?</span></h2>
+                <p>Tell us your target market, ideal buyer, and monthly pipeline goals&mdash;we will recommend the right outbound, CRM, or paid ads mix for your team.</p>
+                <div class="btn-group" style="justify-content: center;">
+                    <a class="btn-primary" href="https://www.toeasysolution.com/contact">
+                        Request a Custom Proposal <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <a class="btn-outline" href="https://wa.me/923008285784" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp
+                    </a>
                 </div>
             </div>
-        </div>
+        </section>
     </main>
 
     <!-- GLOBAL 4-COLUMN ORANGE FOOTER -->
@@ -338,19 +360,19 @@
                 </p>
                 <div class="tes-footer-socials">
                     <a href="https://www.facebook.com/toeasysolution" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                        <i class="fa-brands fa-facebook-f"></i>
+                        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
                     </a>
                     <a href="https://www.instagram.com/toeasysolution/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
                     </a>
                     <a href="https://wa.me/923008285784" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                        <i class="fa-brands fa-whatsapp"></i>
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                     </a>
                     <a href="https://www.linkedin.com/company/toeasysolution" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                        <i class="fa-brands fa-linkedin-in"></i>
+                        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
                     </a>
                     <a href="https://share.google/ro9xQdBQQiIdsyvMj" target="_blank" rel="noopener noreferrer" aria-label="Google Business Profile">
-                        <i class="fas fa-location-dot"></i>
+                        <i class="fas fa-location-dot" aria-hidden="true"></i>
                     </a>
                 </div>
             </div>
@@ -412,8 +434,8 @@
 
     <!-- LAUNCHING ROCKET SCROLL-TO-TOP PILL -->
     <button id="rocketTopBtn" type="button" class="rocket-scroll-top" aria-label="Scroll to top" title="Back to Top">
-        <i class="fas fa-rocket rocket-icon"></i>
-        <span class="rocket-flame"></span>
+        <i class="fas fa-rocket rocket-icon" aria-hidden="true"></i>
+        <span class="rocket-flame" aria-hidden="true"></span>
     </button>
 
     <script src="script.js"></script>
