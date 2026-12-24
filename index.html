@@ -60,20 +60,19 @@
     }
     </script>
 
-    <!-- ===== To Easy Solution — Modern Glassy RGB Navbar Styles ===== -->
+    <!-- ===== To Easy Solution — Clean Navbar Styles (No RGB / No Animations) ===== -->
     <style>
       .tes-nav-wrap,
       .tes-nav-wrap * {
         box-sizing: border-box;
+        animation: none !important;
+        transition: none !important;
       }
 
       .tes-nav-wrap {
-        /* Customize speed & colors here */
-        --tes-rgb-speed: 0.9s;     /* Lower = faster RGB cycle (e.g. 0.5s), Higher = slower (e.g. 2.5s) */
-        --tes-orange-1: #E3783A;   /* Active pill orange (top/left) */
-        --tes-orange-2: #C25A26;   /* Active pill orange (bottom/right) */
-        --tes-glass-bg: rgba(238, 229, 217, 0.72);
-        --tes-glass-border: rgba(255, 255, 255, 0.78);
+        --tes-active-bg: var(--accent-terracotta, #C86D3B);
+        --tes-pill-bg: #FFFFFF;
+        --tes-pill-border: #EAE2D7;
         --tes-text: #3A3430;
         --tes-active-text: #FFFFFF;
 
@@ -98,7 +97,7 @@
         gap: 16px;
       }
 
-      /* Brand Pill (keeps logo.png cleanly inside the single header) */
+      /* Brand Pill */
       .tes-nav-wrap .tes-brand {
         display: inline-flex;
         align-items: center;
@@ -107,13 +106,9 @@
         flex-shrink: 0;
         padding: 6px 15px 6px 8px;
         border-radius: 999px;
-        background: var(--tes-glass-bg);
-        border: 1px solid var(--tes-glass-border);
-        box-shadow:
-          0 12px 32px rgba(28, 25, 23, 0.1),
-          inset 0 1px 0 rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(18px) saturate(165%);
-        -webkit-backdrop-filter: blur(18px) saturate(165%);
+        background: var(--tes-pill-bg);
+        border: 1px solid var(--tes-pill-border);
+        box-shadow: 0 2px 10px rgba(28, 25, 23, 0.05);
       }
 
       .tes-nav-wrap .tes-brand .brand-logo-img {
@@ -137,29 +132,23 @@
         color: #C25A26;
       }
 
-      /* Main Frosted-Glass Pill Container */
+      /* Main White Pill Container */
       .tes-nav-bar {
         position: relative;
         display: flex;
         align-items: center;
         gap: 6px;
         max-width: 100%;
-        padding: 0 8px 0 4px;
+        padding: 4px 6px;
         border-radius: 999px;
-        background: var(--tes-glass-bg);
-        border: 1px solid var(--tes-glass-border);
-        box-shadow:
-          0 12px 32px rgba(28, 25, 23, 0.12),
-          inset 0 1px 0 rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(18px) saturate(165%);
-        -webkit-backdrop-filter: blur(18px) saturate(165%);
-        overflow: visible;
+        background: var(--tes-pill-bg);
+        border: 1px solid var(--tes-pill-border);
+        box-shadow: 0 2px 10px rgba(28, 25, 23, 0.05);
       }
 
-      /* Scroll wrapper (keeps glow breathing room on desktop & swipeable on mobile) */
+      /* Scroll wrapper (swipeable on mobile) */
       .tes-links-scroll {
         position: relative;
-        overflow: visible;
         max-width: 100%;
         scrollbar-width: none;
       }
@@ -173,175 +162,73 @@
         display: flex;
         align-items: center;
         gap: 2px;
-        padding: 8px 8px;
+        padding: 2px;
         width: max-content;
       }
 
-      /* Sliding Active Pill (Orange Fill + Rapid RGB Outline & Glow) */
-      .tes-active-pill {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 0;
-        height: 0;
-        border-radius: 999px;
-        pointer-events: none;
-        z-index: 1;
-        opacity: 0;
-        transition:
-          transform 0.34s cubic-bezier(0.28, 1.28, 0.42, 1),
-          width 0.34s cubic-bezier(0.28, 1.28, 0.42, 1),
-          height 0.2s ease,
-          opacity 0.2s ease;
-      }
-
-      .tes-active-pill.is-ready {
-        opacity: 1;
-      }
-
-      /* Outer Diffused RGB Halo Glow */
-      .tes-rgb-halo {
-        position: absolute;
-        inset: -3.5px;
-        border-radius: 999px;
-        z-index: 0;
-        background: linear-gradient(
-          90deg,
-          #00f5ff,
-          #0066ff,
-          #a855f7,
-          #ff0099,
-          #ff3b30,
-          #ffe600,
-          #00ff87,
-          #00f5ff
-        );
-        filter: blur(9px) hue-rotate(0deg);
-        opacity: 0.95;
-        animation: tesHaloRgb var(--tes-rgb-speed) linear infinite;
-        will-change: filter;
-      }
-
-      /* Crisp Multicolor Spinning RGB Outline */
-      .tes-rgb-ring {
-        position: absolute;
-        inset: 0;
-        border-radius: 999px;
-        overflow: hidden;
-        transform: translateZ(0);
-        z-index: 1;
-      }
-
-      .tes-rgb-ring::before {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 280px;
-        height: 280px;
-        background: conic-gradient(
-          #00f5ff,
-          #0066ff,
-          #a855f7,
-          #ff0099,
-          #ff2d20,
-          #ffe600,
-          #00ff87,
-          #00f5ff
-        );
-        transform: translate(-50%, -50%) rotate(0deg);
-        animation: tesRingSpin var(--tes-rgb-speed) linear infinite;
-        will-change: transform;
-      }
-
-      /* Solid Orange Inner Core (stays orange while outline flashes RGB) */
+      /* Ensure legacy sliding RGB pill never displays */
+      .tes-active-pill,
+      .tes-rgb-halo,
+      .tes-rgb-ring,
       .tes-orange-core {
-        position: absolute;
-        inset: 2.5px;
-        border-radius: 999px;
-        z-index: 2;
-        background: linear-gradient(135deg, var(--tes-orange-1), var(--tes-orange-2));
-        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.34);
-      }
-
-      @keyframes tesRingSpin {
-        0%   { transform: translate(-50%, -50%) rotate(0deg); }
-        100% { transform: translate(-50%, -50%) rotate(360deg); }
-      }
-
-      @keyframes tesHaloRgb {
-        0%   { filter: blur(9px) hue-rotate(0deg); }
-        100% { filter: blur(9px) hue-rotate(360deg); }
+        display: none !important;
       }
 
       /* Individual Nav Links */
       .tes-nav-link {
-        position: relative;
-        z-index: 2;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 9px 15px;
+        padding: 10px 15px;
         border-radius: 999px;
         text-decoration: none;
         color: var(--tes-text);
+        background: transparent;
         font-size: 14px;
         font-weight: 600;
         letter-spacing: -0.01em;
         white-space: nowrap;
         line-height: 1.2;
-        transition: color 0.2s ease, background 0.2s ease, transform 0.15s ease;
         -webkit-tap-highlight-color: transparent;
       }
 
       .tes-nav-link:hover:not(.is-active) {
         color: #1C1917;
-        background: rgba(255, 255, 255, 0.44);
+        background: #F4EDE4;
       }
 
       .tes-nav-link.is-active {
+        background: var(--tes-active-bg);
         color: var(--tes-active-text);
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        font-weight: 700;
+        box-shadow: none;
+        text-shadow: none;
       }
 
-      /* Search Icon Button */
+      /* Search Icon Button (Normal Static Style) */
       .tes-search-btn {
-        position: relative;
-        z-index: 3;
         flex-shrink: 0;
         width: 38px;
         height: 38px;
         border-radius: 50%;
-        border: 1px solid rgba(255, 255, 255, 0.72);
-        background: rgba(255, 255, 255, 0.56);
+        border: 1px solid #EAE2D7;
+        background: #FAF6F0;
         color: var(--tes-text);
         display: grid;
         place-items: center;
         cursor: pointer;
-        transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
       }
 
       .tes-search-btn:hover {
-        background: #FFFFFF;
+        background: #EFE7DB;
         color: #1C1917;
-        transform: scale(1.05);
       }
 
       .tes-search-btn.is-open {
-        background: linear-gradient(135deg, var(--tes-orange-1), var(--tes-orange-2));
+        background: var(--tes-active-bg);
         color: #FFFFFF;
-        border-color: #FFFFFF;
-        box-shadow: 0 0 0 2px #00f5ff, 0 0 14px #00f5ff;
-        animation: tesSearchBtnRgb var(--tes-rgb-speed) linear infinite;
-      }
-
-      @keyframes tesSearchBtnRgb {
-        0%   { box-shadow: 0 0 0 2px #00f5ff, 0 0 14px #00f5ff; }
-        25%  { box-shadow: 0 0 0 2px #a855f7, 0 0 14px #a855f7; }
-        50%  { box-shadow: 0 0 0 2px #ff0099, 0 0 14px #ff0099; }
-        70%  { box-shadow: 0 0 0 2px #ffe600, 0 0 14px #ffe600; }
-        85%  { box-shadow: 0 0 0 2px #00ff87, 0 0 14px #00ff87; }
-        100% { box-shadow: 0 0 0 2px #00f5ff, 0 0 14px #00f5ff; }
+        border-color: var(--tes-active-bg);
+        box-shadow: none;
       }
 
       .tes-search-btn svg {
@@ -359,31 +246,21 @@
         width: min(560px, 100%);
         margin-top: 10px;
         padding: 12px;
-        border-radius: 22px;
-        background: rgba(247, 241, 233, 0.92);
-        border: 1px solid rgba(255, 255, 255, 0.85);
-        box-shadow: 0 18px 42px rgba(28, 25, 23, 0.16);
-        backdrop-filter: blur(20px) saturate(170%);
-        -webkit-backdrop-filter: blur(20px) saturate(170%);
-        opacity: 0;
-        transform: translateY(-8px) scale(0.98);
-        transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        border-radius: 20px;
+        background: #FFFFFF;
+        border: 1px solid var(--tes-pill-border);
+        box-shadow: 0 10px 28px rgba(28, 25, 23, 0.12);
       }
 
       .tes-search-drop[hidden] {
         display: none;
       }
 
-      .tes-search-drop.is-open {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-
       .tes-search-input-row {
         display: flex;
         align-items: center;
         gap: 8px;
-        background: rgba(255, 255, 255, 0.88);
+        background: #FAF6F0;
         border: 1px solid rgba(200, 109, 59, 0.28);
         border-radius: 999px;
         padding: 6px 8px 6px 14px;
@@ -451,9 +328,8 @@
         color: #1C1917;
         padding: 9px 12px;
         border-radius: 12px;
-        background: rgba(255, 255, 255, 0.6);
-        border: 1px solid rgba(255, 255, 255, 0.78);
-        transition: background 0.15s ease, border-color 0.15s ease;
+        background: #FAF6F0;
+        border: 1px solid #EAE2D7;
       }
 
       .tes-search-results a:hover {
@@ -502,7 +378,6 @@
 
       .tes-search-hit {
         outline: 2px solid #E3783A;
-        transition: background 0.6s ease, outline-color 0.6s ease;
       }
 
       /* Responsive Tablet / Mobile Layout */
@@ -523,18 +398,6 @@
         .tes-nav-link {
           padding: 8px 13px;
           font-size: 13.5px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .tes-rgb-ring::before,
-        .tes-rgb-halo,
-        .tes-search-btn.is-open {
-          animation: none;
-        }
-        .tes-active-pill,
-        .tes-search-drop {
-          transition: none;
         }
       }
     </style>
@@ -895,7 +758,7 @@
         <div class="float-item shape-ring-bottom"></div>
     </div>
 
-    <!-- MODERN GLASSY RGB NAVIGATION BAR -->
+    <!-- NAVIGATION BAR -->
     <header class="tes-nav-wrap" id="tesNavWrap">
         <div class="tes-nav-shell">
             <a class="brand tes-brand" href="https://www.toeasysolution.com/">
@@ -906,12 +769,8 @@
             <nav class="tes-nav-bar" aria-label="Primary Navigation">
                 <div class="tes-links-scroll" id="tesLinksScroll">
                     <div class="tes-links-inner" id="tesLinksInner">
-                        <!-- Sliding Active Pill: Orange Core + Rapid Multicolor RGB Outline & Glow -->
-                        <div class="tes-active-pill" id="tesActivePill" aria-hidden="true">
-                            <div class="tes-rgb-halo"></div>
-                            <div class="tes-rgb-ring"></div>
-                            <div class="tes-orange-core"></div>
-                        </div>
+                        <!-- Kept empty and hidden so script.js won't fail if it queries #tesActivePill -->
+                        <div class="tes-active-pill" id="tesActivePill" hidden aria-hidden="true"></div>
 
                         <a href="https://www.toeasysolution.com/" class="tes-nav-link is-active" aria-current="page" data-match="index,home">Home</a>
                         <a href="https://www.toeasysolution.com/services" class="tes-nav-link" data-match="services">Services</a>
@@ -1046,6 +905,9 @@
                     <div class="country-pill"><img src="https://flagcdn.com/w40/ae.png" alt="UAE Flag" loading="lazy"> UAE</div>
                     <div class="country-pill"><img src="https://flagcdn.com/w40/eg.png" alt="Egypt Flag" loading="lazy"> Egypt</div>
                     <div class="country-pill"><img src="https://flagcdn.com/w40/om.png" alt="Oman Flag" loading="lazy"> Oman</div>
+                    <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/pl.png" alt="" loading="lazy"> Poland</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/pk.png" alt="Pakistan Flag" loading="lazy"> Pakistan</div>
+                    <div class="country-pill"><img src="https://flagcdn.com/w40/ng.png" alt="Nigeria Flag" loading="lazy"> Nigeria</div>
                     <!-- Seamless Loop Track -->
                     <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/us.png" alt="" loading="lazy"> United States</div>
                     <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/gb.png" alt="" loading="lazy"> United Kingdom</div>
@@ -1057,6 +919,9 @@
                     <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/ae.png" alt="" loading="lazy"> UAE</div>
                     <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/eg.png" alt="" loading="lazy"> Egypt</div>
                     <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/om.png" alt="" loading="lazy"> Oman</div>
+                    <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/pl.png" alt="" loading="lazy"> Poland</div>
+                    <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/pk.png" alt="" loading="lazy"> Pakistan</div>
+                    <div class="country-pill" aria-hidden="true"><img src="https://flagcdn.com/w40/ng.png" alt="" loading="lazy"> Nigeria</div>
                 </div>
             </div>
         </div>
@@ -1386,7 +1251,6 @@
     </button>
 
     <script src="script.js"></script>
-    <!-- ===== End Modern Glassy RGB Navbar Script ===== -->
 
 </body>
 </html>
